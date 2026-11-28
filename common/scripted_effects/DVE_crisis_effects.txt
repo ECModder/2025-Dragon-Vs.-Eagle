@@ -1,0 +1,995 @@
+# ============================================================
+#   DvE - EUROPEAN CRISIS ENGINE
+#   Knobs: DVE_crisis_config.txt. Triggers: DVE_crisis_triggers.txt.
+#   Events: events/DVE_crisis.txt. Weekly entry point:
+#   common/on_actions/DVE_crisis_on_actions.txt.
+#
+#   Scope notes: temp variables only live in the scope that made them,
+#   so anything shared across scopes goes through global.DVE_crisis_*.
+# ============================================================
+
+
+# ------------------------------------------------------------
+#   INIT (any scope, once). Never overwrites a running crisis.
+# ------------------------------------------------------------
+DVE_crisis_init_effect = {
+	set_global_flag = DVE_crisis_init
+	set_variable = { global.DVE_crisis_day = 0 }
+	set_variable = { global.DVE_crisis_phase = 0 }
+	set_variable = { global.DVE_crisis_oil = 0 }
+	set_variable = { global.DVE_crisis_mig = 0 }
+	set_variable = { global.DVE_crisis_rearm = 0 }
+	set_variable = { global.DVE_crisis_fallen_t1 = 0 }
+	set_variable = { global.DVE_crisis_fallen_t2 = 0 }
+	set_variable = { global.DVE_crisis_fallen_t3 = 0 }
+	set_variable = { global.DVE_crisis_fallen_all = 0 }
+	set_variable = { global.DVE_crisis_lvl2_count = 0 }
+	set_variable = { global.DVE_crisis_gate2_day = 999999 }
+	set_variable = { global.DVE_crisis_gate3_day = 999999 }
+	set_variable = { global.DVE_crisis_next_fall_day = 0 }
+	DVE_crisis_config_effect = yes
+}
+
+
+# ------------------------------------------------------------
+#   DIRECTOR - runs from on_weekly in every country; the lock flag
+#   lets only the first one through each week.
+# ------------------------------------------------------------
+DVE_crisis_director_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = DVE_crisis_init } }
+		DVE_crisis_init_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_crisis_tick_lock }
+			NOT = { has_global_flag = DVE_crisis_over }
+		}
+		set_global_flag = { flag = DVE_crisis_tick_lock days = 6 value = 1 }
+		DVE_crisis_config_effect = yes
+		add_to_variable = { global.DVE_crisis_day = 7 }
+		DVE_crisis_step_effect = yes
+	}
+}
+
+# One weekly step: phases, the three feeds, every country's meter.
+DVE_crisis_step_effect = {
+
+	# Ukraine war watch: Phase 0 can wait for it.
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_crisis_ukr_seen }
+			DVE_crisis_ukraine_over = yes
+		}
+		set_global_flag = DVE_crisis_ukr_seen
+		set_variable = { global.DVE_crisis_ukr_ready_day = global.DVE_crisis_day }
+		add_to_variable = { global.DVE_crisis_ukr_ready_day = global.DVE_crisis_c_ukr_delay }
+	}
+
+	# Phase 0
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_crisis_started }
+			DVE_crisis_p0_due = yes
+		}
+		DVE_crisis_phase0_effect = yes
+	}
+
+	if = {
+		limit = { has_global_flag = DVE_crisis_started }
+
+		DVE_crisis_themes_effect = yes
+
+		# Phase 1
+		if = {
+			limit = {
+				NOT = { has_global_flag = DVE_crisis_p1 }
+				DVE_crisis_p1_due = yes
+			}
+			DVE_crisis_phase1_effect = yes
+		}
+
+		if = {
+			limit = { has_global_flag = DVE_crisis_p1 }
+
+			# Countries at level 2 feed the Phase 2 trigger.
+			set_variable = { global.DVE_crisis_lvl2_count = 0 }
+			every_country = {
+				limit = {
+					DVE_crisis_in_play = yes
+					has_country_flag = DVE_crisis_lvl2
+				}
+				add_to_variable = { global.DVE_crisis_lvl2_count = 1 }
+			}
+
+			# Phase 2
+			if = {
+				limit = {
+					NOT = { has_global_flag = DVE_crisis_siege }
+					DVE_crisis_siege_due = yes
+				}
+				DVE_crisis_phase2_effect = yes
+			}
+
+			# Cascade milestones (Phase 5 news)
+			DVE_crisis_milestones_effect = yes
+
+			every_country = {
+				limit = { DVE_crisis_in_play = yes }
+				DVE_crisis_country_tick_effect = yes
+			}
+		}
+	}
+}
+
+
+# ------------------------------------------------------------
+#   PHASE 0 - the Hormuz oil shock
+# ------------------------------------------------------------
+DVE_crisis_phase0_effect = {
+	set_global_flag = DVE_crisis_started
+	set_variable = { global.DVE_crisis_phase = 0 }
+
+	# Absolute days of every later step.
+	set_variable = { global.DVE_crisis_p1_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_p1_day = global.DVE_crisis_c_p1_after }
+	set_variable = { global.DVE_crisis_oil2_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_oil2_day = global.DVE_crisis_c_oil2_after }
+	set_variable = { global.DVE_crisis_oil3_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_oil3_day = global.DVE_crisis_c_oil3_after }
+	set_variable = { global.DVE_crisis_mig1_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_mig1_day = global.DVE_crisis_c_mig1_after }
+	set_variable = { global.DVE_crisis_mig2_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_mig2_day = global.DVE_crisis_c_mig2_after }
+	set_variable = { global.DVE_crisis_mig3_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_mig3_day = global.DVE_crisis_c_mig3_after }
+	set_variable = { global.DVE_crisis_rearm1_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_rearm1_day = global.DVE_crisis_c_rearm1_after }
+	set_variable = { global.DVE_crisis_rearm2_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_rearm2_day = global.DVE_crisis_c_rearm2_after }
+	set_variable = { global.DVE_crisis_rearm3_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_rearm3_day = global.DVE_crisis_c_rearm3_after }
+
+	set_variable = { global.DVE_crisis_oil = 1 }
+	DVE_crisis_oil_step_effect = yes
+}
+
+
+# ------------------------------------------------------------
+#   THE THREE FEEDS - level steps by date
+# ------------------------------------------------------------
+DVE_crisis_themes_effect = {
+	# Hormuz oil
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_oil = 1 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_oil2_day }
+		}
+		set_variable = { global.DVE_crisis_oil = 2 }
+		DVE_crisis_oil_step_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_oil = 2 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_oil3_day }
+		}
+		set_variable = { global.DVE_crisis_oil = 3 }
+		DVE_crisis_oil_step_effect = yes
+	}
+	# Migration
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_mig = 0 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_mig1_day }
+		}
+		set_variable = { global.DVE_crisis_mig = 1 }
+		DVE_crisis_mig_step_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_mig = 1 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_mig2_day }
+		}
+		set_variable = { global.DVE_crisis_mig = 2 }
+		DVE_crisis_mig_step_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_mig = 2 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_mig3_day }
+		}
+		set_variable = { global.DVE_crisis_mig = 3 }
+		DVE_crisis_mig_step_effect = yes
+	}
+	# ReArm Europe
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_rearm = 0 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_rearm1_day }
+		}
+		set_variable = { global.DVE_crisis_rearm = 1 }
+		DVE_crisis_rearm_step_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_rearm = 1 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_rearm2_day }
+		}
+		set_variable = { global.DVE_crisis_rearm = 2 }
+		DVE_crisis_rearm_step_effect = yes
+	}
+	if = {
+		limit = {
+			check_variable = { global.DVE_crisis_rearm = 2 }
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_rearm3_day }
+		}
+		set_variable = { global.DVE_crisis_rearm = 3 }
+		DVE_crisis_rearm_step_effect = yes
+	}
+}
+
+# Oil level changed: news to everyone, spirit to every exposed country,
+# a decision event to the table countries that depend on imports.
+DVE_crisis_oil_step_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_crisis_oil = 1 } }
+		every_country = { news_event = { id = dve_crisis.1 } }
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_crisis_oil = 2 } }
+		every_country = { news_event = { id = dve_crisis.2 } }
+	}
+	else = {
+		every_country = { news_event = { id = dve_crisis.3 } }
+	}
+	every_country = {
+		limit = { check_variable = { DVE_crisis_exp_oil > 0 } }
+		DVE_crisis_oil_spirit_effect = yes
+	}
+	every_country = {
+		limit = {
+			DVE_crisis_participant = yes
+			NOT = { has_country_flag = DVE_crisis_fallen }
+			check_variable = { DVE_crisis_exp_oil > 1 }
+		}
+		country_event = { id = dve_crisis.4 }
+	}
+}
+
+DVE_crisis_mig_step_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_crisis_mig = 1 } }
+		every_country = { news_event = { id = dve_crisis.5 } }
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_crisis_mig = 2 } }
+		every_country = { news_event = { id = dve_crisis.6 } }
+	}
+	else = {
+		every_country = { news_event = { id = dve_crisis.7 } }
+	}
+	every_country = {
+		limit = {
+			DVE_crisis_participant = yes
+			NOT = { has_country_flag = DVE_crisis_fallen }
+			check_variable = { DVE_crisis_exp_mig > 1 }
+		}
+		DVE_crisis_mig_spirit_effect = yes
+		country_event = { id = dve_crisis.8 }
+	}
+}
+
+DVE_crisis_rearm_step_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_crisis_rearm = 1 } }
+		every_country = { news_event = { id = dve_crisis.9 } }
+		# The invitation: join or stay out.
+		every_country = {
+			limit = {
+				DVE_crisis_participant = yes
+				NOT = { has_country_flag = DVE_crisis_fallen }
+				check_variable = { DVE_crisis_exp_rearm > 0 }
+			}
+			country_event = { id = dve_crisis.12 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_crisis_rearm = 2 } }
+		every_country = { news_event = { id = dve_crisis.10 } }
+	}
+	else = {
+		every_country = { news_event = { id = dve_crisis.11 } }
+	}
+	every_country = {
+		limit = { has_country_flag = DVE_crisis_rearm_joined }
+		DVE_crisis_rearm_spirit_effect = yes
+	}
+}
+
+# Spirits follow the global level (country scope).
+DVE_crisis_oil_spirit_effect = {
+	if = { limit = { has_idea = DVE_crisis_oil_1 } remove_ideas = DVE_crisis_oil_1 }
+	if = { limit = { has_idea = DVE_crisis_oil_2 } remove_ideas = DVE_crisis_oil_2 }
+	if = { limit = { has_idea = DVE_crisis_oil_3 } remove_ideas = DVE_crisis_oil_3 }
+	if = { limit = { check_variable = { global.DVE_crisis_oil = 1 } } add_ideas = DVE_crisis_oil_1 }
+	if = { limit = { check_variable = { global.DVE_crisis_oil = 2 } } add_ideas = DVE_crisis_oil_2 }
+	if = { limit = { check_variable = { global.DVE_crisis_oil = 3 } } add_ideas = DVE_crisis_oil_3 }
+}
+
+DVE_crisis_mig_spirit_effect = {
+	if = { limit = { has_idea = DVE_crisis_mig_1 } remove_ideas = DVE_crisis_mig_1 }
+	if = { limit = { has_idea = DVE_crisis_mig_2 } remove_ideas = DVE_crisis_mig_2 }
+	if = { limit = { has_idea = DVE_crisis_mig_3 } remove_ideas = DVE_crisis_mig_3 }
+	if = { limit = { check_variable = { global.DVE_crisis_mig = 1 } } add_ideas = DVE_crisis_mig_1 }
+	if = { limit = { check_variable = { global.DVE_crisis_mig = 2 } } add_ideas = DVE_crisis_mig_2 }
+	if = { limit = { check_variable = { global.DVE_crisis_mig = 3 } } add_ideas = DVE_crisis_mig_3 }
+}
+
+DVE_crisis_rearm_spirit_effect = {
+	if = { limit = { has_idea = DVE_crisis_rearm_1 } remove_ideas = DVE_crisis_rearm_1 }
+	if = { limit = { has_idea = DVE_crisis_rearm_2 } remove_ideas = DVE_crisis_rearm_2 }
+	if = { limit = { has_idea = DVE_crisis_rearm_3 } remove_ideas = DVE_crisis_rearm_3 }
+	if = { limit = { check_variable = { global.DVE_crisis_rearm = 1 } } add_ideas = DVE_crisis_rearm_1 }
+	if = { limit = { check_variable = { global.DVE_crisis_rearm = 2 } } add_ideas = DVE_crisis_rearm_2 }
+	if = { limit = { check_variable = { global.DVE_crisis_rearm = 3 } } add_ideas = DVE_crisis_rearm_3 }
+}
+
+
+# ------------------------------------------------------------
+#   PHASE 1 - the meter starts for every country in the table
+# ------------------------------------------------------------
+DVE_crisis_phase1_effect = {
+	set_global_flag = DVE_crisis_p1
+	set_variable = { global.DVE_crisis_phase = 1 }
+	set_variable = { global.DVE_crisis_siege_latest_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_crisis_siege_latest_day = global.DVE_crisis_c_siege_latest }
+	every_country = { news_event = { id = dve_crisis.13 } }
+	every_country = {
+		limit = { DVE_crisis_participant = yes }
+		DVE_crisis_activate_effect = yes
+	}
+}
+
+# Country scope.
+DVE_crisis_activate_effect = {
+	set_country_flag = DVE_crisis_active
+	set_variable = { DVE_crisis_instab = global.DVE_crisis_c_start }
+	set_variable = { DVE_crisis_siege_weeks = 0 }
+	set_variable = { DVE_crisis_w1_stage = 0 }
+	set_variable = { DVE_crisis_w1_next_day = 0 }
+	set_variable = { DVE_crisis_w2_ready_day = 0 }
+	DVE_crisis_radicalise_effect = yes
+	country_event = { id = dve_crisis.14 }
+}
+
+# Popularity moves from the middle to the radical fringes (country scope).
+DVE_crisis_radicalise_effect = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { DVE_crisis_flavor = 0 }
+				check_variable = { DVE_crisis_flavor = 2 }
+			}
+		}
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.02 }
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { DVE_crisis_flavor = 1 }
+				check_variable = { DVE_crisis_flavor = 2 }
+			}
+		}
+		add_popularity = { ideology = ultranationalism popularity = 0.02 }
+		add_popularity = { ideology = fundamentalism popularity = 0.01 }
+	}
+}
+
+
+# ------------------------------------------------------------
+#   PHASE 2 - the state of siege
+# ------------------------------------------------------------
+DVE_crisis_phase2_effect = {
+	set_global_flag = DVE_crisis_siege
+	set_variable = { global.DVE_crisis_phase = 2 }
+	every_country = { news_event = { id = dve_crisis.15 } }
+	every_country = {
+		limit = { DVE_crisis_in_play = yes }
+		DVE_crisis_siege_apply_effect = yes
+	}
+}
+
+# Country scope.
+DVE_crisis_siege_apply_effect = {
+	set_variable = { DVE_crisis_siege_weeks = 0 }
+	if = {
+		limit = {
+			NOT = { has_idea = DVE_crisis_siege_1 }
+			NOT = { has_idea = DVE_crisis_siege_2 }
+			NOT = { has_idea = DVE_crisis_siege_3 }
+		}
+		add_ideas = DVE_crisis_siege_1
+	}
+	country_event = { id = dve_crisis.16 }
+}
+
+
+# ------------------------------------------------------------
+#   COUNTRY TICK (country scope, once a week)
+# ------------------------------------------------------------
+DVE_crisis_country_tick_effect = {
+
+	# Split by another system already (Italy tree, debug, event)?
+	if = {
+		limit = { DVE_crisis_already_split = yes }
+		DVE_crisis_register_fall_effect = yes
+	}
+	else = {
+
+		# --- weekly growth ---
+		set_temp_variable = { crisis_delta = global.DVE_crisis_c_base }
+
+		set_temp_variable = { crisis_term = global.DVE_crisis_oil }
+		multiply_temp_variable = { crisis_term = DVE_crisis_exp_oil }
+		multiply_temp_variable = { crisis_term = global.DVE_crisis_c_oil_k }
+		add_to_temp_variable = { crisis_delta = crisis_term }
+
+		set_temp_variable = { crisis_term = global.DVE_crisis_mig }
+		multiply_temp_variable = { crisis_term = DVE_crisis_exp_mig }
+		multiply_temp_variable = { crisis_term = global.DVE_crisis_c_mig_k }
+		if = {
+			limit = { has_idea = DVE_crisis_border_controls }
+			multiply_temp_variable = { crisis_term = 0.5 }
+		}
+		add_to_temp_variable = { crisis_delta = crisis_term }
+
+		if = {
+			limit = { has_country_flag = DVE_crisis_rearm_joined }
+			set_temp_variable = { crisis_term = global.DVE_crisis_rearm }
+			multiply_temp_variable = { crisis_term = DVE_crisis_exp_rearm }
+			multiply_temp_variable = { crisis_term = global.DVE_crisis_c_rearm_k }
+			add_to_temp_variable = { crisis_delta = crisis_term }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_rearm_relief_neg }
+		}
+
+		# Shared instability: every country already fallen adds a little.
+		set_temp_variable = { crisis_term = global.DVE_crisis_fallen_all }
+		multiply_temp_variable = { crisis_term = global.DVE_crisis_c_fallen_k }
+		add_to_temp_variable = { crisis_delta = crisis_term }
+
+		# Siege: the bonus stage is calm, then the pressure builds.
+		if = {
+			limit = { has_idea = DVE_crisis_siege_2 }
+			set_temp_variable = { crisis_term = global.DVE_crisis_c_siege_k }
+			multiply_temp_variable = { crisis_term = 0.5 }
+			add_to_temp_variable = { crisis_delta = crisis_term }
+		}
+		if = {
+			limit = { has_idea = DVE_crisis_siege_3 }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_siege_k }
+		}
+
+		# Low stability.
+		if = {
+			limit = { has_stability < 0.5 }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_lowstab }
+		}
+		if = {
+			limit = { has_stability < 0.3 }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_lowstab }
+		}
+
+		# Relief from the player's decisions (negative numbers).
+		if = {
+			limit = { has_idea = DVE_crisis_energy_subsidies }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_relief_neg }
+		}
+		if = {
+			limit = { has_idea = DVE_crisis_deradicalisation }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_relief_neg }
+		}
+		if = {
+			limit = { has_idea = DVE_crisis_martial_law }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_relief_neg }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_relief_neg }
+		}
+		if = {
+			limit = { has_idea = DVE_crisis_emergency_powers }
+			add_to_temp_variable = { crisis_delta = global.DVE_crisis_c_relief_neg }
+		}
+
+		add_to_variable = { DVE_crisis_instab = crisis_delta }
+
+		# --- the order of the phases caps the meter ---
+		set_temp_variable = { crisis_cap = 100 }
+		if = {
+			limit = { NOT = { has_global_flag = DVE_crisis_siege } }
+			set_temp_variable = { crisis_cap = global.DVE_crisis_c_t3 }
+			add_to_temp_variable = { crisis_cap = -1 }
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = DVE_crisis_w1_done } }
+			set_temp_variable = { crisis_cap = global.DVE_crisis_c_t4 }
+			add_to_temp_variable = { crisis_cap = -1 }
+		}
+		else_if = {
+			limit = { NOT = { DVE_crisis_gate_open = yes } }
+			set_temp_variable = { crisis_cap = global.DVE_crisis_c_t4 }
+			add_to_temp_variable = { crisis_cap = -1 }
+		}
+		if = {
+			limit = { check_variable = { DVE_crisis_instab > crisis_cap } }
+			set_variable = { DVE_crisis_instab = crisis_cap }
+		}
+		if = {
+			limit = { check_variable = { DVE_crisis_instab < 0 } }
+			set_variable = { DVE_crisis_instab = 0 }
+		}
+
+		# --- level flags ---
+		if = {
+			limit = { check_variable = { DVE_crisis_instab > global.DVE_crisis_c_t1 } }
+			set_country_flag = DVE_crisis_lvl1
+		}
+		else = { clr_country_flag = DVE_crisis_lvl1 }
+		if = {
+			limit = { check_variable = { DVE_crisis_instab > global.DVE_crisis_c_t2 } }
+			set_country_flag = DVE_crisis_lvl2
+		}
+		else = { clr_country_flag = DVE_crisis_lvl2 }
+		if = {
+			limit = { check_variable = { DVE_crisis_instab > global.DVE_crisis_c_t3 } }
+			set_country_flag = DVE_crisis_lvl3
+		}
+		else = { clr_country_flag = DVE_crisis_lvl3 }
+		if = {
+			limit = { check_variable = { DVE_crisis_instab > global.DVE_crisis_c_t4 } }
+			set_country_flag = DVE_crisis_lvl4
+		}
+		else = { clr_country_flag = DVE_crisis_lvl4 }
+
+		# The radical fringes keep growing from level 2 up.
+		if = {
+			limit = { has_country_flag = DVE_crisis_lvl2 }
+			DVE_crisis_drift_effect = yes
+		}
+
+		# --- siege stages ---
+		if = {
+			limit = { has_global_flag = DVE_crisis_siege }
+			add_to_variable = { DVE_crisis_siege_weeks = 1 }
+			if = {
+				limit = {
+					has_idea = DVE_crisis_siege_1
+					check_variable = { DVE_crisis_siege_weeks > global.DVE_crisis_c_siege2_weeks }
+				}
+				swap_ideas = { remove_idea = DVE_crisis_siege_1 add_idea = DVE_crisis_siege_2 }
+			}
+			if = {
+				limit = {
+					has_idea = DVE_crisis_siege_2
+					check_variable = { DVE_crisis_siege_weeks > global.DVE_crisis_c_siege3_weeks }
+				}
+				swap_ideas = { remove_idea = DVE_crisis_siege_2 add_idea = DVE_crisis_siege_3 }
+				country_event = { id = dve_crisis.17 }
+			}
+		}
+
+		# --- phase 3: the first wave ---
+		if = {
+			limit = {
+				has_global_flag = DVE_crisis_siege
+				has_country_flag = DVE_crisis_lvl3
+				NOT = { has_country_flag = DVE_crisis_w1_started }
+				NOT = { has_country_flag = DVE_crisis_w1_done }
+				NOT = { has_country_flag = DVE_crisis_w1_cooldown }
+			}
+			DVE_crisis_w1_start_effect = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DVE_crisis_w1_started
+				NOT = { has_country_flag = DVE_crisis_w1_done }
+				check_variable = { global.DVE_crisis_day > DVE_crisis_w1_next_day }
+			}
+			DVE_crisis_w1_next_effect = yes
+		}
+
+		# --- phase 4: the second wave, in the order of the cascade ---
+		if = {
+			limit = {
+				has_country_flag = DVE_crisis_w1_done
+				has_country_flag = DVE_crisis_lvl4
+				NOT = { has_country_flag = DVE_crisis_w2_pending }
+				DVE_crisis_gate_open = yes
+				check_variable = { global.DVE_crisis_day > DVE_crisis_w2_ready_day }
+				check_variable = { global.DVE_crisis_day > global.DVE_crisis_next_fall_day }
+			}
+			set_country_flag = DVE_crisis_w2_pending
+			# One slot per spacing period: later countries wait their turn.
+			set_variable = { global.DVE_crisis_next_fall_day = global.DVE_crisis_day }
+			add_to_variable = { global.DVE_crisis_next_fall_day = global.DVE_crisis_c_spacing }
+			country_event = { id = dve_crisis.30 }
+		}
+	}
+}
+
+# Weekly popularity drift toward the fringes (country scope).
+DVE_crisis_drift_effect = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { DVE_crisis_flavor = 0 }
+				check_variable = { DVE_crisis_flavor = 2 }
+			}
+		}
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.002 }
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { DVE_crisis_flavor = 1 }
+				check_variable = { DVE_crisis_flavor = 2 }
+			}
+		}
+		add_popularity = { ideology = ultranationalism popularity = 0.002 }
+	}
+}
+
+
+# ------------------------------------------------------------
+#   PHASE 3 - FIRST WAVE (country scope)
+#   Event 21 -> gap -> 22 -> gap -> 23. Each event adds to the meter
+#   and puts one more state in a DMZ. If the meter falls well under
+#   the level-3 line before the next event, the revolt is contained.
+# ------------------------------------------------------------
+DVE_crisis_w1_start_effect = {
+	set_country_flag = DVE_crisis_w1_started
+	set_variable = { DVE_crisis_w1_stage = 1 }
+	set_variable = { DVE_crisis_w1_next_day = global.DVE_crisis_day }
+	add_to_variable = { DVE_crisis_w1_next_day = global.DVE_crisis_c_w1_gap }
+	if = {
+		limit = { check_variable = { global.DVE_crisis_phase < 3 } }
+		set_variable = { global.DVE_crisis_phase = 3 }
+		every_country = { news_event = { id = dve_crisis.20 } }
+	}
+	DVE_crisis_w1_hit_effect = yes
+	country_event = { id = dve_crisis.21 }
+}
+
+DVE_crisis_w1_next_effect = {
+	set_temp_variable = { crisis_hold = global.DVE_crisis_c_t3 }
+	subtract_from_temp_variable = { crisis_hold = global.DVE_crisis_c_w1_contain }
+	if = {
+		limit = { check_variable = { DVE_crisis_instab < crisis_hold } }
+		DVE_crisis_w1_contain_effect = yes
+	}
+	else_if = {
+		limit = { check_variable = { DVE_crisis_w1_stage = 1 } }
+		set_variable = { DVE_crisis_w1_stage = 2 }
+		set_variable = { DVE_crisis_w1_next_day = global.DVE_crisis_day }
+		add_to_variable = { DVE_crisis_w1_next_day = global.DVE_crisis_c_w1_gap }
+		DVE_crisis_w1_hit_effect = yes
+		country_event = { id = dve_crisis.22 }
+	}
+	else = {
+		set_variable = { DVE_crisis_w1_stage = 3 }
+		set_country_flag = DVE_crisis_w1_done
+		set_variable = { DVE_crisis_w2_ready_day = global.DVE_crisis_day }
+		add_to_variable = { DVE_crisis_w2_ready_day = global.DVE_crisis_c_w2_wait }
+		DVE_crisis_w1_hit_effect = yes
+		country_event = { id = dve_crisis.23 }
+	}
+}
+
+DVE_crisis_w1_hit_effect = {
+	add_to_variable = { DVE_crisis_instab = global.DVE_crisis_c_w1_hit }
+	random_owned_controlled_state = {
+		limit = {
+			is_capital = no
+			NOT = { is_demilitarized_zone = yes }
+		}
+		set_demilitarized_zone = yes
+		set_state_flag = DVE_crisis_dmz
+	}
+}
+
+DVE_crisis_w1_contain_effect = {
+	clr_country_flag = DVE_crisis_w1_started
+	set_variable = { DVE_crisis_w1_stage = 0 }
+	set_country_flag = { flag = DVE_crisis_w1_cooldown days = 70 value = 1 }
+	DVE_crisis_clear_dmz_effect = yes
+	country_event = { id = dve_crisis.24 }
+}
+
+# Country scope: every DMZ this system made goes back to normal.
+DVE_crisis_clear_dmz_effect = {
+	every_owned_state = {
+		limit = { has_state_flag = DVE_crisis_dmz }
+		set_demilitarized_zone = no
+		clr_state_flag = DVE_crisis_dmz
+	}
+}
+
+
+# ------------------------------------------------------------
+#   PHASE 4/5 - COLLAPSE AND CASCADE
+# ------------------------------------------------------------
+# Counts a fall without any contagion (country scope, once per country).
+DVE_crisis_mark_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = DVE_crisis_fallen } }
+		set_country_flag = DVE_crisis_fallen
+		clr_country_flag = DVE_crisis_w2_pending
+		DVE_crisis_clear_dmz_effect = yes
+		if = { limit = { has_idea = DVE_crisis_siege_1 } remove_ideas = DVE_crisis_siege_1 }
+		if = { limit = { has_idea = DVE_crisis_siege_2 } remove_ideas = DVE_crisis_siege_2 }
+		if = { limit = { has_idea = DVE_crisis_siege_3 } remove_ideas = DVE_crisis_siege_3 }
+		add_to_variable = { global.DVE_crisis_fallen_all = 1 }
+		if = {
+			limit = { check_variable = { DVE_crisis_tier = 1 } }
+			add_to_variable = { global.DVE_crisis_fallen_t1 = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { DVE_crisis_tier = 2 } }
+			add_to_variable = { global.DVE_crisis_fallen_t2 = 1 }
+		}
+		else = {
+			add_to_variable = { global.DVE_crisis_fallen_t3 = 1 }
+		}
+		# First fall starts the clocks of the later gates.
+		if = {
+			limit = { check_variable = { global.DVE_crisis_fallen_all = 1 } }
+			set_variable = { global.DVE_crisis_gate2_day = global.DVE_crisis_day }
+			add_to_variable = { global.DVE_crisis_gate2_day = global.DVE_crisis_c_gate2_days }
+			set_variable = { global.DVE_crisis_gate3_day = global.DVE_crisis_day }
+			add_to_variable = { global.DVE_crisis_gate3_day = global.DVE_crisis_c_gate3_days }
+			set_variable = { global.DVE_crisis_phase = 4 }
+		}
+	}
+}
+
+# A fall with its contagion and news (country scope).
+DVE_crisis_register_fall_effect = {
+	DVE_crisis_mark_effect = yes
+
+	# Contagion: every country still standing, then the neighbours.
+	if = {
+		limit = { check_variable = { DVE_crisis_tier = 1 } }
+		set_variable = { global.DVE_crisis_cont = global.DVE_crisis_c_cont_t1 }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_crisis_tier = 2 } }
+		set_variable = { global.DVE_crisis_cont = global.DVE_crisis_c_cont_t2 }
+	}
+	else = {
+		set_variable = { global.DVE_crisis_cont = global.DVE_crisis_c_cont_t3 }
+	}
+	every_country = {
+		limit = { DVE_crisis_in_play = yes }
+		add_to_variable = { DVE_crisis_instab = global.DVE_crisis_cont }
+	}
+	every_neighbor_country = {
+		limit = { DVE_crisis_in_play = yes }
+		add_to_variable = { DVE_crisis_instab = global.DVE_crisis_c_cont_nb }
+	}
+
+	# News: a big fall is world news, a medium one is news next door.
+	if = {
+		limit = { check_variable = { DVE_crisis_tier = 1 } }
+		every_country = { news_event = { id = dve_crisis.31 } }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_crisis_tier = 2 } }
+		every_neighbor_country = { news_event = { id = dve_crisis.31 } }
+	}
+}
+
+# Milestone news of the cascade (any scope, from the weekly step).
+DVE_crisis_milestones_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_crisis_g2_news }
+			check_variable = { global.DVE_crisis_fallen_all > 0 }
+			DVE_crisis_g2_open = yes
+		}
+		set_global_flag = DVE_crisis_g2_news
+		set_variable = { global.DVE_crisis_phase = 5 }
+		every_country = { news_event = { id = dve_crisis.32 } }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_crisis_g3_news }
+			check_variable = { global.DVE_crisis_fallen_all > 0 }
+			DVE_crisis_g3_open = yes
+		}
+		set_global_flag = DVE_crisis_g3_news
+		every_country = { news_event = { id = dve_crisis.33 } }
+	}
+}
+
+# The second wave itself, from event 30 (country scope). One branch
+# per tag: the existing civil wars and red revolutions, then a generic
+# split for everyone else.
+DVE_crisis_collapse_effect = {
+	DVE_crisis_register_fall_effect = yes
+
+	if = {
+		limit = { NOT = { DVE_crisis_already_split = yes } }
+
+		if = {
+			limit = { tag = ITA }
+			ITA_civil_war_effect = yes
+		}
+		else_if = {
+			limit = { tag = FRA }
+			FRA_civil_war_effect = yes
+		}
+		else_if = {
+			limit = { tag = GRE }
+			GRE_civil_war_start_effect = yes
+		}
+		else_if = {
+			limit = { tag = SPR }
+			ITA_red_spain_effect = yes
+		}
+		else_if = {
+			limit = { tag = GER }
+			ITA_red_germany_effect = yes
+		}
+		else_if = {
+			limit = { tag = ENG }
+			ITA_red_britain_effect = yes
+		}
+		else_if = {
+			limit = { tag = POR }
+			ITA_red_portugal_effect = yes
+		}
+		else_if = {
+			limit = { tag = POL }
+			ITA_red_poland_effect = yes
+		}
+		else_if = {
+			limit = { OR = { tag = SWE tag = NOR tag = DEN } }
+			ITA_red_scandinavia_effect = yes
+			if = { limit = { country_exists = SWE } SWE = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = NOR } NOR = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = DEN } DEN = { DVE_crisis_mark_effect = yes } }
+		}
+		else_if = {
+			limit = { OR = { tag = SER tag = CRO tag = BOS tag = SLV tag = MAC tag = MNT } }
+			ITA_red_yugoslavia_effect = yes
+			if = { limit = { country_exists = SER } SER = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = CRO } CRO = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = BOS } BOS = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = SLV } SLV = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = MAC } MAC = { DVE_crisis_mark_effect = yes } }
+			if = { limit = { country_exists = MNT } MNT = { DVE_crisis_mark_effect = yes } }
+		}
+		else = {
+			DVE_crisis_generic_collapse_effect = yes
+		}
+	}
+}
+
+# No ready-made split for this tag: a dynamic civil war, or a coup when
+# the country is too small to be cut in two (country scope).
+DVE_crisis_generic_collapse_effect = {
+	if = {
+		limit = { check_variable = { num_owned_states > 1 } }
+		if = {
+			limit = { check_variable = { DVE_crisis_flavor = 0 } }
+			DVE_crisis_split_left_effect = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_crisis_flavor = 1 } }
+			DVE_crisis_split_right_effect = yes
+		}
+		else = {
+			random_list = {
+				50 = { DVE_crisis_split_left_effect = yes }
+				50 = { DVE_crisis_split_right_effect = yes }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { DVE_crisis_flavor = 1 } }
+			DVE_crisis_coup_right_effect = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_crisis_flavor = 0 } }
+			DVE_crisis_coup_left_effect = yes
+		}
+		else = {
+			random_list = {
+				50 = { DVE_crisis_coup_left_effect = yes }
+				50 = { DVE_crisis_coup_right_effect = yes }
+			}
+		}
+	}
+}
+
+DVE_crisis_split_left_effect = {
+	start_civil_war = {
+		ideology = revolutionary_socialism
+		size = 0.45
+		army_ratio = 0.45
+		navy_ratio = 0.45
+		air_ratio = 0.45
+	}
+}
+
+DVE_crisis_split_right_effect = {
+	start_civil_war = {
+		ideology = ultranationalism
+		size = 0.45
+		army_ratio = 0.45
+		navy_ratio = 0.45
+		air_ratio = 0.45
+	}
+}
+
+DVE_crisis_coup_left_effect = {
+	set_politics = {
+		ruling_party = revolutionary_socialism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = revolutionary_socialism popularity = 0.40 }
+	create_country_leader = {
+		name = "Revolutionary Committee"
+		desc = "POLITICS_LEADER_DESC"
+		picture = ""
+		expire = "2100.1.1"
+		ideology = socialism
+	}
+	add_stability = -0.15
+}
+
+DVE_crisis_coup_right_effect = {
+	set_politics = {
+		ruling_party = ultranationalism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = ultranationalism popularity = 0.40 }
+	create_country_leader = {
+		name = "National Salvation Committee"
+		desc = "POLITICS_LEADER_DESC"
+		picture = ""
+		expire = "2100.1.1"
+		ideology = fascist
+	}
+	add_stability = -0.15
+}
+
+
+# ------------------------------------------------------------
+#   DEBUG HELPERS (called by decisions in DVE_crisis_decisions.txt)
+# ------------------------------------------------------------
+# Jump the clock forward (any scope).
+DVE_crisis_debug_skip_effect = {
+	add_to_variable = { global.DVE_crisis_day = 28 }
+	DVE_crisis_step_effect = yes
+}
+
+# Every table country to a given meter value is done with the
+# decisions themselves (set_variable inside every_country).
+
+# Stops the crisis for good (any scope): no more ticks, siege lifted.
+DVE_crisis_end_effect = {
+	set_global_flag = DVE_crisis_over
+	every_country = {
+		limit = { has_idea = DVE_crisis_siege_1 }
+		remove_ideas = DVE_crisis_siege_1
+	}
+	every_country = {
+		limit = { has_idea = DVE_crisis_siege_2 }
+		remove_ideas = DVE_crisis_siege_2
+	}
+	every_country = {
+		limit = { has_idea = DVE_crisis_siege_3 }
+		remove_ideas = DVE_crisis_siege_3
+	}
+	every_country = { DVE_crisis_clear_dmz_effect = yes }
+}

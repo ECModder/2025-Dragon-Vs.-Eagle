@@ -1,0 +1,22 @@
+# DvE - European crisis entry points (engine: DVE_crisis_effects.txt).
+on_actions = {
+
+	# on_startup has no scope: init runs inside a tag scope. The weekly
+	# director also inits by itself if this never ran.
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = GER }
+				GER = { DVE_crisis_init_effect = yes }
+			}
+		}
+	}
+
+	# Every country gets this each week; a 6-day lock flag lets only the
+	# first one run the director.
+	on_weekly = {
+		effect = {
+			DVE_crisis_director_effect = yes
+		}
+	}
+}

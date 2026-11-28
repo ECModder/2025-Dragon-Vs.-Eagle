@@ -1,0 +1,713 @@
+# ============================================================
+#   DvE - China: Party structure engine (PRC)
+#   Variables (all in the PRC scope, prefix DVE_PRC_):
+#     core            Core authority 0-100 (Xi Jinping)
+#     cc_full/cc_alt  Central Committee full (205) and alternate (171) members still in seat
+#     cc_loyalty      ideological loyalty of the Committee 0-100
+#     cc_pace         seats purged recently, net of co-optations (decays 8% a month)
+#     cmc             Central Military Commission seats filled (of 7)
+#     corruption, coup_risk, autonomy (provincial / Big Tech autonomous factions)  0-100
+#     supply, demand, fiscal   High-Tech supply, domestic demand, fiscal strain  0-100
+#     over_months     months of oversupply in a row (3 = China Shock 2.0)
+#     techno, commissars       cadres recruited by type
+#     psc_1..psc_7    person index in each Standing Committee slot = frame of the portrait sheet
+#     next            next calendar milestone (1 IV Plenum .. 5 Congress, 6 annual plenum, 7 next Congress)
+#   NO scripted-effect parameters anywhere: the game rejects calls like x = { A = b } and drops the rest of the file.
+#   Panel: common/scripted_guis/PRC_politburo_gui.txt. Numbers are tuned here and in the decisions.
+# ============================================================
+
+# ---------- small helpers (no scripted-effect parameters: the game rejects them in this mod) ----------
+
+DVE_PRC_clamp_all_effect = {
+	clamp_variable = { var = DVE_PRC_core min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_cc_loyalty min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_cc_full min = 60 max = 205 }
+	clamp_variable = { var = DVE_PRC_cc_alt min = 0 max = 171 }
+	clamp_variable = { var = DVE_PRC_cc_pace min = 0 max = 150 }
+	clamp_variable = { var = DVE_PRC_cmc min = 1 max = 7 }
+	clamp_variable = { var = DVE_PRC_corruption min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_coup_risk min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_autonomy min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_supply min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_demand min = 0 max = 100 }
+	clamp_variable = { var = DVE_PRC_fiscal min = 0 max = 100 }
+}
+
+# Values read by the panel: totals and bar frames 1..21 (0-100 in steps of 5%).
+DVE_PRC_refresh_effect = {
+	DVE_PRC_clamp_all_effect = yes
+	set_variable = { DVE_PRC_cc_total = DVE_PRC_cc_full }
+	add_to_variable = { DVE_PRC_cc_total = DVE_PRC_cc_alt }
+	set_variable = { DVE_PRC_f_core = DVE_PRC_core }
+	divide_variable = { DVE_PRC_f_core = 5 }
+	round_variable = DVE_PRC_f_core
+	add_to_variable = { DVE_PRC_f_core = 1 }
+	clamp_variable = { var = DVE_PRC_f_core min = 1 max = 21 }
+	set_variable = { DVE_PRC_f_supply = DVE_PRC_supply }
+	divide_variable = { DVE_PRC_f_supply = 5 }
+	round_variable = DVE_PRC_f_supply
+	add_to_variable = { DVE_PRC_f_supply = 1 }
+	clamp_variable = { var = DVE_PRC_f_supply min = 1 max = 21 }
+	set_variable = { DVE_PRC_f_demand = DVE_PRC_demand }
+	divide_variable = { DVE_PRC_f_demand = 5 }
+	round_variable = DVE_PRC_f_demand
+	add_to_variable = { DVE_PRC_f_demand = 1 }
+	clamp_variable = { var = DVE_PRC_f_demand min = 1 max = 21 }
+	set_variable = { DVE_PRC_f_loyal = DVE_PRC_cc_loyalty }
+	divide_variable = { DVE_PRC_f_loyal = 5 }
+	round_variable = DVE_PRC_f_loyal
+	add_to_variable = { DVE_PRC_f_loyal = 1 }
+	clamp_variable = { var = DVE_PRC_f_loyal min = 1 max = 21 }
+	set_variable = { DVE_PRC_gap = DVE_PRC_supply }
+	subtract_from_variable = { DVE_PRC_gap = DVE_PRC_demand }
+}
+
+# ---------- Central Committee ----------
+
+# Removes DVE_PRC_purge_n seats from the Committee (set it before calling) (55% full members, 45% alternates). Loyalty jumps, the pace counter rises.
+DVE_PRC_purge_effect = {
+	set_variable = { DVE_PRC_t_full = DVE_PRC_purge_n }
+	multiply_variable = { DVE_PRC_t_full = 0.55 }
+	set_variable = { DVE_PRC_t_alt = DVE_PRC_purge_n }
+	subtract_from_variable = { DVE_PRC_t_alt = DVE_PRC_t_full }
+	subtract_from_variable = { DVE_PRC_cc_full = DVE_PRC_t_full }
+	subtract_from_variable = { DVE_PRC_cc_alt = DVE_PRC_t_alt }
+	add_to_variable = { DVE_PRC_cc_pace = DVE_PRC_purge_n }
+	set_variable = { DVE_PRC_t_loy = DVE_PRC_purge_n }
+	multiply_variable = { DVE_PRC_t_loy = 1.2 }
+	add_to_variable = { DVE_PRC_cc_loyalty = DVE_PRC_t_loy }
+	DVE_PRC_clamp_all_effect = yes
+}
+
+# Promotes up to 12 alternates into vacant full seats (the "replacements").
+DVE_PRC_coopt_effect = {
+	set_variable = { DVE_PRC_t_vac = 205 }
+	subtract_from_variable = { DVE_PRC_t_vac = DVE_PRC_cc_full }
+	clamp_variable = { var = DVE_PRC_t_vac min = 0 max = 12 }
+	if = {
+		limit = { check_variable = { DVE_PRC_t_vac > DVE_PRC_cc_alt } }
+		set_variable = { DVE_PRC_t_vac = DVE_PRC_cc_alt }
+	}
+	add_to_variable = { DVE_PRC_cc_full = DVE_PRC_t_vac }
+	subtract_from_variable = { DVE_PRC_cc_alt = DVE_PRC_t_vac }
+	subtract_from_variable = { DVE_PRC_cc_pace = DVE_PRC_t_vac }
+	subtract_from_variable = { DVE_PRC_cc_pace = 4 }
+	DVE_PRC_clamp_all_effect = yes
+}
+
+# ---------- Standing Committee ----------
+
+# Removes the spirit of the person in DVE_PRC_tmp_person.
+DVE_PRC_psc_remove_person_effect = {
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 1 } } remove_ideas = DVE_PRC_psc_xi }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 2 } } remove_ideas = DVE_PRC_psc_li_qiang }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 3 } } remove_ideas = DVE_PRC_psc_zhao_leji }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 4 } } remove_ideas = DVE_PRC_psc_wang_huning }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 5 } } remove_ideas = DVE_PRC_psc_cai_qi }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 6 } } remove_ideas = DVE_PRC_psc_ding_xuexiang }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 7 } } remove_ideas = DVE_PRC_psc_li_xi }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 8 } } remove_ideas = DVE_PRC_psc_chen_miner }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 9 } } remove_ideas = DVE_PRC_psc_zhang_shengmin }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 10 } } remove_ideas = DVE_PRC_psc_yin_li }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 11 } } remove_ideas = DVE_PRC_psc_li_ganjie }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 12 } } remove_ideas = DVE_PRC_psc_chen_jining }
+}
+
+# Adds the spirit of the person in DVE_PRC_tmp_person.
+DVE_PRC_psc_add_person_effect = {
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 1 } } add_ideas = DVE_PRC_psc_xi }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 2 } } add_ideas = DVE_PRC_psc_li_qiang }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 3 } } add_ideas = DVE_PRC_psc_zhao_leji }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 4 } } add_ideas = DVE_PRC_psc_wang_huning }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 5 } } add_ideas = DVE_PRC_psc_cai_qi }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 6 } } add_ideas = DVE_PRC_psc_ding_xuexiang }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 7 } } add_ideas = DVE_PRC_psc_li_xi }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 8 } } add_ideas = DVE_PRC_psc_chen_miner }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 9 } } add_ideas = DVE_PRC_psc_zhang_shengmin }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 10 } } add_ideas = DVE_PRC_psc_yin_li }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 11 } } add_ideas = DVE_PRC_psc_li_ganjie }
+	if = { limit = { check_variable = { DVE_PRC_tmp_person = 12 } } add_ideas = DVE_PRC_psc_chen_jining }
+}
+
+# Puts person DVE_PRC_tmp_new (1-12) into slot DVE_PRC_tmp_slot (1-7).
+DVE_PRC_psc_swap_effect = {
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 1 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_1 } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 2 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_2 } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 3 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_3 } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 4 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_4 } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 5 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_5 } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 6 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_6 } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 7 } } set_variable = { DVE_PRC_tmp_person = DVE_PRC_psc_7 } }
+	DVE_PRC_psc_remove_person_effect = yes
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 1 } } set_variable = { DVE_PRC_psc_1 = DVE_PRC_tmp_new } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 2 } } set_variable = { DVE_PRC_psc_2 = DVE_PRC_tmp_new } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 3 } } set_variable = { DVE_PRC_psc_3 = DVE_PRC_tmp_new } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 4 } } set_variable = { DVE_PRC_psc_4 = DVE_PRC_tmp_new } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 5 } } set_variable = { DVE_PRC_psc_5 = DVE_PRC_tmp_new } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 6 } } set_variable = { DVE_PRC_psc_6 = DVE_PRC_tmp_new } }
+	if = { limit = { check_variable = { DVE_PRC_tmp_slot = 7 } } set_variable = { DVE_PRC_psc_7 = DVE_PRC_tmp_new } }
+	set_variable = { DVE_PRC_tmp_person = DVE_PRC_tmp_new }
+	DVE_PRC_psc_add_person_effect = yes
+}
+
+# ---------- Cadres (new generals), chosen by event dve_prc.15 ----------
+
+DVE_PRC_cadre_commissar_effect = {
+	add_to_variable = { DVE_PRC_commissars = 1 }
+	add_to_variable = { DVE_PRC_cc_loyalty = 1.5 }
+	add_to_variable = { DVE_PRC_coup_risk = -3 }
+	if = { limit = { NOT = { has_idea = DVE_PRC_commissar_cadres } } add_ideas = DVE_PRC_commissar_cadres }
+	if = {
+		limit = { check_variable = { DVE_PRC_commissars < 2 } }
+		create_corps_commander = {
+			name = "Zhou Wenhui"
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { politically_connected defensive_doctrine }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { DVE_PRC_commissars < 3 } }
+		create_corps_commander = {
+			name = "Liu Zhenhua"
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { politically_connected organizer }
+		}
+	}
+	else = {
+		create_corps_commander = {
+			name = "Sun Guoliang"
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { politically_connected defensive_doctrine }
+		}
+	}
+	DVE_PRC_clamp_all_effect = yes
+}
+
+DVE_PRC_cadre_technocrat_effect = {
+	add_to_variable = { DVE_PRC_techno = 1 }
+	add_to_variable = { DVE_PRC_cc_loyalty = -1 }
+	if = { limit = { NOT = { has_idea = DVE_PRC_technocrat_cadres } } add_ideas = DVE_PRC_technocrat_cadres }
+	if = {
+		limit = { check_variable = { DVE_PRC_techno < 2 } }
+		create_corps_commander = {
+			name = "Gao Yuming"
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+			traits = { offensive_doctrine brilliant_strategist }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { DVE_PRC_techno < 3 } }
+		create_corps_commander = {
+			name = "Lin Zhaoxing"
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+			traits = { offensive_doctrine armor_officer }
+		}
+	}
+	else = {
+		create_corps_commander = {
+			name = "Tang Weimin"
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 3
+			traits = { offensive_doctrine logistics_wizard }
+		}
+	}
+	DVE_PRC_clamp_all_effect = yes
+}
+
+# ---------- threshold spirits (called monthly and after plenum / CCDI decisions) ----------
+
+DVE_PRC_sync_effect = {
+	# Core authority: below 50 faction infighting, above 80 the centralisation decisions open
+	if = {
+		limit = { check_variable = { DVE_PRC_core < 50 } }
+		if = { limit = { NOT = { has_idea = DVE_PRC_core_weak } } add_ideas = DVE_PRC_core_weak }
+	}
+	else = {
+		if = { limit = { has_idea = DVE_PRC_core_weak } remove_ideas = DVE_PRC_core_weak }
+	}
+	if = {
+		limit = { check_variable = { DVE_PRC_core > 80 } }
+		set_country_flag = DVE_PRC_core_strong
+	}
+	else = {
+		clr_country_flag = DVE_PRC_core_strong
+	}
+
+	# Committee emptied too fast without replacements
+	if = {
+		limit = { DVE_PRC_cc_hollow = yes }
+		if = { limit = { NOT = { has_idea = DVE_PRC_hollow_cc } } add_ideas = DVE_PRC_hollow_cc }
+	}
+	else = {
+		if = { limit = { has_idea = DVE_PRC_hollow_cc } remove_ideas = DVE_PRC_hollow_cc }
+	}
+
+	# Bureaucratic corruption tiers
+	if = {
+		limit = { check_variable = { DVE_PRC_corruption > 74 } }
+		if = { limit = { has_idea = DVE_PRC_corruption_1 } remove_ideas = DVE_PRC_corruption_1 }
+		if = { limit = { NOT = { has_idea = DVE_PRC_corruption_2 } } add_ideas = DVE_PRC_corruption_2 }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_PRC_corruption > 49 } }
+		if = { limit = { has_idea = DVE_PRC_corruption_2 } remove_ideas = DVE_PRC_corruption_2 }
+		if = { limit = { NOT = { has_idea = DVE_PRC_corruption_1 } } add_ideas = DVE_PRC_corruption_1 }
+	}
+	else = {
+		if = { limit = { has_idea = DVE_PRC_corruption_1 } remove_ideas = DVE_PRC_corruption_1 }
+		if = { limit = { has_idea = DVE_PRC_corruption_2 } remove_ideas = DVE_PRC_corruption_2 }
+	}
+
+	# Central Military Commission
+	if = {
+		limit = { check_variable = { DVE_PRC_cmc < 3 } }
+		if = { limit = { has_idea = DVE_PRC_cmc_depleted } remove_ideas = DVE_PRC_cmc_depleted }
+		if = { limit = { NOT = { has_idea = DVE_PRC_cmc_hollow } } add_ideas = DVE_PRC_cmc_hollow }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_PRC_cmc < 5 } }
+		if = { limit = { has_idea = DVE_PRC_cmc_hollow } remove_ideas = DVE_PRC_cmc_hollow }
+		if = { limit = { NOT = { has_idea = DVE_PRC_cmc_depleted } } add_ideas = DVE_PRC_cmc_depleted }
+	}
+	else = {
+		if = { limit = { has_idea = DVE_PRC_cmc_hollow } remove_ideas = DVE_PRC_cmc_hollow }
+		if = { limit = { has_idea = DVE_PRC_cmc_depleted } remove_ideas = DVE_PRC_cmc_depleted }
+	}
+
+	# Fiscal strain
+	if = {
+		limit = { check_variable = { DVE_PRC_fiscal > 69 } }
+		if = { limit = { NOT = { has_idea = DVE_PRC_fiscal_crunch } } add_ideas = DVE_PRC_fiscal_crunch }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_PRC_fiscal < 55 } }
+		if = { limit = { has_idea = DVE_PRC_fiscal_crunch } remove_ideas = DVE_PRC_fiscal_crunch }
+	}
+}
+
+# ---------- economic line (one at a time) ----------
+
+# Clears the economic line; the caller then adds DVE_PRC_econ_squeeze / nfqp / stimulus / prosperity.
+DVE_PRC_econ_clear_effect = {
+	if = { limit = { has_idea = DVE_PRC_econ_squeeze } remove_ideas = DVE_PRC_econ_squeeze }
+	if = { limit = { has_idea = DVE_PRC_econ_nfqp } remove_ideas = DVE_PRC_econ_nfqp }
+	if = { limit = { has_idea = DVE_PRC_econ_stimulus } remove_ideas = DVE_PRC_econ_stimulus }
+	if = { limit = { has_idea = DVE_PRC_econ_prosperity } remove_ideas = DVE_PRC_econ_prosperity }
+}
+
+# Clears Xi Jinping Thought; the caller then adds DVE_PRC_xi_thought_0..3.
+DVE_PRC_xi_clear_effect = {
+	if = { limit = { has_idea = DVE_PRC_xi_thought_0 } remove_ideas = DVE_PRC_xi_thought_0 }
+	if = { limit = { has_idea = DVE_PRC_xi_thought_1 } remove_ideas = DVE_PRC_xi_thought_1 }
+	if = { limit = { has_idea = DVE_PRC_xi_thought_2 } remove_ideas = DVE_PRC_xi_thought_2 }
+	if = { limit = { has_idea = DVE_PRC_xi_thought_3 } remove_ideas = DVE_PRC_xi_thought_3 }
+}
+
+# ---------- monthly tick ----------
+
+DVE_PRC_monthly_effect = {
+	# decay of the purge counter and of the purge-driven loyalty
+	multiply_variable = { DVE_PRC_cc_pace = 0.92 }
+	add_to_variable = { DVE_PRC_cc_loyalty = -0.4 }
+	clamp_variable = { var = DVE_PRC_cc_loyalty min = 30 max = 100 }
+
+	# balance of power: Party control vs technocratic autonomy
+	if = {
+		limit = { DVE_PRC_techno_leaning = yes }
+		add_to_variable = { DVE_PRC_corruption = 0.6 }
+		add_to_variable = { DVE_PRC_autonomy = 0.7 }
+		add_to_variable = { DVE_PRC_coup_risk = -0.5 }
+	}
+	else_if = {
+		limit = { power_balance_value = { id = PRC_party_line_balance value > 0.0 } }
+		add_to_variable = { DVE_PRC_corruption = 0.25 }
+		add_to_variable = { DVE_PRC_autonomy = 0.3 }
+	}
+	else_if = {
+		limit = { DVE_PRC_control_leaning = yes }
+		# less feedback from the provinces: overproduction and local crises build up
+		add_to_variable = { DVE_PRC_corruption = -0.4 }
+		add_to_variable = { DVE_PRC_autonomy = -0.3 }
+		add_to_variable = { DVE_PRC_supply = 0.6 }
+		add_to_variable = { DVE_PRC_coup_risk = 0.5 }
+	}
+	else = {
+		add_to_variable = { DVE_PRC_corruption = -0.1 }
+		add_to_variable = { DVE_PRC_autonomy = -0.1 }
+	}
+
+	# corruption baseline, anti-corruption and technocrats without study sessions
+	add_to_variable = { DVE_PRC_corruption = 0.35 }
+	if = { limit = { has_idea = DVE_PRC_psc_li_xi } add_to_variable = { DVE_PRC_corruption = -0.5 } }
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_techno > 0 }
+			NOT = { has_country_flag = DVE_PRC_study_recent }
+		}
+		set_variable = { DVE_PRC_t_c = DVE_PRC_techno }
+		multiply_variable = { DVE_PRC_t_c = 0.5 }
+		add_to_variable = { DVE_PRC_corruption = DVE_PRC_t_c }
+	}
+
+	# coup / sabotage risk
+	if = { limit = { check_variable = { DVE_PRC_corruption > 50 } } add_to_variable = { DVE_PRC_coup_risk = 1 } }
+	if = { limit = { check_variable = { DVE_PRC_core < 50 } } add_to_variable = { DVE_PRC_coup_risk = 1.5 } }
+	if = { limit = { check_variable = { DVE_PRC_autonomy > 50 } } add_to_variable = { DVE_PRC_coup_risk = 1 } }
+	if = { limit = { check_variable = { DVE_PRC_core > 60 } } add_to_variable = { DVE_PRC_coup_risk = -1 } }
+
+	# economic line drifts
+	if = {
+		limit = { has_idea = DVE_PRC_econ_squeeze }
+		add_to_variable = { DVE_PRC_supply = 0.5 }
+		add_to_variable = { DVE_PRC_demand = -0.3 }
+		add_to_variable = { DVE_PRC_fiscal = -0.4 }
+	}
+	else_if = {
+		limit = { has_idea = DVE_PRC_econ_nfqp }
+		add_to_variable = { DVE_PRC_supply = 1.2 }
+		add_to_variable = { DVE_PRC_demand = -0.2 }
+		add_to_variable = { DVE_PRC_fiscal = 0.4 }
+	}
+	else_if = {
+		limit = { has_idea = DVE_PRC_econ_stimulus }
+		add_to_variable = { DVE_PRC_supply = 0.1 }
+		add_to_variable = { DVE_PRC_demand = 1.0 }
+		add_to_variable = { DVE_PRC_fiscal = 0.8 }
+	}
+	else_if = {
+		limit = { has_idea = DVE_PRC_econ_prosperity }
+		add_to_variable = { DVE_PRC_supply = 0.4 }
+		add_to_variable = { DVE_PRC_demand = 0.9 }
+		add_to_variable = { DVE_PRC_fiscal = 0.5 }
+	}
+	add_to_variable = { DVE_PRC_fiscal = 0.4 }
+	if = { limit = { check_variable = { DVE_PRC_gap > 25 } } add_to_variable = { DVE_PRC_fiscal = 0.5 } }
+	# slow reversion of the two sides when nobody pushes
+	add_to_variable = { DVE_PRC_supply = -0.2 }
+	add_to_variable = { DVE_PRC_demand = -0.1 }
+	DVE_PRC_clamp_all_effect = yes
+	set_variable = { DVE_PRC_gap = DVE_PRC_supply }
+	subtract_from_variable = { DVE_PRC_gap = DVE_PRC_demand }
+
+	# China Shock 2.0: too much supply for too long
+	if = {
+		limit = { check_variable = { DVE_PRC_gap > 35 } }
+		add_to_variable = { DVE_PRC_over_months = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_PRC_over_months > 0 } }
+		add_to_variable = { DVE_PRC_over_months = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_over_months > 2 }
+			NOT = { has_idea = DVE_PRC_china_shock }
+		}
+		add_ideas = DVE_PRC_china_shock
+		country_event = { id = dve_prc.14 days = 2 }
+	}
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_over_months < 1 }
+			has_idea = DVE_PRC_china_shock
+		}
+		remove_ideas = DVE_PRC_china_shock
+		if = { limit = { has_idea = DVE_PRC_tariff_wall } remove_ideas = DVE_PRC_tariff_wall }
+	}
+
+	# core authority
+	if = { limit = { check_variable = { DVE_PRC_cc_loyalty > 69 } } add_to_variable = { DVE_PRC_core = 0.5 } }
+	if = { limit = { check_variable = { DVE_PRC_cc_loyalty < 40 } } add_to_variable = { DVE_PRC_core = -0.6 } }
+	if = { limit = { check_variable = { DVE_PRC_corruption > 60 } } add_to_variable = { DVE_PRC_core = -0.5 } }
+	if = { limit = { check_variable = { DVE_PRC_corruption < 30 } } add_to_variable = { DVE_PRC_core = 0.3 } }
+	if = { limit = { check_variable = { DVE_PRC_autonomy > 55 } } add_to_variable = { DVE_PRC_core = -0.4 } }
+	if = { limit = { check_variable = { DVE_PRC_coup_risk > 60 } } add_to_variable = { DVE_PRC_core = -0.4 } }
+	add_to_variable = { DVE_PRC_core = 0.1 }
+	DVE_PRC_clamp_all_effect = yes
+	DVE_PRC_sync_effect = yes
+
+	# cadre rounds: a new general to place every 8 months
+	add_to_variable = { DVE_PRC_cadre_timer = 1 }
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_cadre_timer > 7 }
+			NOT = { has_country_flag = DVE_PRC_cadre_pending }
+		}
+		set_variable = { DVE_PRC_cadre_timer = 0 }
+		set_country_flag = DVE_PRC_cadre_pending
+		country_event = { id = dve_prc.15 days = 3 }
+	}
+
+	# events driven by the meters (is_triggered_only events, 150-day lock flags)
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_core < 50 }
+			NOT = { has_country_flag = DVE_PRC_fronda_lock }
+		}
+		random_list = {
+			35 = {
+				set_country_flag = { flag = DVE_PRC_fronda_lock days = 150 }
+				country_event = { id = dve_prc.12 days = 2 }
+			}
+			65 = { }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_coup_risk > 60 }
+			NOT = { has_country_flag = DVE_PRC_coup_lock }
+		}
+		random_list = {
+			25 = {
+				set_country_flag = { flag = DVE_PRC_coup_lock days = 150 }
+				country_event = { id = dve_prc.13 days = 2 }
+			}
+			75 = { }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { DVE_PRC_techno > 0 }
+			check_variable = { DVE_PRC_corruption > 45 }
+			NOT = { has_country_flag = DVE_PRC_study_recent }
+			NOT = { has_country_flag = DVE_PRC_scandal_lock }
+		}
+		random_list = {
+			20 = {
+				set_country_flag = { flag = DVE_PRC_scandal_lock days = 180 }
+				country_event = { id = dve_prc.16 days = 2 }
+			}
+			80 = { }
+		}
+	}
+	DVE_PRC_refresh_effect = yes
+}
+
+# ---------- calendar (daily) ----------
+
+DVE_PRC_calendar_effect = {
+	# Fourth Plenum, October 2025: 15th Five-Year Plan
+	if = {
+		limit = {
+			date > 2025.10.19
+			date < 2025.12.20
+			NOT = { has_global_flag = DVE_PRC_p4_fired }
+		}
+		set_global_flag = DVE_PRC_p4_fired
+		set_country_flag = { flag = DVE_PRC_p4_open days = 45 }
+		set_country_flag = DVE_PRC_p4_pending
+		set_variable = { DVE_PRC_next = 2 }
+		country_event = { id = dve_prc.1 hours = 12 }
+	}
+	if = {
+		limit = { has_country_flag = DVE_PRC_p4_pending NOT = { has_country_flag = DVE_PRC_p4_open } }
+		clr_country_flag = DVE_PRC_p4_pending
+		country_event = { id = dve_prc.2 }
+	}
+
+	# Fifth Plenum, October 2026: Party discipline and purges
+	if = {
+		limit = {
+			date > 2026.10.25
+			date < 2026.12.31
+			NOT = { has_global_flag = DVE_PRC_p5_fired }
+		}
+		set_global_flag = DVE_PRC_p5_fired
+		set_country_flag = { flag = DVE_PRC_p5_open days = 45 }
+		set_country_flag = DVE_PRC_p5_pending
+		set_variable = { DVE_PRC_next = 3 }
+		country_event = { id = dve_prc.3 hours = 12 }
+	}
+	if = {
+		limit = { has_country_flag = DVE_PRC_p5_pending NOT = { has_country_flag = DVE_PRC_p5_open } }
+		clr_country_flag = DVE_PRC_p5_pending
+		country_event = { id = dve_prc.4 }
+	}
+
+	# Sixth Plenum, mid 2027: ideological resolution
+	if = {
+		limit = {
+			date > 2027.6.19
+			date < 2027.8.15
+			NOT = { has_global_flag = DVE_PRC_p6_fired }
+		}
+		set_global_flag = DVE_PRC_p6_fired
+		set_country_flag = { flag = DVE_PRC_p6_open days = 45 }
+		set_country_flag = DVE_PRC_p6_pending
+		set_variable = { DVE_PRC_next = 4 }
+		country_event = { id = dve_prc.5 hours = 12 }
+	}
+	if = {
+		limit = { has_country_flag = DVE_PRC_p6_pending NOT = { has_country_flag = DVE_PRC_p6_open } }
+		clr_country_flag = DVE_PRC_p6_pending
+		country_event = { id = dve_prc.6 }
+	}
+
+	# Seventh Plenum, autumn 2027: logistics and delegate vetting
+	if = {
+		limit = {
+			date > 2027.9.19
+			date < 2027.10.20
+			NOT = { has_global_flag = DVE_PRC_p7_fired }
+		}
+		set_global_flag = DVE_PRC_p7_fired
+		set_country_flag = { flag = DVE_PRC_p7_open days = 30 }
+		set_country_flag = DVE_PRC_p7_pending
+		set_variable = { DVE_PRC_next = 5 }
+		country_event = { id = dve_prc.7 hours = 12 }
+	}
+	if = {
+		limit = { has_country_flag = DVE_PRC_p7_pending NOT = { has_country_flag = DVE_PRC_p7_open } }
+		clr_country_flag = DVE_PRC_p7_pending
+		country_event = { id = dve_prc.8 }
+	}
+
+	# 21st Party Congress, late October 2027
+	if = {
+		limit = {
+			date > 2027.10.24
+			date < 2027.12.31
+			NOT = { has_global_flag = DVE_PRC_congress21_fired }
+		}
+		set_global_flag = DVE_PRC_congress21_fired
+		set_variable = { DVE_PRC_next = 6 }
+		country_event = { id = dve_prc.9 hours = 12 }
+	}
+
+	# annual plenums of the next cycle (2028-2031), then the 22nd Congress
+	if = {
+		limit = { date > 2028.10.14 date < 2028.12.31 NOT = { has_global_flag = DVE_PRC_annual_2028 } }
+		set_global_flag = DVE_PRC_annual_2028
+		country_event = { id = dve_prc.17 hours = 12 }
+	}
+	if = {
+		limit = { date > 2029.10.14 date < 2029.12.31 NOT = { has_global_flag = DVE_PRC_annual_2029 } }
+		set_global_flag = DVE_PRC_annual_2029
+		country_event = { id = dve_prc.17 hours = 12 }
+	}
+	if = {
+		limit = { date > 2030.10.14 date < 2030.12.31 NOT = { has_global_flag = DVE_PRC_annual_2030 } }
+		set_global_flag = DVE_PRC_annual_2030
+		country_event = { id = dve_prc.17 hours = 12 }
+	}
+	if = {
+		limit = { date > 2031.10.14 date < 2031.12.31 NOT = { has_global_flag = DVE_PRC_annual_2031 } }
+		set_global_flag = DVE_PRC_annual_2031
+		set_variable = { DVE_PRC_next = 7 }
+		country_event = { id = dve_prc.17 hours = 12 }
+	}
+	if = {
+		limit = {
+			date > 2032.10.24
+			date < 2032.12.31
+			NOT = { has_global_flag = DVE_PRC_congress22_fired }
+		}
+		set_global_flag = DVE_PRC_congress22_fired
+		clr_country_flag = DVE_PRC_term_done
+		clr_country_flag = DVE_PRC_cc_renewed
+		set_variable = { DVE_PRC_next = 6 }
+		country_event = { id = dve_prc.9 hours = 12 }
+	}
+}
+
+DVE_PRC_daily_effect = {
+	DVE_PRC_calendar_effect = yes
+	if = {
+		limit = { NOT = { has_country_flag = DVE_PRC_month_lock } }
+		set_country_flag = { flag = DVE_PRC_month_lock days = 30 }
+		DVE_PRC_monthly_effect = yes
+	}
+	DVE_PRC_refresh_effect = yes
+}
+
+# ---------- initialisation (first day, also on old saves) ----------
+
+DVE_PRC_init_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = DVE_PRC_init_done } }
+		set_country_flag = DVE_PRC_init_done
+		set_variable = { DVE_PRC_core = 75 }
+		set_variable = { DVE_PRC_cc_full = 205 }
+		set_variable = { DVE_PRC_cc_alt = 171 }
+		set_variable = { DVE_PRC_cc_loyalty = 60 }
+		set_variable = { DVE_PRC_cc_pace = 0 }
+		set_variable = { DVE_PRC_cmc = 5 }
+		set_variable = { DVE_PRC_corruption = 35 }
+		set_variable = { DVE_PRC_coup_risk = 15 }
+		set_variable = { DVE_PRC_autonomy = 20 }
+		set_variable = { DVE_PRC_supply = 55 }
+		set_variable = { DVE_PRC_demand = 40 }
+		set_variable = { DVE_PRC_fiscal = 50 }
+		set_variable = { DVE_PRC_over_months = 0 }
+		set_variable = { DVE_PRC_techno = 0 }
+		set_variable = { DVE_PRC_commissars = 0 }
+		set_variable = { DVE_PRC_cadre_timer = 0 }
+		set_variable = { DVE_PRC_congress_no = 21 }
+		set_variable = { DVE_PRC_next = 1 }
+		if = { limit = { date > 2025.12.20 } set_variable = { DVE_PRC_next = 2 } }
+		if = { limit = { date > 2026.12.31 } set_variable = { DVE_PRC_next = 3 } }
+		if = { limit = { date > 2027.8.15 } set_variable = { DVE_PRC_next = 4 } }
+		if = { limit = { date > 2027.10.20 } set_variable = { DVE_PRC_next = 5 } }
+		if = { limit = { date > 2027.12.31 } set_variable = { DVE_PRC_next = 6 } }
+
+		# the Standing Committee of 2022
+		set_variable = { DVE_PRC_psc_1 = 1 }
+		set_variable = { DVE_PRC_psc_2 = 2 }
+		set_variable = { DVE_PRC_psc_3 = 3 }
+		set_variable = { DVE_PRC_psc_4 = 4 }
+		set_variable = { DVE_PRC_psc_5 = 5 }
+		set_variable = { DVE_PRC_psc_6 = 6 }
+		set_variable = { DVE_PRC_psc_7 = 7 }
+		add_ideas = {
+			DVE_PRC_psc_xi
+			DVE_PRC_psc_li_qiang
+			DVE_PRC_psc_zhao_leji
+			DVE_PRC_psc_wang_huning
+			DVE_PRC_psc_cai_qi
+			DVE_PRC_psc_ding_xuexiang
+			DVE_PRC_psc_li_xi
+			DVE_PRC_econ_squeeze
+			DVE_PRC_xi_thought_0
+		}
+
+		# replaces the vanilla 1936 bar of the Communist Party
+		if = {
+			limit = { has_power_balance = { id = PRC_communist_power_struggle } }
+			remove_power_balance = { id = PRC_communist_power_struggle }
+		}
+		if = {
+			limit = { NOT = { has_power_balance = { id = PRC_party_line_balance } } }
+			set_power_balance = {
+				id = PRC_party_line_balance
+				left_side = PRC_bop_control
+				right_side = PRC_bop_technocrat
+				set_value = -0.15
+			}
+		}
+		DVE_PRC_sync_effect = yes
+		DVE_PRC_refresh_effect = yes
+	}
+}

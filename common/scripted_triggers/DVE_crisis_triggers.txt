@@ -1,0 +1,93 @@
+# ============================================================
+#   DvE - European crisis triggers (see DVE_crisis_config.txt)
+# ============================================================
+
+# --- country scope ---
+# In the table with a chain (tiers 1-3).
+DVE_crisis_participant = { check_variable = { DVE_crisis_tier > 0 } }
+
+# Meter running and the country has not fallen yet.
+DVE_crisis_in_play = {
+	DVE_crisis_participant = yes
+	has_country_flag = DVE_crisis_active
+	NOT = { has_country_flag = DVE_crisis_fallen }
+}
+
+# Cascade gates (config, section 5): tier 2 after enough tier-1 falls
+# or enough days from the first fall; tier 3 the same on all falls.
+DVE_crisis_g2_open = {
+	OR = {
+		check_variable = { global.DVE_crisis_fallen_t1 = global.DVE_crisis_c_gate2_count }
+		check_variable = { global.DVE_crisis_fallen_t1 > global.DVE_crisis_c_gate2_count }
+		check_variable = { global.DVE_crisis_day > global.DVE_crisis_gate2_day }
+	}
+}
+DVE_crisis_g3_open = {
+	OR = {
+		check_variable = { global.DVE_crisis_fallen_all = global.DVE_crisis_c_gate3_count }
+		check_variable = { global.DVE_crisis_fallen_all > global.DVE_crisis_c_gate3_count }
+		check_variable = { global.DVE_crisis_day > global.DVE_crisis_gate3_day }
+	}
+}
+
+# Gate for this country's tier (country scope).
+DVE_crisis_gate_open = {
+	OR = {
+		check_variable = { DVE_crisis_tier = 1 }
+		AND = { check_variable = { DVE_crisis_tier = 2 } DVE_crisis_g2_open = yes }
+		AND = { check_variable = { DVE_crisis_tier = 3 } DVE_crisis_g3_open = yes }
+	}
+}
+
+# --- any scope ---
+DVE_crisis_ukraine_over = {
+	OR = {
+		RUS = { has_country_flag = RUS_ukraine_war_over }
+		UKR = { has_country_flag = UKR_ukraine_war_over }
+	}
+}
+
+# Phase 0: date reached and the Ukraine war over plus the delay (or the late date).
+DVE_crisis_p0_due = {
+	check_variable = { global.DVE_crisis_day > global.DVE_crisis_d_p0 }
+	OR = {
+		check_variable = { global.DVE_crisis_c_ukr_wait = 0 }
+		check_variable = { global.DVE_crisis_day > global.DVE_crisis_d_p0_late }
+		AND = {
+			has_global_flag = DVE_crisis_ukr_seen
+			check_variable = { global.DVE_crisis_day > global.DVE_crisis_ukr_ready_day }
+		}
+	}
+}
+
+DVE_crisis_p1_due = {
+	check_variable = { global.DVE_crisis_day > global.DVE_crisis_p1_day }
+}
+
+# Phase 2: enough countries at level 2, or the latest day reached.
+DVE_crisis_siege_due = {
+	OR = {
+		check_variable = { global.DVE_crisis_lvl2_count = global.DVE_crisis_c_siege_min }
+		check_variable = { global.DVE_crisis_lvl2_count > global.DVE_crisis_c_siege_min }
+		check_variable = { global.DVE_crisis_day > global.DVE_crisis_siege_latest_day }
+	}
+}
+
+# A country already split by another system (Italy tree, debug, event).
+DVE_crisis_already_split = {
+	OR = {
+		AND = { tag = ITA has_country_flag = ITA_civil_war }
+		AND = { tag = FRA has_country_flag = FRA_civil_war }
+		AND = { tag = GRE has_global_flag = GRE_civil_war }
+		AND = { tag = SPR country_exists = SPA }
+		AND = { tag = GER country_exists = GDR }
+		AND = { tag = ENG country_exists = SRB }
+		AND = { tag = POR country_exists = PRS }
+		AND = { tag = POL country_exists = PPR }
+		AND = { OR = { tag = SWE tag = NOR tag = DEN } country_exists = SSR }
+		AND = {
+			OR = { tag = SER tag = CRO tag = BOS tag = SLV tag = MAC tag = MNT }
+			country_exists = YUG
+		}
+	}
+}

@@ -1,0 +1,403 @@
+# DvE - China party structure: plenums, congress, factional events, cadres, China Shock 2.0.
+# Fired by DVE_PRC_calendar_effect / DVE_PRC_monthly_effect (common/scripted_effects/DVE_PRC_effects.txt). Text only (no picture).
+
+add_namespace = dve_prc
+
+country_event = {
+	id = dve_prc.1
+	title = dve_prc.1.t
+	desc = dve_prc.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.1.a
+		ai_chance = { base = 1 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.2
+	title = dve_prc.2.t
+	desc = dve_prc.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.2.a
+		ai_chance = { base = 1 }
+		add_to_variable = { DVE_PRC_core = -4 }
+		add_to_variable = { DVE_PRC_fiscal = 4 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.3
+	title = dve_prc.3.t
+	desc = dve_prc.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.3.a
+		ai_chance = { base = 1 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.4
+	title = dve_prc.4.t
+	desc = dve_prc.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.4.a
+		ai_chance = { base = 1 }
+		add_to_variable = { DVE_PRC_core = -5 }
+		add_to_variable = { DVE_PRC_corruption = 3 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.5
+	title = dve_prc.5.t
+	desc = dve_prc.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.5.a
+		ai_chance = { base = 1 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.6
+	title = dve_prc.6.t
+	desc = dve_prc.6.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.6.a
+		ai_chance = { base = 1 }
+		add_to_variable = { DVE_PRC_core = -3 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.7
+	title = dve_prc.7.t
+	desc = dve_prc.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.7.a
+		ai_chance = { base = 1 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.8
+	title = dve_prc.8.t
+	desc = dve_prc.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.8.a
+		ai_chance = { base = 1 }
+		add_to_variable = { DVE_PRC_core = -3 }
+		add_to_variable = { DVE_PRC_cc_loyalty = -3 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.9
+	title = dve_prc.9.t
+	desc = dve_prc.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.9.a
+		ai_chance = { base = 5 }
+		set_country_flag = DVE_PRC_term_done
+		add_to_variable = { DVE_PRC_congress_no = 1 }
+		if = { limit = { check_variable = { DVE_PRC_core > 64 } } add_to_variable = { DVE_PRC_core = 6 } add_to_variable = { DVE_PRC_cc_loyalty = 3 } }
+		else = { add_to_variable = { DVE_PRC_core = -4 } add_to_variable = { DVE_PRC_autonomy = 4 } add_to_variable = { DVE_PRC_cc_loyalty = -5 } }
+		if = { limit = { has_country_flag = DVE_PRC_congress_prepared has_country_flag = DVE_PRC_delegates_vetted } add_to_variable = { DVE_PRC_core = 3 } }
+		DVE_PRC_refresh_effect = yes
+		country_event = { id = dve_prc.10 days = 2 }
+	}
+
+	option = {
+		name = dve_prc.9.b
+		trigger = { check_variable = { DVE_PRC_core < 60 } }
+		ai_chance = { base = 1 }
+		set_country_flag = DVE_PRC_term_done
+		set_country_flag = DVE_PRC_successor
+		add_to_variable = { DVE_PRC_congress_no = 1 }
+		set_variable = { DVE_PRC_tmp_slot = 1 } set_variable = { DVE_PRC_tmp_new = 8 } DVE_PRC_psc_swap_effect = yes
+		set_variable = { DVE_PRC_core = 55 }
+		add_to_variable = { DVE_PRC_cc_loyalty = -3 }
+		DVE_PRC_refresh_effect = yes
+		country_event = { id = dve_prc.10 days = 2 }
+	}
+}
+
+country_event = {
+	id = dve_prc.10
+	title = dve_prc.10.t
+	desc = dve_prc.10.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.10.a
+		ai_chance = { base = 4 }
+		set_variable = { DVE_PRC_cc_full = 205 }
+		set_variable = { DVE_PRC_cc_alt = 171 }
+		set_variable = { DVE_PRC_cc_pace = 0 }
+		if = { limit = { has_country_flag = DVE_PRC_delegates_vetted } set_variable = { DVE_PRC_cc_loyalty = 90 } } else = { set_variable = { DVE_PRC_cc_loyalty = 85 } }
+		add_to_variable = { DVE_PRC_coup_risk = -5 }
+		DVE_PRC_refresh_effect = yes
+		country_event = { id = dve_prc.11 days = 2 }
+	}
+
+	option = {
+		name = dve_prc.10.b
+		ai_chance = { base = 2 }
+		set_variable = { DVE_PRC_cc_full = 205 }
+		set_variable = { DVE_PRC_cc_alt = 171 }
+		set_variable = { DVE_PRC_cc_pace = 0 }
+		set_variable = { DVE_PRC_cc_loyalty = 55 }
+		add_to_variable = { DVE_PRC_autonomy = 5 }
+		add_to_variable = { DVE_PRC_core = -2 }
+		add_to_variable = { DVE_PRC_supply = 3 }
+		DVE_PRC_refresh_effect = yes
+		country_event = { id = dve_prc.11 days = 2 }
+	}
+}
+
+country_event = {
+	id = dve_prc.11
+	title = dve_prc.11.t
+	desc = dve_prc.11.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.11.a
+		trigger = { check_variable = { DVE_PRC_core > 64 } }
+		ai_chance = { base = 3 }
+		add_to_variable = { DVE_PRC_core = 2 }
+		DVE_PRC_refresh_effect = yes
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.11.b
+		ai_chance = { base = 3 }
+		if = { limit = { has_country_flag = DVE_PRC_successor } set_variable = { DVE_PRC_tmp_slot = 3 } set_variable = { DVE_PRC_tmp_new = 12 } DVE_PRC_psc_swap_effect = yes } else = { set_variable = { DVE_PRC_tmp_slot = 3 } set_variable = { DVE_PRC_tmp_new = 8 } DVE_PRC_psc_swap_effect = yes }
+		set_variable = { DVE_PRC_tmp_slot = 4 } set_variable = { DVE_PRC_tmp_new = 11 } DVE_PRC_psc_swap_effect = yes
+		set_variable = { DVE_PRC_tmp_slot = 5 } set_variable = { DVE_PRC_tmp_new = 10 } DVE_PRC_psc_swap_effect = yes
+		set_variable = { DVE_PRC_tmp_slot = 7 } set_variable = { DVE_PRC_tmp_new = 9 } DVE_PRC_psc_swap_effect = yes
+		add_to_variable = { DVE_PRC_core = -2 }
+		DVE_PRC_refresh_effect = yes
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.12
+	title = dve_prc.12.t
+	desc = dve_prc.12.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.12.a
+		ai_chance = { base = 3 }
+		set_variable = { DVE_PRC_purge_n = 5 } DVE_PRC_purge_effect = yes
+		add_to_variable = { DVE_PRC_core = 2 }
+		add_stability = -0.02
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.12.b
+		ai_chance = { base = 2 }
+		add_to_variable = { DVE_PRC_core = 4 }
+		add_to_variable = { DVE_PRC_autonomy = 3 }
+		add_to_variable = { DVE_PRC_corruption = 2 }
+		add_stability = 0.02
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.12.c
+		ai_chance = { base = 1 }
+		add_to_variable = { DVE_PRC_core = -2 }
+		add_stability = -0.03
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.13
+	title = dve_prc.13.t
+	desc = dve_prc.13.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.13.a
+		ai_chance = { base = 3 }
+		set_variable = { DVE_PRC_purge_n = 6 } DVE_PRC_purge_effect = yes
+		if = { limit = { check_variable = { DVE_PRC_cmc > 2 } } add_to_variable = { DVE_PRC_cmc = -1 } }
+		add_to_variable = { DVE_PRC_coup_risk = -20 }
+		add_timed_idea = { idea = DVE_PRC_coup_aftershock days = 90 }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.13.b
+		ai_chance = { base = 2 }
+		add_to_variable = { DVE_PRC_coup_risk = -8 }
+		add_to_variable = { DVE_PRC_corruption = -2 }
+		add_to_variable = { DVE_PRC_core = -2 }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.13.c
+		ai_chance = { base = 1 }
+		add_stability = -0.04
+		add_to_variable = { DVE_PRC_coup_risk = -5 }
+		add_timed_idea = { idea = DVE_PRC_coup_aftershock days = 90 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.14
+	title = dve_prc.14.t
+	desc = dve_prc.14.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.14.a
+		ai_chance = { base = 2 }
+		every_country = { limit = { OR = { original_tag = USA has_country_flag = DVE_eu_member } } add_opinion_modifier = { target = PRC modifier = DVE_PRC_china_shock_opinion } }
+		add_ideas = DVE_PRC_tariff_wall
+		add_named_threat = { threat = 1 name = DVE_PRC_china_shock_threat }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.14.b
+		ai_chance = { base = 1 }
+		every_country = { limit = { OR = { original_tag = USA has_country_flag = DVE_eu_member } } add_opinion_modifier = { target = PRC modifier = DVE_PRC_china_shock_opinion } }
+		add_named_threat = { threat = 2 name = DVE_PRC_china_shock_threat }
+		add_to_variable = { DVE_PRC_supply = -5 }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.14.c
+		ai_chance = { base = 3 }
+		every_country = { limit = { OR = { original_tag = USA has_country_flag = DVE_eu_member } } add_opinion_modifier = { target = PRC modifier = DVE_PRC_china_shock_opinion } }
+		add_to_variable = { DVE_PRC_demand = 10 }
+		add_to_variable = { DVE_PRC_supply = -8 }
+		add_to_variable = { DVE_PRC_fiscal = 4 }
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.15
+	title = dve_prc.15.t
+	desc = dve_prc.15.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.15.a
+		ai_chance = { base = 2 }
+		clr_country_flag = DVE_PRC_cadre_pending
+		DVE_PRC_cadre_commissar_effect = yes
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.15.b
+		ai_chance = { base = 2 }
+		clr_country_flag = DVE_PRC_cadre_pending
+		DVE_PRC_cadre_technocrat_effect = yes
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.16
+	title = dve_prc.16.t
+	desc = dve_prc.16.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.16.a
+		ai_chance = { base = 2 }
+		add_to_variable = { DVE_PRC_corruption = -8 }
+		add_to_variable = { DVE_PRC_techno = -1 }
+		add_to_variable = { DVE_PRC_cc_loyalty = 2 }
+		if = { limit = { check_variable = { DVE_PRC_techno < 1 } } remove_ideas = DVE_PRC_technocrat_cadres }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.16.b
+		ai_chance = { base = 3 }
+		set_country_flag = { flag = DVE_PRC_study_recent days = 180 }
+		add_to_variable = { DVE_PRC_corruption = -3 }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.16.c
+		ai_chance = { base = 1 }
+		add_to_variable = { DVE_PRC_corruption = 5 }
+		add_to_variable = { DVE_PRC_core = -2 }
+		add_stability = -0.02
+		DVE_PRC_sync_effect = yes
+	}
+}
+
+country_event = {
+	id = dve_prc.17
+	title = dve_prc.17.t
+	desc = dve_prc.17.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_prc.17.a
+		ai_chance = { base = 2 }
+		set_variable = { DVE_PRC_purge_n = 6 } DVE_PRC_purge_effect = yes
+		add_to_variable = { DVE_PRC_corruption = -4 }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.17.b
+		ai_chance = { base = 3 }
+		add_to_variable = { DVE_PRC_supply = 4 }
+		add_to_variable = { DVE_PRC_demand = 4 }
+		add_to_variable = { DVE_PRC_fiscal = -3 }
+		DVE_PRC_sync_effect = yes
+	}
+
+	option = {
+		name = dve_prc.17.c
+		ai_chance = { base = 2 }
+		add_stability = 0.02
+		add_war_support = 0.02
+		add_to_variable = { DVE_PRC_core = 2 }
+		DVE_PRC_sync_effect = yes
+	}
+}

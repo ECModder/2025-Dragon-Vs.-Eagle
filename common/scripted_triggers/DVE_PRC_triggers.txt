@@ -1,0 +1,28 @@
+# DvE - China party structure: triggers.
+
+# Central Committee emptied too fast without replacements (seats purged recently, net of co-optations).
+DVE_PRC_cc_hollow = {
+	OR = {
+		check_variable = { DVE_PRC_cc_pace > 28 }
+		check_variable = { DVE_PRC_cc_full < 150 }
+	}
+}
+
+# Plenum quorum: two thirds of the 205 full members.
+DVE_PRC_has_quorum = {
+	check_variable = { DVE_PRC_cc_full > 136 }
+}
+
+# A resolution can be tabled: quorum and a minimum of authority.
+DVE_PRC_can_table_resolution = {
+	DVE_PRC_has_quorum = yes
+	check_variable = { DVE_PRC_core > 34 }
+}
+
+# Control side of the balance of power is dominant / technocratic side is dominant.
+DVE_PRC_control_leaning = {
+	power_balance_value = { id = PRC_party_line_balance value < -0.33 }
+}
+DVE_PRC_techno_leaning = {
+	power_balance_value = { id = PRC_party_line_balance value > 0.33 }
+}

@@ -1,0 +1,428 @@
+# ============================================================
+#   DvE - EUROPEAN CRISIS events (namespace dve_crisis)
+#   Fired by common/scripted_effects/DVE_crisis_effects.txt.
+#
+#    1- 3  news   Hormuz oil shock, levels 1-3
+#    4     event  energy emergency (table countries)
+#    5- 7  news   migration crisis, levels 1-3
+#    8     event  border pressure
+#    9-11  news   ReArm Europe, levels 1-3
+#   12     event  ReArm Europe: join or stay out
+#   13     news   Phase 1: extremism rises
+#   14     event  Phase 1: radicals gain ground (per country)
+#   15     news   Phase 2: state of siege declared
+#   16-17  event  siege in force / siege fatigue
+#   20     news   Phase 3: first wave begins somewhere
+#   21-23  event  first wave stages 1-3 (per country)
+#   24     event  first wave contained
+#   30     event  Phase 4: the radicals take power (per country)
+#   31     news   a country falls (FROM = the fallen country)
+#   32-33  news   cascade milestones, tier 2 and tier 3
+#   40     event  debug status
+#   News pictures: interface/DVE_crisis_panels.gfx (581x436 panels).
+# ============================================================
+
+add_namespace = dve_crisis
+
+# ---------- Phase 0: the Hormuz oil shock ----------
+news_event = {
+	id = dve_crisis.1
+	title = dve_crisis.1.t
+	desc = dve_crisis.1.d
+	picture = GFX_news_event_DVE_crisis_oil1
+	is_triggered_only = yes
+	option = { name = dve_crisis.1.a }
+}
+
+news_event = {
+	id = dve_crisis.2
+	title = dve_crisis.2.t
+	desc = dve_crisis.2.d
+	picture = GFX_news_event_DVE_crisis_oil2
+	is_triggered_only = yes
+	option = { name = dve_crisis.2.a }
+}
+
+news_event = {
+	id = dve_crisis.3
+	title = dve_crisis.3.t
+	desc = dve_crisis.3.d
+	picture = GFX_news_event_DVE_crisis_oil3
+	is_triggered_only = yes
+	option = { name = dve_crisis.3.a }
+}
+
+# Energy emergency: three ways to answer (table countries).
+country_event = {
+	id = dve_crisis.4
+	title = dve_crisis.4.t
+	desc = dve_crisis.4.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.4.a
+		ai_chance = { factor = 50 }
+		add_political_power = -25
+		if = {
+			limit = { has_country_flag = DVE_crisis_active }
+			add_to_variable = { DVE_crisis_instab = -3 }
+		}
+	}
+	option = {
+		name = dve_crisis.4.b
+		ai_chance = { factor = 30 }
+		add_political_power = -50
+		add_timed_idea = { idea = DVE_crisis_energy_subsidies days = 60 }
+	}
+	option = {
+		name = dve_crisis.4.c
+		ai_chance = { factor = 20 }
+		add_political_power = 25
+		if = {
+			limit = { has_country_flag = DVE_crisis_active }
+			add_to_variable = { DVE_crisis_instab = 2 }
+		}
+	}
+}
+
+# ---------- Migration crisis ----------
+news_event = {
+	id = dve_crisis.5
+	title = dve_crisis.5.t
+	desc = dve_crisis.5.d
+	picture = GFX_news_event_DVE_crisis_mig1
+	is_triggered_only = yes
+	option = { name = dve_crisis.5.a }
+}
+
+news_event = {
+	id = dve_crisis.6
+	title = dve_crisis.6.t
+	desc = dve_crisis.6.d
+	picture = GFX_news_event_DVE_crisis_mig2
+	is_triggered_only = yes
+	option = { name = dve_crisis.6.a }
+}
+
+news_event = {
+	id = dve_crisis.7
+	title = dve_crisis.7.t
+	desc = dve_crisis.7.d
+	picture = GFX_news_event_DVE_crisis_mig3
+	is_triggered_only = yes
+	option = { name = dve_crisis.7.a }
+}
+
+# Border pressure (countries with exposure 2-3).
+country_event = {
+	id = dve_crisis.8
+	title = dve_crisis.8.t
+	desc = dve_crisis.8.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.8.a
+		ai_chance = { factor = 45 }
+		add_timed_idea = { idea = DVE_crisis_border_controls days = 180 }
+	}
+	option = {
+		name = dve_crisis.8.b
+		ai_chance = { factor = 35 }
+		add_political_power = -25
+		if = {
+			limit = { has_country_flag = DVE_crisis_active }
+			add_to_variable = { DVE_crisis_instab = -1 }
+		}
+	}
+	option = {
+		name = dve_crisis.8.c
+		ai_chance = { factor = 20 }
+		if = {
+			limit = { has_country_flag = DVE_crisis_active }
+			add_to_variable = { DVE_crisis_instab = 2 }
+		}
+	}
+}
+
+# ---------- ReArm Europe ----------
+news_event = {
+	id = dve_crisis.9
+	title = dve_crisis.9.t
+	desc = dve_crisis.9.d
+	picture = GFX_news_event_DVE_crisis_rearm1
+	is_triggered_only = yes
+	option = { name = dve_crisis.9.a }
+}
+
+news_event = {
+	id = dve_crisis.10
+	title = dve_crisis.10.t
+	desc = dve_crisis.10.d
+	picture = GFX_news_event_DVE_crisis_rearm2
+	is_triggered_only = yes
+	option = { name = dve_crisis.10.a }
+}
+
+news_event = {
+	id = dve_crisis.11
+	title = dve_crisis.11.t
+	desc = dve_crisis.11.d
+	picture = GFX_news_event_DVE_crisis_rearm3
+	is_triggered_only = yes
+	option = { name = dve_crisis.11.a }
+}
+
+# Join the plan or stay out.
+country_event = {
+	id = dve_crisis.12
+	title = dve_crisis.12.t
+	desc = dve_crisis.12.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.12.a
+		ai_chance = { factor = 70 }
+		set_country_flag = DVE_crisis_rearm_joined
+		DVE_crisis_rearm_spirit_effect = yes
+	}
+	option = {
+		name = dve_crisis.12.b
+		ai_chance = { factor = 30 }
+		add_political_power = 25
+		add_stability = 0.02
+	}
+}
+
+# ---------- Phase 1: mobilisation ----------
+news_event = {
+	id = dve_crisis.13
+	title = dve_crisis.13.t
+	desc = dve_crisis.13.d
+	picture = GFX_news_event_DVE_crisis_extremism
+	is_triggered_only = yes
+	option = { name = dve_crisis.13.a }
+}
+
+# Radicals gain ground (the popularity shift is already done).
+country_event = {
+	id = dve_crisis.14
+	title = dve_crisis.14.t
+	desc = dve_crisis.14.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.14.a
+		ai_chance = { factor = 50 }
+		add_political_power = -25
+		add_to_variable = { DVE_crisis_instab = -2 }
+	}
+	option = {
+		name = dve_crisis.14.b
+		ai_chance = { factor = 50 }
+		add_to_variable = { DVE_crisis_instab = -1 }
+		add_political_power = 10
+	}
+}
+
+# ---------- Phase 2: state of siege ----------
+news_event = {
+	id = dve_crisis.15
+	title = dve_crisis.15.t
+	desc = dve_crisis.15.d
+	picture = GFX_news_event_DVE_crisis_siege
+	is_triggered_only = yes
+	option = { name = dve_crisis.15.a }
+}
+
+country_event = {
+	id = dve_crisis.16
+	title = dve_crisis.16.t
+	desc = dve_crisis.16.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.16.a
+		ai_chance = { factor = 50 }
+		add_to_variable = { DVE_crisis_instab = -2 }
+		DVE_crisis_radicalise_effect = yes
+	}
+	option = {
+		name = dve_crisis.16.b
+		ai_chance = { factor = 50 }
+		add_to_variable = { DVE_crisis_instab = 1 }
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = dve_crisis.17
+	title = dve_crisis.17.t
+	desc = dve_crisis.17.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	option = { name = dve_crisis.17.a }
+}
+
+# ---------- Phase 3: first wave ----------
+news_event = {
+	id = dve_crisis.20
+	title = dve_crisis.20.t
+	desc = dve_crisis.20.d
+	picture = GFX_news_event_DVE_crisis_wave1
+	is_triggered_only = yes
+	option = { name = dve_crisis.20.a }
+}
+
+country_event = {
+	id = dve_crisis.21
+	title = dve_crisis.21.t
+	desc = dve_crisis.21.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.21.a
+		ai_chance = { factor = 40 }
+		add_to_variable = { DVE_crisis_instab = -4 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dve_crisis.21.b
+		ai_chance = { factor = 40 }
+		add_to_variable = { DVE_crisis_instab = -2 }
+		add_political_power = -25
+	}
+	option = {
+		name = dve_crisis.21.c
+		ai_chance = { factor = 20 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dve_crisis.22
+	title = dve_crisis.22.t
+	desc = dve_crisis.22.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.22.a
+		ai_chance = { factor = 40 }
+		add_to_variable = { DVE_crisis_instab = -4 }
+		add_stability = -0.03
+	}
+	option = {
+		name = dve_crisis.22.b
+		ai_chance = { factor = 40 }
+		add_to_variable = { DVE_crisis_instab = -2 }
+		add_political_power = -25
+	}
+	option = {
+		name = dve_crisis.22.c
+		ai_chance = { factor = 20 }
+		add_political_power = 25
+	}
+}
+
+# The state loses the periphery: the first wave is over, the second is next.
+country_event = {
+	id = dve_crisis.23
+	title = dve_crisis.23.t
+	desc = dve_crisis.23.d
+	picture = GFX_report_event_generic_destroyed_vehicles
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.23.a
+		ai_chance = { factor = 100 }
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = dve_crisis.24
+	title = dve_crisis.24.t
+	desc = dve_crisis.24.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = dve_crisis.24.a
+		add_stability = 0.03
+		add_political_power = 25
+	}
+}
+
+# ---------- Phase 4: the radicals take power ----------
+country_event = {
+	id = dve_crisis.30
+	title = dve_crisis.30.t
+	desc = dve_crisis.30.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+
+	# The government cannot hold: the country splits.
+	option = {
+		name = dve_crisis.30.a
+		ai_chance = { factor = 100 }
+		DVE_crisis_collapse_effect = yes
+	}
+	# Once per country: a last emergency decree buys four more weeks.
+	option = {
+		name = dve_crisis.30.b
+		trigger = { NOT = { has_country_flag = DVE_crisis_last_resort_used } }
+		ai_chance = { factor = 0 }
+		set_country_flag = DVE_crisis_last_resort_used
+		clr_country_flag = DVE_crisis_w2_pending
+		add_to_variable = { DVE_crisis_instab = -25 }
+		set_variable = { DVE_crisis_w2_ready_day = global.DVE_crisis_day }
+		add_to_variable = { DVE_crisis_w2_ready_day = 28 }
+		add_stability = -0.10
+		add_political_power = -100
+	}
+}
+
+# A country falls (ROOT = who reads it, FROM = the fallen country).
+news_event = {
+	id = dve_crisis.31
+	title = dve_crisis.31.t
+	desc = dve_crisis.31.d
+	picture = GFX_news_event_DVE_crisis_fall
+	is_triggered_only = yes
+	option = { name = dve_crisis.31.a }
+}
+
+# Cascade milestones.
+news_event = {
+	id = dve_crisis.32
+	title = dve_crisis.32.t
+	desc = dve_crisis.32.d
+	picture = GFX_news_event_DVE_crisis_cascade2
+	is_triggered_only = yes
+	option = { name = dve_crisis.32.a }
+}
+
+news_event = {
+	id = dve_crisis.33
+	title = dve_crisis.33.t
+	desc = dve_crisis.33.d
+	picture = GFX_news_event_DVE_crisis_cascade3
+	is_triggered_only = yes
+	option = { name = dve_crisis.33.a }
+}
+
+# ---------- debug ----------
+country_event = {
+	id = dve_crisis.40
+	title = dve_crisis.40.t
+	desc = dve_crisis.40.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = { name = dve_crisis.40.a }
+}

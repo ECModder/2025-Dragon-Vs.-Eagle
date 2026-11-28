@@ -90,6 +90,78 @@ set_technology = {
 	gw_artillery = 1
 }
 
+# DvE: 2025 army (history/units/PRC_2025.txt): combined arms divisions and brigades
+oob = "PRC_2025"
+set_technology = {
+	infantry_weapons1 = 1
+	infantry_weapons2 = 1
+	improved_infantry_weapons = 1
+	advanced_infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_military_police = 1
+	tech_logistics_company = 1
+	tech_maintenance_company = 1
+	tech_signal_company = 1
+	tech_field_hospital = 1
+	motorised_infantry = 1
+	mechanised_infantry = 1
+	mechanised_infantry2 = 1
+	mechanised_infantry3 = 1
+	amphibious_mechanized_infantry = 1
+	marines = 1
+	tech_mountaineers = 1
+	paratroopers = 1
+	armored_car1 = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	artillery2 = 1
+	artillery3 = 1
+	artillery4 = 1
+	rocket_artillery = 1
+	interwar_antiair = 1
+	antiair2 = 1
+	interwar_antitank = 1
+	antitank2 = 1
+}
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
+	set_technology = {
+		gwtank = 1
+		basic_light_tank = 1
+		basic_medium_tank = 1
+		main_battle_tank = 1
+	}
+}
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+		basic_medium_tank_chassis = 1
+		main_battle_tank_chassis = 1
+	}
+	create_equipment_variant = {
+		name = "Type 99A"
+		type = modern_tank_chassis
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_high_velocity_cannon
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = smoke_launchers
+			special_type_slot_2 = sloped_armor
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 3
+		}
+	}
+}
+
 set_grand_doctrine = mass_assault
 
 
@@ -114,10 +186,11 @@ IF = {
 		has_dlc = "No Compromise, No Surrender"
 	}
 
+	# DvE: replaces the vanilla 1936 bar (PRC_communist_power_struggle), see common/bop/PRC_bop.txt
 	set_power_balance = {
-	    id = PRC_communist_power_struggle
-	    left_side = PRC_bop_left_side
-	    right_side = PRC_bop_right_side
+	    id = PRC_party_line_balance
+	    left_side = PRC_bop_control
+	    right_side = PRC_bop_technocrat
 	    set_value = -0.15
 	}
 
@@ -277,10 +350,9 @@ IF = {
 		limit = {
 			has_dlc = "Waking the Tiger"
 		}
+		# DvE: long march / weakened Red Army / low popular support removed (1936 leftovers)
 		add_ideas = {
-			PRC_the_long_march_1
-			PRC_red_army_weakened
-			PRC_low_popular_support_3
+			DVE_PRC_pla_modernisation
 			PRC_power_struggles
 		}
 	}
@@ -299,3 +371,6 @@ add_mastery = {
 
 
 
+
+# DvE: Party structure (variables, Standing Committee, economic line), see common/scripted_effects/DVE_PRC_effects.txt
+DVE_PRC_init_effect = yes

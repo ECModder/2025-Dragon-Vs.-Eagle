@@ -1,0 +1,28 @@
+# European crisis: date helper. The game rejects scripted effects called
+# with a parameter block in this mod, so values go through plain variables.
+# The knobs themselves live in DVE_crisis_config.txt.
+
+# Turns a calendar date into "days since 2025.1.1" (the game has no leap
+# years, so this is exact). Input: temp variables cfg_y, cfg_m, cfg_d.
+# Output: global.DVE_crisis_d_tmp (the caller copies it to its own variable).
+DVE_crisis_set_date_effect = {
+	set_temp_variable = { cfg_day = cfg_d }
+	add_to_temp_variable = { cfg_day = -1 }
+	set_temp_variable = { cfg_year = cfg_y }
+	add_to_temp_variable = { cfg_year = -2025 }
+	multiply_temp_variable = { cfg_year = 365 }
+	add_to_temp_variable = { cfg_day = cfg_year }
+	set_temp_variable = { cfg_month = cfg_m }
+	if = { limit = { check_variable = { cfg_month > 1 } } add_to_temp_variable = { cfg_day = 31 } }
+	if = { limit = { check_variable = { cfg_month > 2 } } add_to_temp_variable = { cfg_day = 28 } }
+	if = { limit = { check_variable = { cfg_month > 3 } } add_to_temp_variable = { cfg_day = 31 } }
+	if = { limit = { check_variable = { cfg_month > 4 } } add_to_temp_variable = { cfg_day = 30 } }
+	if = { limit = { check_variable = { cfg_month > 5 } } add_to_temp_variable = { cfg_day = 31 } }
+	if = { limit = { check_variable = { cfg_month > 6 } } add_to_temp_variable = { cfg_day = 30 } }
+	if = { limit = { check_variable = { cfg_month > 7 } } add_to_temp_variable = { cfg_day = 31 } }
+	if = { limit = { check_variable = { cfg_month > 8 } } add_to_temp_variable = { cfg_day = 31 } }
+	if = { limit = { check_variable = { cfg_month > 9 } } add_to_temp_variable = { cfg_day = 30 } }
+	if = { limit = { check_variable = { cfg_month > 10 } } add_to_temp_variable = { cfg_day = 31 } }
+	if = { limit = { check_variable = { cfg_month > 11 } } add_to_temp_variable = { cfg_day = 30 } }
+	set_variable = { global.DVE_crisis_d_tmp = cfg_day }
+}

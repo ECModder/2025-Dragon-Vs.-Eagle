@@ -1,0 +1,932 @@
+# DvE - China party structure: plenum resolutions, CCDI campaigns, fiscal / Common Prosperity, United Front, balance of power.
+# Categories: common/decisions/categories/DVE_PRC_categories.txt. Numbers: this file and DVE_PRC_effects.txt.
+# Plenum windows open on the dates in DVE_PRC_calendar_effect (flags DVE_PRC_pN_open).
+
+PRC_party_architecture_category = {
+
+	DVE_PRC_p4_nfqp = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p4_open NOT = { has_country_flag = DVE_PRC_p4_done } }
+		available = {
+			has_political_power > 29
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+		}
+		cost = 30
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p4_nfqp_tt
+			hidden_effect = {
+				DVE_PRC_econ_clear_effect = yes add_ideas = DVE_PRC_econ_nfqp
+				add_to_variable = { DVE_PRC_supply = 10 }
+				add_to_variable = { DVE_PRC_fiscal = 5 }
+				add_to_variable = { DVE_PRC_core = 3 }
+				set_country_flag = DVE_PRC_p4_done clr_country_flag = DVE_PRC_p4_open clr_country_flag = DVE_PRC_p4_pending
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	DVE_PRC_p4_stimulus = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p4_open NOT = { has_country_flag = DVE_PRC_p4_done } }
+		available = {
+			has_political_power > 29
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+		}
+		cost = 30
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p4_stimulus_tt
+			hidden_effect = {
+				DVE_PRC_econ_clear_effect = yes add_ideas = DVE_PRC_econ_stimulus
+				add_to_variable = { DVE_PRC_demand = 10 }
+				add_to_variable = { DVE_PRC_fiscal = 8 }
+				add_to_variable = { DVE_PRC_core = 2 }
+				add_stability = 0.02
+				set_country_flag = DVE_PRC_p4_done clr_country_flag = DVE_PRC_p4_open clr_country_flag = DVE_PRC_p4_pending
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DVE_PRC_p5_purge_hard = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p5_open NOT = { has_country_flag = DVE_PRC_p5_purged } }
+		available = {
+			has_political_power > 49
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_ccfull check_variable = { DVE_PRC_cc_full > 109 } }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p5_purge_hard_tt
+			hidden_effect = {
+				set_variable = { DVE_PRC_purge_n = 34 } DVE_PRC_purge_effect = yes
+				set_variable = { DVE_PRC_cmc = 2 }
+				add_to_variable = { DVE_PRC_core = 8 }
+				add_to_variable = { DVE_PRC_corruption = -8 }
+				add_to_variable = { DVE_PRC_coup_risk = -10 }
+				add_to_variable = { DVE_PRC_fiscal = -4 }
+				set_country_flag = DVE_PRC_p5_purged
+				clr_country_flag = DVE_PRC_p5_pending
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	DVE_PRC_p5_purge_measured = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p5_open NOT = { has_country_flag = DVE_PRC_p5_purged } }
+		available = {
+			has_political_power > 29
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_ccfull check_variable = { DVE_PRC_cc_full > 109 } }
+		}
+		cost = 30
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p5_purge_measured_tt
+			hidden_effect = {
+				set_variable = { DVE_PRC_purge_n = 15 } DVE_PRC_purge_effect = yes
+				add_to_variable = { DVE_PRC_cmc = -2 }
+				add_to_variable = { DVE_PRC_core = 3 }
+				add_to_variable = { DVE_PRC_corruption = -4 }
+				add_to_variable = { DVE_PRC_coup_risk = -5 }
+				set_country_flag = DVE_PRC_p5_purged
+				clr_country_flag = DVE_PRC_p5_pending
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	DVE_PRC_p5_commissars = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p5_open NOT = { has_country_flag = DVE_PRC_p5_commissars } }
+		available = {
+			has_political_power > 24
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+		}
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p5_commissars_tt
+			hidden_effect = {
+				add_ideas = DVE_PRC_commissar_politburo
+				add_to_variable = { DVE_PRC_cmc = 1 }
+				add_to_variable = { DVE_PRC_cc_loyalty = 4 }
+				set_country_flag = DVE_PRC_p5_commissars
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	DVE_PRC_p5_rules_strict = {
+		icon = GFX_decision_generic_protection
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p5_open NOT = { has_country_flag = DVE_PRC_p5_rules_set } }
+		available = {
+			has_political_power > 19
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+		}
+		cost = 20
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p5_rules_strict_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_cc_loyalty = 8 }
+				add_to_variable = { DVE_PRC_autonomy = -5 }
+				set_country_flag = DVE_PRC_p5_rules_set
+				set_country_flag = DVE_PRC_rules_strict
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	DVE_PRC_p5_rules_broad = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p5_open NOT = { has_country_flag = DVE_PRC_p5_rules_set } }
+		available = {
+			has_political_power > 14
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+		}
+		cost = 15
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p5_rules_broad_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_autonomy = 4 }
+				add_to_variable = { DVE_PRC_corruption = 2 }
+				add_to_variable = { DVE_PRC_core = -2 }
+				set_country_flag = DVE_PRC_p5_rules_set
+				set_country_flag = DVE_PRC_rules_broad
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_p6_stability = {
+		icon = GFX_decision_generic_protection
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p6_open NOT = { has_country_flag = DVE_PRC_p6_done } }
+		available = {
+			has_political_power > 39
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+		}
+		cost = 40
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p6_stability_tt
+			hidden_effect = {
+				DVE_PRC_xi_clear_effect = yes add_ideas = DVE_PRC_xi_thought_1
+				set_country_flag = DVE_PRC_p6_done clr_country_flag = DVE_PRC_p6_open clr_country_flag = DVE_PRC_p6_pending add_to_variable = { DVE_PRC_core = 3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	DVE_PRC_p6_war = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p6_open NOT = { has_country_flag = DVE_PRC_p6_done } }
+		available = {
+			has_political_power > 39
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+		}
+		cost = 40
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p6_war_tt
+			hidden_effect = {
+				DVE_PRC_xi_clear_effect = yes add_ideas = DVE_PRC_xi_thought_2
+				set_country_flag = DVE_PRC_p6_done clr_country_flag = DVE_PRC_p6_open clr_country_flag = DVE_PRC_p6_pending add_to_variable = { DVE_PRC_core = 3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	DVE_PRC_p6_foreign = {
+		icon = GFX_decision_generic_intelligence_operation
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p6_open NOT = { has_country_flag = DVE_PRC_p6_done } }
+		available = {
+			has_political_power > 39
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth35 check_variable = { DVE_PRC_core > 34 } }
+		}
+		cost = 40
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p6_foreign_tt
+			hidden_effect = {
+				DVE_PRC_xi_clear_effect = yes add_ideas = DVE_PRC_xi_thought_3
+				set_country_flag = DVE_PRC_p6_done clr_country_flag = DVE_PRC_p6_open clr_country_flag = DVE_PRC_p6_pending add_to_variable = { DVE_PRC_core = 3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DVE_PRC_p7_logistics = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p7_open NOT = { has_country_flag = DVE_PRC_congress_prepared } }
+		available = {
+			has_political_power > 24
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+		}
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p7_logistics_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 3 }
+				add_to_variable = { DVE_PRC_cc_loyalty = 2 }
+				set_country_flag = DVE_PRC_congress_prepared
+				clr_country_flag = DVE_PRC_p7_pending
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	DVE_PRC_p7_vetting = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_p7_open NOT = { has_country_flag = DVE_PRC_delegates_vetted } }
+		available = {
+			has_political_power > 29
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_quorum DVE_PRC_has_quorum = yes }
+		}
+		cost = 30
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_p7_vetting_tt
+			hidden_effect = {
+				set_variable = { DVE_PRC_purge_n = 6 } DVE_PRC_purge_effect = yes
+				set_country_flag = DVE_PRC_delegates_vetted
+				clr_country_flag = DVE_PRC_p7_pending
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DVE_PRC_cc_coopt = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 19
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_vac check_variable = { DVE_PRC_cc_full < 205 } check_variable = { DVE_PRC_cc_alt > 0 } }
+		}
+		cost = 20
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_cc_coopt_tt
+			hidden_effect = {
+				DVE_PRC_coopt_effect = yes
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	DVE_PRC_cmc_appoint = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 29
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_cmcvac check_variable = { DVE_PRC_cmc < 7 } }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth40 check_variable = { DVE_PRC_core > 40 } }
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_cmc_appoint_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_cmc = 1 }
+				add_to_variable = { DVE_PRC_coup_risk = -2 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_PRC_study_session = {
+		icon = GFX_decision_generic_brainwash
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 19
+		}
+		cost = 20
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_study_session_tt
+			hidden_effect = {
+				set_country_flag = { flag = DVE_PRC_study_recent days = 180 }
+				add_to_variable = { DVE_PRC_corruption = -2 }
+				add_to_variable = { DVE_PRC_cc_loyalty = 3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_PRC_central_industry = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_core_strong }
+		available = {
+			has_political_power > 39
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 240
+		modifier = {
+			production_speed_buildings_factor = 0.2
+			production_speed_arms_factory_factor = 0.15
+		}
+		days_remove = 180
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_central_industry_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = -3 }
+				add_to_variable = { DVE_PRC_autonomy = -3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_PRC_central_research = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = PRC }
+		visible = { has_country_flag = DVE_PRC_core_strong }
+		available = {
+			has_political_power > 39
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 240
+		modifier = {
+			research_speed_factor = 0.1
+		}
+		days_remove = 180
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_central_research_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = -3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+}
+
+PRC_ccdi_category = {
+
+	DVE_PRC_ccdi_provincial = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 39
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_ccfull check_variable = { DVE_PRC_cc_full > 109 } }
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 90
+		modifier = {
+			production_speed_buildings_factor = -0.15
+		}
+		days_remove = 60
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_ccdi_provincial_tt
+			hidden_effect = {
+				set_variable = { DVE_PRC_purge_n = 8 } DVE_PRC_purge_effect = yes
+				add_to_variable = { DVE_PRC_corruption = -8 }
+				add_to_variable = { DVE_PRC_fiscal = -6 }
+				add_to_variable = { DVE_PRC_coup_risk = -10 }
+				add_to_variable = { DVE_PRC_autonomy = -4 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_PRC_ccdi_pla = {
+		icon = GFX_decision_generic_assassination
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 49
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_ccfull check_variable = { DVE_PRC_cc_full > 109 } }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_cmc3 check_variable = { DVE_PRC_cmc > 2 } }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth45 check_variable = { DVE_PRC_core > 44 } }
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 120
+		modifier = {
+			army_org_factor = -0.08
+		}
+		days_remove = 90
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_ccdi_pla_tt
+			hidden_effect = {
+				set_variable = { DVE_PRC_purge_n = 6 } DVE_PRC_purge_effect = yes
+				add_to_variable = { DVE_PRC_cmc = -1 }
+				add_to_variable = { DVE_PRC_corruption = -6 }
+				add_to_variable = { DVE_PRC_fiscal = -3 }
+				add_to_variable = { DVE_PRC_coup_risk = -15 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_ccdi_bigtech = {
+		icon = GFX_decision_generic_confiscation
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 39
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_ccfull check_variable = { DVE_PRC_cc_full > 109 } }
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 90
+		modifier = {
+			industrial_capacity_factory = -0.05
+			research_speed_factor = -0.03
+		}
+		days_remove = 60
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_ccdi_bigtech_tt
+			hidden_effect = {
+				set_variable = { DVE_PRC_purge_n = 4 } DVE_PRC_purge_effect = yes
+				add_to_variable = { DVE_PRC_corruption = -5 }
+				add_to_variable = { DVE_PRC_fiscal = -6 }
+				add_to_variable = { DVE_PRC_coup_risk = -8 }
+				add_to_variable = { DVE_PRC_autonomy = -10 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+}
+
+PRC_prosperity_category = {
+
+	DVE_PRC_hightech_invest = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 34
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 150
+		modifier = {
+			research_speed_factor = 0.04
+		}
+		days_remove = 120
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_hightech_invest_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_supply = 12 }
+				add_to_variable = { DVE_PRC_fiscal = 5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_welfare_push = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 34
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_welfare_push_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_demand = 12 }
+				add_to_variable = { DVE_PRC_fiscal = 6 }
+				add_stability = 0.02
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_PRC_third_distribution = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 44
+		}
+		cost = 45
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_third_distribution_tt
+			hidden_effect = {
+				add_political_power = 25
+				add_stability = 0.03
+				add_to_variable = { DVE_PRC_demand = 12 }
+				add_to_variable = { DVE_PRC_fiscal = -8 }
+				add_to_variable = { DVE_PRC_supply = -3 }
+				add_to_variable = { DVE_PRC_autonomy = -5 }
+				add_timed_idea = { idea = DVE_PRC_third_dist_drag days = 180 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_common_prosperity_line = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = PRC }
+		visible = { NOT = { has_idea = DVE_PRC_econ_prosperity } }
+		available = {
+			has_political_power > 59
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_dem55 check_variable = { DVE_PRC_demand > 54 } }
+			custom_trigger_tooltip = { tooltip = DVE_PRC_tt_auth50 check_variable = { DVE_PRC_core > 49 } }
+		}
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_common_prosperity_line_tt
+			hidden_effect = {
+				DVE_PRC_econ_clear_effect = yes add_ideas = DVE_PRC_econ_prosperity
+				add_to_variable = { DVE_PRC_core = 2 }
+				add_to_variable = { DVE_PRC_fiscal = 3 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_return_to_squeeze = {
+		icon = GFX_decision_generic_confiscation
+		allowed = { original_tag = PRC }
+		visible = { NOT = { has_idea = DVE_PRC_econ_squeeze } }
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_return_to_squeeze_tt
+			hidden_effect = {
+				DVE_PRC_econ_clear_effect = yes add_ideas = DVE_PRC_econ_squeeze
+				add_to_variable = { DVE_PRC_fiscal = -5 }
+				add_to_variable = { DVE_PRC_demand = -5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	DVE_PRC_rebalance_exports = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = { original_tag = PRC }
+		visible = { has_idea = DVE_PRC_china_shock }
+		available = {
+			has_political_power > 39
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_rebalance_exports_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_demand = 8 }
+				add_to_variable = { DVE_PRC_supply = -10 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+}
+
+PRC_united_front_category = {
+
+	DVE_PRC_uf_jiusan = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			research_speed_factor = 0.05
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_jiusan_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_cndca = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			consumer_goods_factor = -0.03
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_cndca_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_tdsl = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 19
+		}
+		cost = 20
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			justify_war_goal_time = -0.1
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_tdsl_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				if = { limit = { country_exists = CHI } add_opinion_modifier = { target = CHI modifier = DVE_PRC_strait_outreach } }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_rcck = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			trade_opinion_factor = 0.1
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_rcck_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_cdl = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			political_power_gain = 0.05
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_cdl_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_capd = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			stability_factor = 0.03
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_capd_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_cpwdp = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			production_speed_buildings_factor = 0.05
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_cpwdp_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_uf_zhigong = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		fire_only_once = no
+		days_re_enable = 365
+		modifier = {
+			opinion_gain_monthly_factor = 0.15
+		}
+		days_remove = 365
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_uf_zhigong_tt
+			hidden_effect = {
+				add_to_variable = { DVE_PRC_core = 0.5 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+}
+
+PRC_party_balance_category = {
+
+	DVE_PRC_bop_control = {
+		icon = GFX_decision_generic_protection
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 19
+		}
+		cost = 20
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_bop_control_tt
+			hidden_effect = {
+				add_power_balance_value = { id = PRC_party_line_balance value = -0.10 }
+				add_to_variable = { DVE_PRC_core = 1 }
+				add_to_variable = { DVE_PRC_autonomy = -2 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_PRC_bop_techno = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = PRC }
+		visible = { always = yes }
+		available = {
+			has_political_power > 19
+		}
+		cost = 20
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = DVE_PRC_bop_techno_tt
+			hidden_effect = {
+				add_power_balance_value = { id = PRC_party_line_balance value = 0.10 }
+				add_to_variable = { DVE_PRC_core = -1 }
+				add_to_variable = { DVE_PRC_supply = 2 }
+				DVE_PRC_sync_effect = yes
+				DVE_PRC_refresh_effect = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+}
+
