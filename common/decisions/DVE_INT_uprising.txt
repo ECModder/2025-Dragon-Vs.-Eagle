@@ -76,6 +76,16 @@ INT_uprising_category = {
 		visible = { country_exists = ENG }
 		available = {
 			NOT = { ENG = { is_subject_of = INT } }
+			# Only after the UK has been dissolved and the English Republic proclaimed
+			# (events dve_engr.6 and dve_engr.9, DVE_ENG_republic_effects.txt).
+			custom_trigger_tooltip = {
+				tooltip = INT_uprising_ENG_dissolved_tt
+				has_global_flag = ENG_union_dissolved
+			}
+			custom_trigger_tooltip = {
+				tooltip = INT_uprising_ENG_republic_tt
+				has_global_flag = ENG_republic_declared
+			}
 		}
 		cost = 50
 		fire_only_once = no

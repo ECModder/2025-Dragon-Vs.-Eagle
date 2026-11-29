@@ -197,9 +197,14 @@ SPR_cw_spawn_SPF_effect = {
 #   dve_sprcw.10.
 # ============================================================
 
-# Generalitat de Catalunya (ERC) under Pere Aragones; Terra Lliure is the militia.
+# The Generalitat de Catalunya governs (neo_socialism); Terra Lliure is the militia.
 SPR_cw_gov_CAT_effect = {
 	add_ideas = SPR_cw_breakaway_state
+	if = {
+		limit = { NOT = { has_country_flag = SPR_cw_leader_given } }
+		set_country_flag = SPR_cw_leader_given
+		create_country_leader = { name = "Generalitat de Catalunya" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Generalitat_de_Catalunya.dds" expire = "2065.1.1" ideology = neo_socialism }
+	}
 	set_politics = {
 		ruling_party = progressive
 		elections_allowed = no
@@ -224,27 +229,27 @@ SPR_cw_gov_CAT_effect = {
 	set_war_support = 0.70
 }
 
-# Ana Ponton at the head of a socialist republic.
+# Ana Ponton at the head of a socialist republic (eurocommunism).
 SPR_cw_gov_GLC_effect = {
 	add_ideas = SPR_cw_breakaway_state
 	if = {
 		limit = { NOT = { has_country_flag = SPR_cw_leader_given } }
 		set_country_flag = SPR_cw_leader_given
-		create_country_leader = { name = "Ana Pontón" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2065.1.1" ideology = left_nationalism }
+		create_country_leader = { name = "Ana Pontón" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Ana_Ponton.dds" expire = "2065.1.1" ideology = eurocommunism }
 	}
 	set_politics = {
-		ruling_party = authoritarian_socialism
+		ruling_party = progressive
 		elections_allowed = no
 	}
 	set_popularities = {
 		totalitarian_socialism = 0
-		authoritarian_socialism = 40
-		vanguard_socialism = 10
+		authoritarian_socialism = 10
+		vanguard_socialism = 12
 		revolutionary_socialism = 10
-		progressive = 22
-		liberal = 8
-		centrist = 6
-		conservative = 4
+		progressive = 40
+		liberal = 10
+		centrist = 10
+		conservative = 8
 		reactionary = 0
 		authoritarianism = 0
 		autocracy = 0
@@ -436,6 +441,20 @@ SPR_cw_wars_effect = {
 #   FULL EFFECT - runs in SPR scope from event dve_sprcw.1
 #   (ROOT = SPR)
 # ============================================================
+# SPR scope: the Cortes take the wheel of a country at war (centrist_populism).
+SPR_cw_parliament_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = SPR_cw_leader_given } }
+		set_country_flag = SPR_cw_leader_given
+		create_country_leader = { name = "Spanish Parliament" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Spanish_Parliament.dds" expire = "2100.1.1" ideology = centrist_populism }
+	}
+	set_politics = {
+		ruling_party = centrist
+		elections_allowed = no
+	}
+	add_popularity = { ideology = centrist popularity = 0.40 }
+}
+
 SPR_civil_war_effect = {
 
 	set_global_flag = SPR_civil_war_started
@@ -444,6 +463,7 @@ SPR_civil_war_effect = {
 	add_stability = -0.20
 	add_war_support = 0.10
 	add_ideas = SPR_cw_regime_under_siege
+	SPR_cw_parliament_effect = yes
 
 	# territory, government and army of the six breakaway factions
 	SPR_cw_spawn_CAT_effect = yes
@@ -538,7 +558,7 @@ SPR_cw_victory_fascist_effect = {
 		elections_allowed = no
 	}
 	add_popularity = { ideology = ultranationalism popularity = 0.45 }
-	create_country_leader = { name = "Norberto Pedro Pico Sanabria" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = national_syndicalism }
+	create_country_leader = { name = "Norberto Pedro Pico Sanabria" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Pico_Sanabria.dds" expire = "2100.1.1" ideology = fascist }
 	add_stability = 0.05
 	add_war_support = 0.05
 }
@@ -547,9 +567,9 @@ SPR_cw_victory_fascist_effect = {
 SPR_cw_victory_democracy_effect = {
 	if = { limit = { has_idea = SPR_cw_regime_under_siege } remove_ideas = SPR_cw_regime_under_siege }
 	set_politics = {
-		ruling_party = conservative
+		ruling_party = centrist
 		elections_allowed = yes
 	}
-	add_popularity = { ideology = conservative popularity = 0.30 }
+	add_popularity = { ideology = centrist popularity = 0.30 }
 	add_stability = 0.10
 }
