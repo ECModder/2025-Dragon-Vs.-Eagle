@@ -656,6 +656,7 @@ DVE_crisis_w1_start_effect = {
 	}
 	DVE_crisis_w1_hit_effect = yes
 	country_event = { id = dve_crisis.21 }
+	if = { limit = { tag = ENG } ENG_wave1_flavor_effect = yes }
 }
 
 DVE_crisis_w1_next_effect = {
@@ -840,7 +841,8 @@ DVE_crisis_collapse_effect = {
 		}
 		else_if = {
 			limit = { tag = ENG }
-			ITA_red_britain_effect = yes
+			# UK dissolution, Republic and civil war (DVE_ENG_republic_effects.txt)
+			ENG_dissolution_start_effect = yes
 		}
 		else_if = {
 			limit = { tag = POR }

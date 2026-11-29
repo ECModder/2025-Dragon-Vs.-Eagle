@@ -1,0 +1,157 @@
+# ============================================================
+#   DvE - UK dissolution, English Republic and civil war: spirits
+#   Added by common/scripted_effects/DVE_ENG_republic_effects.txt
+#   and events/DVE_ENG_republic.txt. Icons are vanilla.
+# ============================================================
+
+ideas = {
+	country = {
+
+		# Scotland blocks the North Sea flows (wave 1).
+		ENG_energy_blockade = {
+			picture = generic_energy_concern
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				industrial_capacity_factory = -0.05
+				stability_factor = -0.03
+			}
+		}
+
+		# Paramilitaries back on the streets of Belfast (wave 1).
+		ENG_ulster_unrest = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.04
+				war_support_factor = -0.03
+			}
+		}
+
+		# Scotland, Wales and Northern Ireland after the secession.
+		ENG_breakaway_state = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.05
+				production_factory_max_efficiency_factor = -0.05
+			}
+		}
+
+		# The Republican Front governs England (until the elections).
+		ENG_provisional_republic = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = -0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# Canada hosts the Royal Family and the crown jewels.
+		ENG_crown_in_exile = {
+			picture = generic_stockpile_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+			}
+		}
+
+		# The National Restoration Front: officers and loyalists.
+		ENG_restoration_front = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				conscription_factor = 0.05
+				army_org_factor = 0.03
+				stability_factor = -0.05
+			}
+		}
+
+		# The Republic at war with the coup.
+		ENG_civil_war_spirit = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				conscription_factor = 0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+		ENG_gov_cpb = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		ENG_gov_cwo = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		ENG_gov_internationalism = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				political_power_gain = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		ENG_gov_rcp = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				political_power_gain = 0.10
+				research_speed_factor = 0.03
+			}
+		}
+
+		ENG_gov_spb = {
+			picture = generic_stockpile_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_gain = 0.05
+			}
+		}
+
+		ENG_gov_labour_left = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.03
+			}
+		}
+	}
+}

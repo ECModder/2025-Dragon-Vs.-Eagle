@@ -1,0 +1,174 @@
+# ============================================================
+#   DvE - ENGLISH REPUBLIC - albero provvisorio
+#
+#   Caricato da ENG_republic_effect (load_focus_tree). Il focus
+#   "The Constituent Elections" avvia, come il Congresso Politico
+#   del SOV, una settimana di eventi (events/DVE_ENG_election.txt):
+#   si sostiene uno dei sei partiti e vince il piu' popolare. Il
+#   focus del vincitore lo completa l'ultimo evento: gli altri
+#   restano bloccati (flag ENG_won_<partito>).
+# ============================================================
+
+focus_tree = {
+	id = ENG_republic_focus
+
+	country = {
+		factor = 0
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = { focus = ENG_rep_constituent_elections }
+
+	focus = {
+		id = ENG_rep_defend_republic
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 0
+		cost = 3
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 60
+			add_war_support = 0.05
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = ENG_rep_constituent_elections
+		icon = GFX_goal_SOV_political_decision_congress
+		x = 5
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_defend_republic }
+		# The coup must be over (or never have happened).
+		available = {
+			OR = {
+				has_global_flag = ENG_civil_war_over
+				NOT = { has_global_flag = ENG_civil_war_started }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			set_country_flag = ENG_constituent_elections_done
+			# Party names, level popularities and the first round of the week.
+			ENG_election_start_effect = yes
+			country_event = { id = dve_engel.1 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ENG_rep_gov_cpb
+		icon = GFX_goal_SRB_authoritarian_totalitarian
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_constituent_elections }
+		available = { has_country_flag = ENG_won_cpb }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			set_country_flag = ENG_rep_gov_cpb_done
+		}
+	}
+
+	focus = {
+		id = ENG_rep_gov_cwo
+		icon = GFX_goal_SRB_authoritarian_totalitarian
+		x = 2
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_constituent_elections }
+		available = { has_country_flag = ENG_won_cwo }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			set_country_flag = ENG_rep_gov_cwo_done
+		}
+	}
+
+	focus = {
+		id = ENG_rep_gov_internationalism
+		icon = GFX_goal_SRB_vanguard_revolutionary
+		x = 4
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_constituent_elections }
+		available = { has_country_flag = ENG_won_internationalism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			set_country_flag = ENG_rep_gov_internationalism_done
+		}
+	}
+
+	focus = {
+		id = ENG_rep_gov_rcp
+		icon = GFX_goal_SRB_vanguard_revolutionary
+		x = 6
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_constituent_elections }
+		available = { has_country_flag = ENG_won_rcp }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			set_country_flag = ENG_rep_gov_rcp_done
+		}
+	}
+
+	focus = {
+		id = ENG_rep_gov_spb
+		icon = GFX_goal_generic_political_pressure
+		x = 8
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_constituent_elections }
+		available = { has_country_flag = ENG_won_spb }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			set_country_flag = ENG_rep_gov_spb_done
+		}
+	}
+
+	focus = {
+		id = ENG_rep_gov_labour_left
+		icon = GFX_goal_generic_political_pressure
+		x = 10
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_rep_constituent_elections }
+		available = { has_country_flag = ENG_won_labour_left }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			set_country_flag = ENG_rep_gov_labour_left_done
+		}
+	}
+}
