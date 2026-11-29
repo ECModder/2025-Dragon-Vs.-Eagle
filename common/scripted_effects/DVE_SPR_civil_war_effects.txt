@@ -1,0 +1,555 @@
+# ============================================================
+#   DvE - SPANISH CIVIL WAR, 3 May 2027
+#
+#   Spain (SPR) starts united. On 3 May 2027 it breaks up along
+#   the state borders into seven factions (event dve_sprcw.1,
+#   scheduled by common/on_actions/DVE_SPR_civil_war_on_actions.txt):
+#
+#     SPR  Spanish State (government, Parliament + R78)
+#          41 Madrid, 166 Aragon Meridional, 170 Extremadura,
+#          172 Nafarroa, 174 Leon, 175 La Mancha, 176 La Rioja,
+#          177 Illes Balears, 178 Canary islands, 788 Galicia
+#          Oriental, 789 Cantabria, 791 Castilla, 793 Castilla
+#          la Vieja, 794 Uesca
+#     CAT  Catalan Republic        1196 Lleida i Tarragona
+#     USR  Union of Spanish Socialist Republics (the Soviets)
+#          790 Asturies, 169 Andalucia Occidental
+#     FAT  Free Anarchist Territories
+#          165 Barcelona i Girona, 167 Valencia
+#     GLC  Galician Socialist Republic        171 Galicia Occidental
+#     ETA  ETA Resistance                     792 Euskadi
+#     SPF  Southern rebel militias (not a solid state)
+#          173 Andalucia Oriental, 168 Murcia
+#
+#   Diplomacy: every faction is at war with SPR. CAT, GLC and ETA
+#   form the Galeuzca faction. FAT joins the Soviets' Red Front
+#   unless the anarcho-capitalist government wins (dve_sprcw.10).
+#   SPF is at war with everybody.
+#
+#   Two weeks in (dve_sprcw.20) the army takes power in Madrid, as
+#   in the Italian civil war, and makes peace with the SPF militias.
+#   When no faction is left at war with SPR (daily check, see
+#   SPR_cw_victory_check_effect) event dve_sprcw.30 lets the junta
+#   choose a Francoist fascist regime or the return of bourgeois
+#   democracy.
+#
+#   ROOT must be SPR (DVE_cw_new_faction_setup_effect inherits its
+#   technology): always start the war from event dve_sprcw.1.
+# ============================================================
+
+# Starts the war from anywhere (schedule, debug).
+SPR_civil_war_start_effect = {
+	if = {
+		limit = {
+			country_exists = SPR
+			NOT = { has_global_flag = SPR_civil_war_started }
+		}
+		SPR = { country_event = { id = dve_sprcw.1 } }
+	}
+}
+
+
+# ============================================================
+#   TERRITORY, GOVERNMENT AND ARMY OF EACH FACTION
+#   (run in SPR scope)
+# ============================================================
+
+SPR_cw_spawn_CAT_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 1196 # Lleida i Tarragona
+			}
+		}
+		add_core_of = CAT
+		CAT = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = CAT }
+		CAT = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 1196 } set_capital = { state = 1196 } }
+			SPR_cw_gov_CAT_effect = yes
+			SPR_cw_army_CAT_effect = yes
+		}
+	}
+}
+
+SPR_cw_spawn_USR_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 790 # Asturies
+				state = 169 # Andalucia Occidental
+			}
+		}
+		add_core_of = USR
+		USR = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = USR }
+		USR = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 169 } set_capital = { state = 169 } }
+			SPR_cw_gov_USR_effect = yes
+			SPR_cw_army_USR_effect = yes
+		}
+	}
+}
+
+SPR_cw_spawn_FAT_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 165 # Barcelona i Girona
+				state = 167 # Valencia
+			}
+		}
+		add_core_of = FAT
+		FAT = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = FAT }
+		FAT = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 165 } set_capital = { state = 165 } }
+			SPR_cw_army_FAT_effect = yes
+			add_ideas = SPR_cw_breakaway_state
+			set_stability = 0.40
+			set_war_support = 0.70
+		}
+	}
+}
+
+SPR_cw_spawn_GLC_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 171 # Galicia Occidental
+			}
+		}
+		add_core_of = GLC
+		GLC = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = GLC }
+		GLC = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 171 } set_capital = { state = 171 } }
+			SPR_cw_gov_GLC_effect = yes
+			SPR_cw_army_GLC_effect = yes
+		}
+	}
+}
+
+SPR_cw_spawn_ETA_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 792 # Euskadi
+			}
+		}
+		add_core_of = ETA
+		ETA = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = ETA }
+		ETA = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 792 } set_capital = { state = 792 } }
+			SPR_cw_army_ETA_effect = yes
+			add_ideas = SPR_cw_breakaway_state
+			set_stability = 0.40
+			set_war_support = 0.75
+		}
+	}
+}
+
+SPR_cw_spawn_SPF_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 173 # Andalucia Oriental
+				state = 168 # Murcia
+			}
+		}
+		add_core_of = SPF
+		SPF = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = SPF }
+		SPF = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 173 } set_capital = { state = 173 } }
+			SPR_cw_army_SPF_effect = yes
+			add_ideas = SPR_cw_breakaway_state
+			add_ideas = SPR_cw_militia_zone
+			set_stability = 0.25
+			set_war_support = 0.60
+		}
+	}
+}
+
+
+# ============================================================
+#   GOVERNMENTS (tag scope). USR, ETA and SPF keep what their
+#   history file says; FAT gets its government from event
+#   dve_sprcw.10.
+# ============================================================
+
+# Generalitat de Catalunya (ERC) under Pere Aragones; Terra Lliure is the militia.
+SPR_cw_gov_CAT_effect = {
+	add_ideas = SPR_cw_breakaway_state
+	set_politics = {
+		ruling_party = progressive
+		elections_allowed = no
+	}
+	set_popularities = {
+		totalitarian_socialism = 0
+		authoritarian_socialism = 0
+		vanguard_socialism = 10
+		revolutionary_socialism = 6
+		progressive = 45
+		liberal = 10
+		centrist = 15
+		conservative = 12
+		reactionary = 2
+		authoritarianism = 0
+		autocracy = 0
+		absolutism = 0
+		ultranationalism = 0
+		fundamentalism = 0
+	}
+	set_stability = 0.45
+	set_war_support = 0.70
+}
+
+# Ana Ponton at the head of a socialist republic.
+SPR_cw_gov_GLC_effect = {
+	add_ideas = SPR_cw_breakaway_state
+	if = {
+		limit = { NOT = { has_country_flag = SPR_cw_leader_given } }
+		set_country_flag = SPR_cw_leader_given
+		create_country_leader = { name = "Ana Pontón" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2065.1.1" ideology = left_nationalism }
+	}
+	set_politics = {
+		ruling_party = authoritarian_socialism
+		elections_allowed = no
+	}
+	set_popularities = {
+		totalitarian_socialism = 0
+		authoritarian_socialism = 40
+		vanguard_socialism = 10
+		revolutionary_socialism = 10
+		progressive = 22
+		liberal = 8
+		centrist = 6
+		conservative = 4
+		reactionary = 0
+		authoritarianism = 0
+		autocracy = 0
+		absolutism = 0
+		ultranationalism = 0
+		fundamentalism = 0
+	}
+	set_stability = 0.50
+	set_war_support = 0.60
+}
+
+SPR_cw_gov_USR_effect = {
+	add_ideas = SPR_cw_breakaway_state
+	set_stability = 0.45
+	set_war_support = 0.65
+}
+
+
+# ============================================================
+#   ARMIES (tag scope). Templates are created on the fly.
+# ============================================================
+
+SPR_cw_army_CAT_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Terra Lliure" } }
+			division_template = {
+				name = "Terra Lliure"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	1196 = { create_unit = { division = "name = \"Terra Lliure\" division_template = \"Terra Lliure\" start_experience_factor = 0.25 start_equipment_factor = 0.75" owner = CAT count = 6 allow_spawning_on_enemy_provs = yes } }
+}
+
+SPR_cw_army_USR_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Milicias Obreras" } }
+			division_template = {
+				name = "Milicias Obreras"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	790 = { create_unit = { division = "name = \"Milicias Obreras\" division_template = \"Milicias Obreras\" start_experience_factor = 0.25 start_equipment_factor = 0.75" owner = USR count = 5 allow_spawning_on_enemy_provs = yes } }
+	169 = { create_unit = { division = "name = \"Milicias Obreras\" division_template = \"Milicias Obreras\" start_experience_factor = 0.25 start_equipment_factor = 0.75" owner = USR count = 9 allow_spawning_on_enemy_provs = yes } }
+}
+
+SPR_cw_army_FAT_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Columnas Libertarias" } }
+			division_template = {
+				name = "Columnas Libertarias"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
+	165 = { create_unit = { division = "name = \"Columnas Libertarias\" division_template = \"Columnas Libertarias\" start_experience_factor = 0.15 start_equipment_factor = 0.65" owner = FAT count = 5 allow_spawning_on_enemy_provs = yes } }
+	167 = { create_unit = { division = "name = \"Columnas Libertarias\" division_template = \"Columnas Libertarias\" start_experience_factor = 0.15 start_equipment_factor = 0.65" owner = FAT count = 6 allow_spawning_on_enemy_provs = yes } }
+}
+
+SPR_cw_army_GLC_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Milicia Galega" } }
+			division_template = {
+				name = "Milicia Galega"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
+	171 = { create_unit = { division = "name = \"Milicia Galega\" division_template = \"Milicia Galega\" start_experience_factor = 0.20 start_equipment_factor = 0.70" owner = GLC count = 5 allow_spawning_on_enemy_provs = yes } }
+}
+
+SPR_cw_army_ETA_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Gudariak" } }
+			division_template = {
+				name = "Gudariak"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
+	792 = { create_unit = { division = "name = \"Gudariak\" division_template = \"Gudariak\" start_experience_factor = 0.30 start_equipment_factor = 0.75" owner = ETA count = 4 allow_spawning_on_enemy_provs = yes } }
+}
+
+SPR_cw_army_SPF_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Legion Rebelde" } }
+			division_template = {
+				name = "Legion Rebelde"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	173 = { create_unit = { division = "name = \"Legion Rebelde\" division_template = \"Legion Rebelde\" start_experience_factor = 0.20 start_equipment_factor = 0.60" owner = SPF count = 4 allow_spawning_on_enemy_provs = yes } }
+	168 = { create_unit = { division = "name = \"Legion Rebelde\" division_template = \"Legion Rebelde\" start_experience_factor = 0.20 start_equipment_factor = 0.60" owner = SPF count = 3 allow_spawning_on_enemy_provs = yes } }
+}
+
+
+# ============================================================
+#   ALLIANCES AND WARS (any scope; the SPR_cw_wars_effect parts
+#   declare war from SPR, so call it in SPR scope)
+# ============================================================
+
+# CAT, GLC and ETA: the old Galeuzca pact of the peripheral nationalisms.
+SPR_cw_galeuzca_effect = {
+	if = {
+		limit = {
+			country_exists = CAT
+			country_exists = GLC
+			country_exists = ETA
+		}
+		CAT = {
+			if = {
+				limit = { NOT = { is_in_faction = yes } }
+				create_faction = "DVE_FACTION_SPR_GALEUZCA"
+			}
+			add_to_faction = GLC
+			add_to_faction = ETA
+		}
+	}
+}
+
+# The Soviets and the free territories (called from dve_sprcw.10, option a).
+SPR_cw_red_front_effect = {
+	if = {
+		limit = {
+			country_exists = USR
+			country_exists = FAT
+		}
+		USR = {
+			if = {
+				limit = { NOT = { is_in_faction = yes } }
+				create_faction = "DVE_FACTION_SPR_RED_FRONT"
+			}
+			add_to_faction = FAT
+		}
+	}
+}
+
+# SPF scope: war on every other faction not already at war with it.
+SPR_cw_spf_wars_effect = {
+	if = { limit = { country_exists = CAT NOT = { has_war_with = CAT } NOT = { is_in_faction_with = CAT } } declare_war_on = { target = CAT type = annex_everything } }
+	if = { limit = { country_exists = GLC NOT = { has_war_with = GLC } NOT = { is_in_faction_with = GLC } } declare_war_on = { target = GLC type = annex_everything } }
+	if = { limit = { country_exists = ETA NOT = { has_war_with = ETA } NOT = { is_in_faction_with = ETA } } declare_war_on = { target = ETA type = annex_everything } }
+	if = { limit = { country_exists = USR NOT = { has_war_with = USR } NOT = { is_in_faction_with = USR } } declare_war_on = { target = USR type = annex_everything } }
+	if = { limit = { country_exists = FAT NOT = { has_war_with = FAT } NOT = { is_in_faction_with = FAT } } declare_war_on = { target = FAT type = annex_everything } }
+}
+
+# SPR scope: the government against every faction, then SPF against the rest.
+SPR_cw_wars_effect = {
+	if = { limit = { country_exists = CAT NOT = { has_war_with = CAT } } declare_war_on = { target = CAT type = annex_everything } }
+	if = { limit = { country_exists = GLC NOT = { has_war_with = GLC } } declare_war_on = { target = GLC type = annex_everything } }
+	if = { limit = { country_exists = ETA NOT = { has_war_with = ETA } } declare_war_on = { target = ETA type = annex_everything } }
+	if = { limit = { country_exists = USR NOT = { has_war_with = USR } } declare_war_on = { target = USR type = annex_everything } }
+	if = { limit = { country_exists = FAT NOT = { has_war_with = FAT } } declare_war_on = { target = FAT type = annex_everything } }
+	if = { limit = { country_exists = SPF NOT = { has_war_with = SPF } } declare_war_on = { target = SPF type = annex_everything } }
+	if = { limit = { country_exists = SPF } SPF = { SPR_cw_spf_wars_effect = yes } }
+}
+
+
+# ============================================================
+#   FULL EFFECT - runs in SPR scope from event dve_sprcw.1
+#   (ROOT = SPR)
+# ============================================================
+SPR_civil_war_effect = {
+
+	set_global_flag = SPR_civil_war_started
+	set_country_flag = SPR_civil_war
+
+	add_stability = -0.20
+	add_war_support = 0.10
+	add_ideas = SPR_cw_regime_under_siege
+
+	# territory, government and army of the six breakaway factions
+	SPR_cw_spawn_CAT_effect = yes
+	SPR_cw_spawn_USR_effect = yes
+	SPR_cw_spawn_FAT_effect = yes
+	SPR_cw_spawn_GLC_effect = yes
+	SPR_cw_spawn_ETA_effect = yes
+	SPR_cw_spawn_SPF_effect = yes
+
+	SPR_cw_galeuzca_effect = yes
+	SPR_cw_wars_effect = yes
+
+	# anarchists pick their government a day later, once a human
+	# player has had the chance to switch to them
+	if = { limit = { country_exists = FAT } FAT = { country_event = { id = dve_sprcw.10 days = 1 } } }
+
+	# two weeks in, the army takes Madrid
+	country_event = { id = dve_sprcw.20 days = 14 }
+
+	every_country = {
+		limit = { NOT = { DVE_cw_spain = yes } }
+		news_event = { id = dve_sprcw.2 hours = 6 }
+	}
+}
+
+
+# ============================================================
+#   MILITARY JUNTA AND THE END OF THE WAR (SPR scope)
+# ============================================================
+
+# SPR scope: peace with the SPF militias, who join the junta's front.
+SPR_cw_junta_pact_effect = {
+	if = {
+		limit = { country_exists = SPF }
+		if = {
+			limit = { has_war_with = SPF }
+			white_peace = SPF
+		}
+		if = {
+			limit = { NOT = { is_in_faction = yes } }
+			create_faction = "DVE_FACTION_SPR_JUNTA"
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				NOT = { is_in_faction_with = SPF }
+			}
+			add_to_faction = SPF
+		}
+	}
+}
+
+# Event dve_sprcw.20: the army takes power in Madrid.
+SPR_cw_junta_effect = {
+	set_country_flag = SPR_cw_junta
+	set_politics = {
+		ruling_party = autocracy
+		elections_allowed = no
+	}
+	add_popularity = { ideology = autocracy popularity = 0.30 }
+	create_country_leader = { name = "Junta de Defensa Nacional" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = military_junta }
+	add_stability = -0.05
+	add_war_support = 0.05
+	SPR_cw_junta_pact_effect = yes
+}
+
+# SPR scope, called every day by on_daily_SPR: once the junta is in
+# power and no faction is left at war with SPR, the junta chooses.
+SPR_cw_victory_check_effect = {
+	if = {
+		limit = {
+			has_country_flag = SPR_cw_junta
+			NOT = { has_global_flag = SPR_cw_victory_done }
+			has_capitulated = no
+			OR = { NOT = { country_exists = CAT } NOT = { has_war_with = CAT } }
+			OR = { NOT = { country_exists = GLC } NOT = { has_war_with = GLC } }
+			OR = { NOT = { country_exists = ETA } NOT = { has_war_with = ETA } }
+			OR = { NOT = { country_exists = USR } NOT = { has_war_with = USR } }
+			OR = { NOT = { country_exists = FAT } NOT = { has_war_with = FAT } }
+			OR = { NOT = { country_exists = SPF } NOT = { has_war_with = SPF } }
+		}
+		set_global_flag = SPR_cw_victory_done
+		country_event = { id = dve_sprcw.30 days = 1 }
+	}
+}
+
+# Event dve_sprcw.30, option a: Francoist regime.
+SPR_cw_victory_fascist_effect = {
+	if = { limit = { has_idea = SPR_cw_regime_under_siege } remove_ideas = SPR_cw_regime_under_siege }
+	set_politics = {
+		ruling_party = ultranationalism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = ultranationalism popularity = 0.45 }
+	create_country_leader = { name = "Norberto Pedro Pico Sanabria" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = national_syndicalism }
+	add_stability = 0.05
+	add_war_support = 0.05
+}
+
+# Event dve_sprcw.30, option b: bourgeois democracy restored.
+SPR_cw_victory_democracy_effect = {
+	if = { limit = { has_idea = SPR_cw_regime_under_siege } remove_ideas = SPR_cw_regime_under_siege }
+	set_politics = {
+		ruling_party = conservative
+		elections_allowed = yes
+	}
+	add_popularity = { ideology = conservative popularity = 0.30 }
+	add_stability = 0.10
+}
