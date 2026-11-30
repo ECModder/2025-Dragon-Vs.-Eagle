@@ -22,7 +22,7 @@ ROM_exp_claim_dobruja = {
 }
 
 ROM_exp_claim_timok = {
-	108 = { add_claim_by = ROOT }
+	1230 = { add_claim_by = ROOT }
 	764 = { add_claim_by = ROOT }
 }
 
@@ -85,11 +85,11 @@ ROM_exp_wargoal_timok = {
 		limit = {
 			country_exists = SER
 			OR = {
-				108 = { is_owned_by = SER }
+				1230 = { is_owned_by = SER }
 				764 = { is_owned_by = SER }
 			}
 		}
-		create_wargoal = { type = take_state_focus target = SER generator = { 108 764 } }
+		create_wargoal = { type = take_state_focus target = SER generator = { 1230 764 } }
 		SER = { add_opinion_modifier = { target = ROOT modifier = ROM_territorial_demand } }
 	}
 }
@@ -106,7 +106,7 @@ ROM_exp_cede_dobruja = {
 }
 
 ROM_exp_cede_timok = {
-	if = { limit = { 108 = { is_owned_by = SER } } transfer_state = 108 }
+	if = { limit = { 1230 = { is_owned_by = SER } } transfer_state = 1230 }
 	if = { limit = { 764 = { is_owned_by = SER } } transfer_state = 764 }
 }
 
@@ -136,7 +136,7 @@ ROM_exp_integrate_dobruja = {
 ROM_exp_integrate_timok = {
 	every_state = {
 		limit = {
-			OR = { state = 108 state = 764 }
+			OR = { state = 1230 state = 764 }
 			is_owned_by = ROOT
 		}
 		add_core_of = ROOT
