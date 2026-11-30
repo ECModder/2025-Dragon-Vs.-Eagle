@@ -1,0 +1,190 @@
+focus_tree = {
+	id = turkish_focus_tree
+
+	country = {
+		factor = 1
+		modifier = {
+			add = 1000
+			tag = TUR
+		}
+	}
+	
+	default = no
+	initial_show_position = {
+		x = 20
+		y = 0
+	}
+	focus = {
+        id = TUR_internal_affairs
+        icon = GFX_focus_generic_self_management
+        x = 20
+        y = 0
+        cost = 10
+        #mutually_exclusive = { focus = TUR_ }
+        completion_reward = {
+			add_political_power = 100
+        }
+        ai_will_do = {
+
+        }
+    }
+	focus = {
+        id = TUR_stability
+        icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = TUR_internal_affairs }
+		relative_position_id = TUR_internal_affairs
+
+		x = -1
+        y = 1
+        cost = 5
+        #mutually_exclusive = { focus = TUR_ }
+        completion_reward = {
+			add_stability = 0.15
+        }
+        ai_will_do = {
+        }
+    }
+	focus = {
+        id = TUR_war_support
+        icon = GFX_focus_GER_support_the_proletarian_uprising
+		prerequisite = { focus = TUR_internal_affairs }
+		relative_position_id = TUR_internal_affairs
+
+        x = 1
+        y = 1
+        cost = 5
+        #mutually_exclusive = { focus = TUR_ }
+        completion_reward = {
+			add_war_support = 0.15
+        }
+        ai_will_do = {
+        }
+    }
+	focus = {
+        id = TUR_adress_the_nation
+        icon = GFX_focus_SWE_refuge_for_revolutionaries
+		prerequisite = { focus = TUR_war_support }
+		prerequisite = { focus = TUR_stability }
+		relative_position_id = TUR_stability
+
+        x = 1
+        y = 1
+        cost = 10
+        #mutually_exclusive = { focus = TUR_ }
+        completion_reward = {
+            add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+        }
+        ai_will_do = {
+        }
+    }
+	focus = {
+        id = TUR_demostrations
+        icon = GFX_focus_PRC_revolutionary_war_of_the_masses
+		prerequisite = { focus = TUR_adress_the_nation }
+		relative_position_id = TUR_adress_the_nation
+
+        x = 2
+        y = 1
+        cost = 5
+        mutually_exclusive = { focus = TUR_the_army }
+        completion_reward = {
+			add_stability = -0.05
+			navy_experience = 10
+		hidden_effect = {
+			add_stability = -0.15
+			country_event = { id = strikes_event.3}
+		}
+	}
+        ai_will_do = {
+            factor = 5
+        }
+    }
+	focus = {
+        id = TUR_the_army
+        icon = GFX_focus_generic_army_doctrines_2
+		prerequisite = { focus = TUR_adress_the_nation }
+		relative_position_id = TUR_adress_the_nation
+		x = -2
+        y = 1
+        cost = 5
+        mutually_exclusive = { focus = TUR_demostrations }
+        completion_reward = {
+			add_war_support = -0.05
+			army_experience = 10
+		hidden_effect = {
+			add_war_support = -0.15
+			country_event = {id = stability.21}
+		}
+	}
+        ai_will_do = {
+            factor = 5
+        }
+    }
+	focus = {
+        id = TUR_consolidate_power
+        icon = GFX_focus_generic_military_dictatorship
+		prerequisite = { focus = TUR_the_army }
+		prerequisite = { focus = TUR_ban_roblox }
+		relative_position_id = TUR_the_army
+		x = 0
+        y = 2
+        cost = 5
+        #mutually_exclusive = { focus = TUR_demostrations }
+        completion_reward = {
+			set_politics = {
+				ruling_party = ROOT
+				elections_allowed = no
+			}
+		hidden_effect = {
+			add_stability = -0.35
+		}
+	}
+        ai_will_do = {
+
+        }
+    }
+	focus = {
+        id = TUR_the_plot
+        icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = TUR_demostrations }
+		prerequisite = { focus = TUR_ban_roblox }
+		relative_position_id = TUR_demostrations
+		x = 0
+        y = 2
+        cost = 5
+        #mutually_exclusive = { focus = TUR_demostrations }
+        completion_reward = {
+			add_popularity = {
+			    ideology = democratic
+			    popularity = 0.25
+			}
+		}
+        ai_will_do = {
+			
+        }
+    }
+	focus = {
+        id = TUR_ban_roblox
+        icon = GFX_focus_generic_court
+		prerequisite = { focus = TUR_demostrations  focus = TUR_the_army  }
+		relative_position_id = TUR_demostrations
+		x = -2
+        y = 1
+        cost = 10
+        #mutually_exclusive = { focus = TUR_demostrations }
+        completion_reward = {
+			add_stability = -0.3
+			add_war_support = -0.3
+			add_popularity = {
+			    ideology = ROOT
+			    popularity = -0.15
+			}
+			remove_ideas = TUR_widespread_illiteracy_idea
+		}
+        ai_will_do = {
+			
+        }
+    }
+}
