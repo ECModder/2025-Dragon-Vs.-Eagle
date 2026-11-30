@@ -1,25 +1,25 @@
 # ============================================================
-#   DvE - la catena del Sovnarkom
+#   DvE - the Sovnarkom chain
 #
-#   Tutti e quattro gli eventi sono ancorati allo STESSO istante:
-#   lo scoppio della guerra civile. Non sono concatenati fra loro,
-#   cosi' se uno slitta o viene rilanciato gli altri non si
-#   spostano.
+#   All four events are anchored to the SAME instant:
+#   the outbreak of the civil war. They are not chained to each other,
+#   so if one slips or is re-fired the others do not
+#   move.
 #
-#     +3  giorni   dve_sovnarkom.1  Sovnarkom Restored
-#     +10 giorni   dve_sovnarkom.2  The Return of the Soyuz       (stalinisti)
-#     +11 giorni   dve_sovnarkom.3  The Vanguard Reorganizes      (leninisti)
-#     +12 giorni   dve_sovnarkom.4  The Flowering of Levoradikaly (trotskisti)
+#     +3  days     dve_sovnarkom.1  Sovnarkom Restored
+#     +10 days     dve_sovnarkom.2  The Return of the Soyuz       (Stalinists)
+#     +11 days     dve_sovnarkom.3  The Vanguard Reorganizes      (Leninists)
+#     +12 days     dve_sovnarkom.4  The Flowering of Levoradikaly (Trotskyists)
 #
-#   Le tre correnti arrivano dieci giorni dopo lo scoppio, una al
-#   giorno nell'ordine voluto: prima gli stalinisti, poi i
-#   leninisti, poi i trotskisti.
+#   The three currents arrive ten days after the outbreak, one a
+#   day in the desired order: first the Stalinists, then the
+#   Leninists, then the Trotskyists.
 #
-#   Va chiamato in scope SOV. Lo fanno due strade:
-#     - RUS_second_civil_war_effect (la guerra civile vera)
-#     - dve_sovnarkom.0, l'evento sentinella, se SOV nasce in
-#       qualunque altro modo
-#   La flag SOV_sovnarkom_scheduled impedisce il doppio innesco.
+#   Must be called in SOV scope. Two paths do it:
+#     - RUS_second_civil_war_effect (the real civil war)
+#     - dve_sovnarkom.0, the sentinel event, if SOV is born in
+#       any other way
+#   The flag SOV_sovnarkom_scheduled prevents double triggering.
 # ============================================================
 
 SOV_sovnarkom_chain_effect = {
@@ -27,7 +27,7 @@ SOV_sovnarkom_chain_effect = {
 	set_country_flag = SOV_sovnarkom_scheduled
 
 	country_event = { id = dve_sovnarkom.1 days = 3 }    # Sovnarkom Restored
-	country_event = { id = dve_sovnarkom.2 days = 10 }   # stalinisti
-	country_event = { id = dve_sovnarkom.3 days = 11 }   # leninisti
-	country_event = { id = dve_sovnarkom.4 days = 12 }   # trotskisti
+	country_event = { id = dve_sovnarkom.2 days = 10 }   # Stalinists
+	country_event = { id = dve_sovnarkom.3 days = 11 }   # Leninists
+	country_event = { id = dve_sovnarkom.4 days = 12 }   # Trotskyists
 }

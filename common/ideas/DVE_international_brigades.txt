@@ -1,17 +1,17 @@
 # ============================================================
-#   DvE - Brigate Internazionali
+#   DvE - International Brigades
 #
-#   Modificatore per i paesi che mandano volontari a SOV quando
-#   scoppia la Seconda Guerra Civile Russa.
+#   Modifier for countries that send volunteers to SOV when
+#   the Second Russian Civil War breaks out.
 #
-#   ATTENZIONE: questi tre modificatori valgono per CHI MANDA i
-#   volontari, non per chi li riceve. Metterli su SOV non serve a
-#   niente: vanno su Cina, Vietnam, Laos, Cuba, Venezuela,
-#   Nicaragua ed Eritrea.
-#     send_volunteer_size               quante divisioni per invio
-#     send_volunteer_divisions_required quante te ne servono prima
-#     send_volunteers_tension           tensione richiesta per i volontari
-#     lend_lease_tension                tensione richiesta per il prestito d'uso
+#   WARNING: these three modifiers apply to WHO SENDS the
+#   volunteers, not to who receives them. Putting them on SOV does
+#   nothing: they go on China, Vietnam, Laos, Cuba, Venezuela,
+#   Nicaragua and Eritrea.
+#     send_volunteer_size               divisions per dispatch
+#     send_volunteer_divisions_required how many you need before
+#     send_volunteers_tension           tension required for volunteers
+#     lend_lease_tension                tension required for lend-lease
 # ============================================================
 
 ideas = {
@@ -27,21 +27,21 @@ ideas = {
 			modifier = {
 				send_volunteer_size = 3
 				send_volunteer_divisions_required = -1.00
-				send_volunteers_tension = -1.00   # volontari a qualunque tensione
-				lend_lease_tension = -1.00        # prestito d'uso a qualunque tensione
+				send_volunteers_tension = -1.00   # volunteers at any tension
+				lend_lease_tension = -1.00        # lend-lease at any tension
 			}
 		}
 
 		# ------------------------------------------------------
-		#   Solidarieta' socialista - PERMANENTE, da inizio partita
+		#   Socialist solidarity - PERMANENT, from game start
 		#
-		#   I paesi socialisti mandano volontari e prestito d'uso a
-		#   chi vogliono senza aspettare che il mondo si incendi.
-		#   Le leggi economiche (closed_economy vale +40%) alzano la
-		#   tensione richiesta: -100% la azzera comunque.
+		#   Socialist countries send volunteers and lend-lease to
+		#   whoever they want without waiting for the world to catch fire.
+		#   Economic laws (closed_economy is worth +40%) raise the
+		#   required tension: -100% zeroes it anyway.
 		#
-		#   Si somma a international_brigades, che resta il bonus
-		#   temporaneo della guerra civile russa.
+		#   Adds to international_brigades, which stays the
+		#   temporary bonus of the Russian civil war.
 		# ------------------------------------------------------
 		DVE_socialist_solidarity = {
 			allowed = { always = no }
@@ -50,8 +50,8 @@ ideas = {
 			picture = generic_volunteer_expedition_bonus
 
 			modifier = {
-				send_volunteers_tension = -1.00   # volontari a qualunque tensione
-				lend_lease_tension = -1.00        # prestito d'uso a qualunque tensione
+				send_volunteers_tension = -1.00   # volunteers at any tension
+				lend_lease_tension = -1.00        # lend-lease at any tension
 			}
 		}
 	}

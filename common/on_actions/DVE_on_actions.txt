@@ -1,56 +1,56 @@
 # ============================================================
 #   DvE - on_actions
 #
-#   SOLIDARIETA' SOCIALISTA
-#   I paesi socialisti che esistono gia' a inizio partita ricevono
-#   DVE_socialist_solidarity, che toglie il requisito di tensione
-#   mondiale per volontari e prestito d'uso
+#   SOCIALIST SOLIDARITY
+#   Socialist countries that already exist at game start receive
+#   DVE_socialist_solidarity, which removes the world tension requirement
+#   for volunteers and lend-lease
 #   (common/ideas/DVE_international_brigades.txt).
 #
-#   I tag socialisti che nascono durante la partita - SOV, GDR,
-#   FSR, SRB, SPA, SSR, YUG, GSR, PRS, CSR, CCR, PXA, PTA - non
-#   sono qui: la ricevono dai rispettivi file in history/countries/,
-#   che girano comunque a inizio partita anche per i tag dormienti.
+#   Socialist tags that appear during the game - SOV, GDR,
+#   FSR, SRB, SPA, SSR, YUG, GSR, PRS, CSR, CCR, PXA, PTA - are not
+#   here: they get it from their files in history/countries/,
+#   which run anyway at game start, even for dormant tags.
 # ============================================================
 
 on_actions = {
 
 	on_startup = {
 		effect = {
-			PRC = { add_ideas = DVE_socialist_solidarity }   # Cina
+			PRC = { add_ideas = DVE_socialist_solidarity }   # China
 			VIN = { add_ideas = DVE_socialist_solidarity }   # Vietnam
 			LAO = { add_ideas = DVE_socialist_solidarity }   # Laos
 			CUB = { add_ideas = DVE_socialist_solidarity }   # Cuba
 			VEN = { add_ideas = DVE_socialist_solidarity }   # Venezuela
 			NIC = { add_ideas = DVE_socialist_solidarity }   # Nicaragua
 			ERI = { add_ideas = DVE_socialist_solidarity }   # Eritrea
-			NKO = { add_ideas = DVE_socialist_solidarity }   # Corea del Nord
+			NKO = { add_ideas = DVE_socialist_solidarity }   # North Korea
 
 			# --------------------------------------------------
-			#   LA GUERRA D'UCRAINA
-			#   Il gioco parte con Mosca e Kiev gia' in guerra, e
-			#   con le due missioni a tempo da 278 giorni gia'
-			#   attive (common/decisions/DVE_ukraine_war.txt).
+			#   THE UKRAINE WAR
+			#   The game starts with Moscow and Kyiv already at war, and
+			#   with the two timed missions of 278 days already
+			#   active (common/decisions/DVE_ukraine_war.txt).
 			# --------------------------------------------------
-			# La guerra c'e' gia' al primo frame di gioco.
+			# The war is already there on the first frame of the game.
 			# --------------------------------------------------
-			#   LA NATO DEL GIOCO BASE, DISINNESCATA
+			#   THE BASE GAME NATO, DEFUSED
 			#
-			#   common/decisions/NATO.txt ha NATO_brussels_treaty,
-			#   visibile a ENG e FRA con la sola condizione
-			#   date > 1944.1.1 - che nel 2025 e' sempre vera. L'IA la
-			#   prende subito (ai_will_do base = 100) e il suo effetto
-			#   manda treaty_org.1 a OGNI altro membro della fazione.
-			#   In quell'evento l'opzione "esco" pesa 99 contro 2, e il
-			#   modificatore che la annulla vale solo con i focus storici
-			#   e per una lista di tag del 1949: nel 2025 quasi tutti
-			#   escono dall'Alleanza Atlantica a caso.
+			#   common/decisions/NATO.txt has NATO_brussels_treaty,
+			#   visible to ENG and FRA with only the condition
+			#   date > 1944.1.1 - which in 2025 is always true. The AI
+			#   takes it at once (ai_will_do base = 100) and its effect
+			#   sends treaty_org.1 to EVERY other member of the faction.
+			#   In that event the "leave" option weighs 99 against 2, and the
+			#   modifier that cancels it only applies with historical focuses
+			#   and for a list of 1949 tags: in 2025 almost everyone
+			#   leaves the Atlantic Alliance at random.
 			#
-			#   Le due flag qui sotto chiudono entrambe le decisioni:
-			#   brussels_to_fired nasconde la prima, nato_suggested la
-			#   seconda. Sono usate SOLO in NATO.txt, quindi non toccano
-			#   nient'altro. Per riattivare la meccanica basta togliere
-			#   queste due righe.
+			#   The two flags below close both decisions:
+			#   brussels_to_fired hides the first, nato_suggested the
+			#   second. They are used ONLY in NATO.txt, so they touch
+			#   nothing else. To re-enable the mechanic just remove
+			#   these two lines.
 			# --------------------------------------------------
 			set_global_flag = brussels_to_fired
 			set_global_flag = nato_suggested
@@ -80,19 +80,19 @@ on_actions = {
 	}
 
 	# ====================================================
-	#   L'ITALIA SOCIALISTA DIVENTA ROSSA SULLA MAPPA
+	#   SOCIALIST ITALY TURNS RED ON THE MAP
 	#
-	#   Il colore di un paese sta in colors.txt ed e' legato al
-	#   TAG: HOI4 non ha un effetto per cambiarlo a partita in
-	#   corso. Il solo modo e' un tag cosmetico, che porta con se'
-	#   il proprio colore (common/countries/cosmetic.txt), nome e
-	#   bandiera. ITA_VAN e ITA_REV ripetono nome e bandiera delle
-	#   due ideologie, quindi in gioco cambia solo il colore.
+	#   A country's colour is in colors.txt and is tied to the
+	#   TAG: HOI4 has no effect to change it during a
+	#   game. The only way is a cosmetic tag, which carries its
+	#   own colour (common/countries/cosmetic.txt), name and
+	#   flag. ITA_VAN and ITA_REV repeat the name and flag of the
+	#   two ideologies, so in game only the colour changes.
 	#
-	#   Sta qui e non nei focus perche' on_ruling_party_change
-	#   scatta comunque: focus, evento, colpo di stato o console.
-	#   E vale nei due sensi - se Roma smette di essere socialista
-	#   il tag cade e l'Italia torna del suo verde.
+	#   It is here and not in the focuses because on_ruling_party_change
+	#   fires anyway: focus, event, coup or console.
+	#   And it works both ways - if Rome stops being socialist
+	#   the tag drops and Italy goes back to its green.
 	# ====================================================
 	on_ruling_party_change = {
 		effect = {
@@ -146,26 +146,26 @@ on_actions = {
     }
 
 	# ============================================================
-	#   LA GUERRA D'UCRAINA - paracadute sulla capitolazione
+	#   THE UKRAINE WAR - safety net on capitulation
 	#
-	#   Il trattato (common/scripted_effects/DVE_ukraine_war.txt e
-	#   DVE_RUS_effects.txt) presume che la missione "Kiev cade"
-	#   scatti PRIMA che la guerra finisca da sola: ma catturare la
-	#   capitale nemica e' proprio cio' che fa collassare un paese,
-	#   quindi Kiev che cade e l'Ucraina che capitola possono
-	#   succedere nello stesso momento. Se la capitolazione vince
-	#   la corsa, il gioco base applica il wargoal aperto
-	#   (annex_everything, dichiarato all'inizio) e si annette
-	#   TUTTA l'Ucraina, Kiev compresa - esattamente il difetto
-	#   gia' visto (e corretto) nelle rivoluzioni rosse italiane in
-	#   Europa: una pace non scriptata si sminchia.
+	#   The treaty (common/scripted_effects/DVE_ukraine_war.txt and
+	#   DVE_RUS_effects.txt) assumes the "Kyiv falls" mission
+	#   fires BEFORE the war ends by itself: but capturing the
+	#   enemy capital is exactly what makes a country collapse,
+	#   so Kyiv falling and Ukraine capitulating can
+	#   happen at the same moment. If the capitulation wins
+	#   the race, the base game applies the open wargoal
+	#   (annex_everything, declared at the start) and annexes
+	#   ALL of Ukraine, Kyiv included - exactly the flaw
+	#   already seen (and fixed) in the Italian red revolutions in
+	#   Europe: an unscripted peace goes haywire.
 	#
-	#   Qui la guerra e' scriptata gia' a meta' (la missione esiste),
-	#   ma non basta: on_capitulation intercetta la capitolazione
-	#   PRIMA che la conferenza di pace nativa la risolva, e applica
-	#   il trattato giusto per conto suo. Entrambi gli effetti
-	#   controllano gia' da soli RUS_ukraine_war_over, quindi non
-	#   c'e' rischio di doppio scatto con la missione normale.
+	#   Here the war is already half scripted (the mission exists),
+	#   but that is not enough: on_capitulation intercepts the capitulation
+	#   BEFORE the native peace conference resolves it, and applies
+	#   the right treaty on its own. Both effects
+	#   already check RUS_ukraine_war_over by themselves, so there is no
+	#   risk of a double trigger with the normal mission.
 	# ============================================================
 	on_capitulation = {
 		effect = {

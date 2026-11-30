@@ -1,19 +1,19 @@
 # ============================================================
-#   DvE - LA GUERRA D'UCRAINA
+#   DvE - THE WAR IN UKRAINE
 #
-#   1..5   la vede la Russia
-#   10..13 la vede l'Ucraina
+#   1..5   Russia sees it
+#   10..13 Ukraine sees it
 #
-#   Li chiamano gli effetti in
-#   common/scripted_effects/DVE_ukraine_war.txt, agganciati a
-#   on_state_control_changed e al timeout delle due missioni.
+#   They are called by the effects in
+#   common/scripted_effects/DVE_ukraine_war.txt, hooked to
+#   on_state_control_changed and at the timeout of the two missions.
 # ============================================================
 
 add_namespace = dve_ukrwar
 
 
 # ============================================================
-#   RUSSIA - la scala degli obiettivi
+#   RUSSIA - the ladder of objectives
 # ============================================================
 country_event = {
 	id = dve_ukrwar.1
@@ -88,7 +88,7 @@ country_event = {
 
 
 # ============================================================
-#   UCRAINA - la scala speculare
+#   UKRAINE - the mirror ladder
 # ============================================================
 country_event = {
 	id = dve_ukrwar.10
@@ -154,10 +154,10 @@ country_event = {
 
 
 # ============================================================
-#   L'INNESCO
-#   Chiamato da on_startup un'ora dopo l'inizio. La guerra non
-#   viene dichiarata dentro on_startup perche' li' il gioco sta
-#   ancora montando lo stato iniziale.
+#   THE TRIGGER
+#   Called by on_startup one hour after the start. The war is not
+#   declared inside on_startup because there the game is
+#   still setting up the initial state.
 # ============================================================
 country_event = {
 	id = dve_ukrwar.99
@@ -169,8 +169,8 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			# rete di sicurezza: se per qualche motivo on_startup non
-			# ha fatto partire la guerra, la fa partire questo
+			# safety net: if for some reason on_startup did not
+			# start the war, this one starts it
 			if = {
 				limit = { NOT = { has_country_flag = RUS_ukraine_war_active } }
 				DVE_ukraine_war_start_effect = yes

@@ -1,15 +1,15 @@
 # ============================================================
-#   DvE - le Brigate Internazionali per SOV
+#   DvE - the International Brigades for SOV
 #
-#   Chiamato da RUS_second_civil_war_effect: appena scoppia la
-#   guerra civile i sette paesi socialisti vogliono mandare
-#   volontari alla Repubblica Sovietica.
+#   Called by RUS_second_civil_war_effect: as soon as the
+#   civil war breaks out the seven socialist countries want to send
+#   volunteers to the Soviet Republic.
 #
-#   Serve sia il modificatore (che abbassa i requisiti per
-#   mandarli) sia la strategia IA send_volunteers_desire, che e'
-#   quella che dice davvero all'IA "manda i tuoi a SOV".
-#   Senza la seconda i paesi possono mandare volontari ma non
-#   scelgono SOV come destinazione.
+#   Both the modifier (which lowers the requirements for
+#   sending them) and the AI strategy send_volunteers_desire are needed, which is
+#   the one that really tells the AI "send yours to SOV".
+#   Without the second, countries can send volunteers but do not
+#   choose SOV as destination.
 # ============================================================
 
 SOV_international_brigades_effect = {
@@ -17,7 +17,7 @@ SOV_international_brigades_effect = {
 	every_country = {
 		limit = {
 			OR = {
-				tag = PRC   # Cina
+				tag = PRC   # China
 				tag = VIN   # Vietnam
 				tag = LAO   # Laos
 				tag = CUB   # Cuba
@@ -38,7 +38,7 @@ SOV_international_brigades_effect = {
 			id = "SOV"
 			value = 100
 		}
-		# e non vanno certo ad aiutare Mosca
+		# and they certainly do not go to help Moscow
 		add_ai_strategy = {
 			type = send_volunteers_desire
 			id = "RUS"

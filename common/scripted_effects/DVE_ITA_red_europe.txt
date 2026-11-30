@@ -1,48 +1,48 @@
 # ============================================================
-#   DvE - LE RIVOLUZIONI ROSSE DELL'ALBERO ITALIANO
+#   DvE - THE RED REVOLUTIONS OF THE ITALIAN TREE
 #
-#   Usati dai focus LT_redfra, LT_redspa, LT_redger, LT_redeng
+#   Used by the focuses LT_redfra, LT_redspa, LT_redger, LT_redeng
 #   (common/national_focus/italy.txt).
 #
-#   PERCHE' NON start_civil_war
-#   start_civil_war accetta ideology/size/states/capital ma NON un
-#   tag: creerebbe nazioni dinamiche (D01, D02...) invece di FSR,
-#   SPA, GDR e SRB. Come per la guerra civile russa
-#   (DVE_RUS_effects.txt) i tag vengono attivati davvero: ricevono
-#   territorio e cores, spostano la capitale e dichiarano guerra.
+#   WHY NOT start_civil_war
+#   start_civil_war accepts ideology/size/states/capital but NOT a
+#   tag: it would create dynamic countries (D01, D02...) instead of FSR,
+#   SPA, GDR and SRB. As for the Russian civil war
+#   (DVE_RUS_effects.txt) the tags are really activated: they get
+#   territory and cores, move the capital and declare war.
 #
-#   Il trasferimento passa sempre da every_owned_state con un
-#   limit: cosi' si spostano SOLO gli stati che il paese possiede
-#   ancora al momento del focus. Un 'transfer_state' diretto li
-#   prenderebbe a chiunque li possieda, rubandoli a terzi se nel
-#   frattempo il paese e' stato invaso.
+#   The transfer always goes through every_owned_state with a
+#   limit: so ONLY the states the country still owns
+#   at the time of the focus are moved. A direct 'transfer_state' would
+#   take them from whoever owns them, stealing them from third parties if in the
+#   meantime the country has been invaded.
 #
-#   Governo, popolarita' e stabilita' dei tag socialisti NON
-#   vengono forzati qui: restano quelli dei rispettivi file in
-#   history/countries/, cosi' basta modificare quelli.
+#   Government, popularity and stability of the socialist tags are NOT
+#   forced here: they stay as in their own files in
+#   history/countries/, so it is enough to edit those.
 # ============================================================
 
 
 # ============================================================
-#   FRANCIA -> FSR (LT_redfra)
-#   La rivoluzione prende Parigi, il nord industriale, l'est e la
-#   valle del Rodano. Il governo si rifugia in Aquitania.
-#   23 stati su 29 metropolitani (~79%, era size = 0.75).
+#   FRANCE -> FSR (LT_redfra)
+#   The revolution takes Paris, the industrial north, the east and the
+#   Rhone valley. The government takes refuge in Aquitaine.
+#   23 states out of 29 metropolitan (~79%, was size = 0.75).
 # ============================================================
 ITA_red_france_effect = {
 
 	FRA = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug. Se resta dentro,
-		# tutti gli alleati entrano in guerra contro i rivoluzionari.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug. If it stays in,
+		# all allies join the war against the revolutionaries.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -84,7 +84,7 @@ ITA_red_france_effect = {
 			FSR = { transfer_state = PREV }
 		}
 
-		# quel che resta del governo si sposta a Bordeaux
+		# what is left of the government moves to Bordeaux
 		if = {
 			limit = {
 				NOT = { owns_state = 1197 }
@@ -95,10 +95,10 @@ ITA_red_france_effect = {
 	}
 
 
-	# --- l'eredita' materiale della rivoluzione ---
-	# Un tag appena nato non ha NESSUNA tecnologia e nessun deposito:
-	# senza questi due blocchi la Guardia Rossa nasce disarmata e la
-	# repubblica non puo' nemmeno cominciare a produrre un fucile.
+	# --- the material legacy of the revolution ---
+	# A newborn tag has NO technology and no stockpile:
+	# without these two blocks the Red Guard is born unarmed and the
+	# republic cannot even start producing a rifle.
 	if = {
 		limit = { country_exists = FSR }
 		FSR = {
@@ -116,10 +116,10 @@ ITA_red_france_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
-	# Il nucleo armato della rivoluzione: non e' l'esercito
-	# regolare, che resta col governo, ma quello che i comitati
-	# riescono a mettere in piedi nelle prime settimane.
+	# --- the Red Guard ---
+	# The armed core of the revolution: not the regular army,
+	# which stays with the government, but what the committees
+	# manage to set up in the first weeks.
 	if = {
 		limit = { country_exists = FSR }
 		FSR = {
@@ -164,25 +164,25 @@ ITA_red_france_effect = {
 
 
 # ============================================================
-#   SPAGNA -> SPA (LT_redspa)
-#   Madrid, la Catalogna, i Paesi Baschi, le Asturie e tutto il
-#   centro-sud. Il governo ripiega in Galizia.
-#   18 stati su 22 (~82%, era size = 0.8).
+#   SPAIN -> SPA (LT_redspa)
+#   Madrid, Catalonia, the Basque Country, Asturias and all the
+#   centre-south. The government falls back to Galicia.
+#   18 states out of 22 (~82%, was size = 0.8).
 # ============================================================
 ITA_red_spain_effect = {
 
 	SPR = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug. Se resta dentro,
-		# tutti gli alleati entrano in guerra contro i rivoluzionari.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug. If it stays in,
+		# all allies join the war against the revolutionaries.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -219,7 +219,7 @@ ITA_red_spain_effect = {
 			SPA = { transfer_state = PREV }
 		}
 
-		# il governo ripiega su La Coruna
+		# the government falls back to La Coruna
 		if = {
 			limit = {
 				NOT = { owns_state = 41 }
@@ -230,10 +230,10 @@ ITA_red_spain_effect = {
 	}
 
 
-	# --- l'eredita' materiale della rivoluzione ---
-	# Un tag appena nato non ha NESSUNA tecnologia e nessun deposito:
-	# senza questi due blocchi la Guardia Rossa nasce disarmata e la
-	# repubblica non puo' nemmeno cominciare a produrre un fucile.
+	# --- the material legacy of the revolution ---
+	# A newborn tag has NO technology and no stockpile:
+	# without these two blocks the Red Guard is born unarmed and the
+	# republic cannot even start producing a rifle.
 	if = {
 		limit = { country_exists = SPA }
 		SPA = {
@@ -251,10 +251,10 @@ ITA_red_spain_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
-	# Il nucleo armato della rivoluzione: non e' l'esercito
-	# regolare, che resta col governo, ma quello che i comitati
-	# riescono a mettere in piedi nelle prime settimane.
+	# --- the Red Guard ---
+	# The armed core of the revolution: not the regular army,
+	# which stays with the government, but what the committees
+	# manage to set up in the first weeks.
 	if = {
 		limit = { country_exists = SPA }
 		SPA = {
@@ -299,25 +299,25 @@ ITA_red_spain_effect = {
 
 
 # ============================================================
-#   GERMANIA -> GDR (LT_redger)
-#   Berlino, tutto il nord, la Sassonia e la Renania-Ruhr. Al
-#   governo restano la Baviera e il sud-ovest.
-#   24 stati su 33 (~73%, era size = 0.75).
+#   GERMANY -> GDR (LT_redger)
+#   Berlin, all the north, Saxony and the Rhineland-Ruhr. The
+#   government keeps Bavaria and the south-west.
+#   24 states out of 33 (~73%, was size = 0.75).
 # ============================================================
 ITA_red_germany_effect = {
 
 	GER = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug. Se resta dentro,
-		# tutti gli alleati entrano in guerra contro i rivoluzionari.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug. If it stays in,
+		# all allies join the war against the revolutionaries.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -360,7 +360,7 @@ ITA_red_germany_effect = {
 			GDR = { transfer_state = PREV }
 		}
 
-		# il governo ripiega su Monaco
+		# the government falls back to Munich
 		if = {
 			limit = {
 				NOT = { owns_state = 1125 }
@@ -371,10 +371,10 @@ ITA_red_germany_effect = {
 	}
 
 
-	# --- l'eredita' materiale della rivoluzione ---
-	# Un tag appena nato non ha NESSUNA tecnologia e nessun deposito:
-	# senza questi due blocchi la Guardia Rossa nasce disarmata e la
-	# repubblica non puo' nemmeno cominciare a produrre un fucile.
+	# --- the material legacy of the revolution ---
+	# A newborn tag has NO technology and no stockpile:
+	# without these two blocks the Red Guard is born unarmed and the
+	# republic cannot even start producing a rifle.
 	if = {
 		limit = { country_exists = GDR }
 		GDR = {
@@ -392,10 +392,10 @@ ITA_red_germany_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
-	# Il nucleo armato della rivoluzione: non e' l'esercito
-	# regolare, che resta col governo, ma quello che i comitati
-	# riescono a mettere in piedi nelle prime settimane.
+	# --- the Red Guard ---
+	# The armed core of the revolution: not the regular army,
+	# which stays with the government, but what the committees
+	# manage to set up in the first weeks.
 	if = {
 		limit = { country_exists = GDR }
 		GDR = {
@@ -440,26 +440,26 @@ ITA_red_germany_effect = {
 
 
 # ============================================================
-#   BRITANNIA -> SRB (LT_redeng)
-#   Londra, tutto il nord industriale, la Scozia e il Galles. Al
-#   governo restano il sud-est, la Cornovaglia, l'Anglia orientale
-#   e l'Irlanda del Nord.
-#   15 stati su 19 metropolitani (~79%, era size = 0.8).
+#   BRITAIN -> SRB (LT_redeng)
+#   London, all of the industrial north, Scotland and Wales. The
+#   government keeps the south-east, Cornwall, East Anglia
+#   and Northern Ireland.
+#   15 states out of 19 metropolitan (~79%, was size = 0.8).
 # ============================================================
 ITA_red_britain_effect = {
 
 	ENG = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug. Se resta dentro,
-		# tutti gli alleati entrano in guerra contro i rivoluzionari.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug. If it stays in,
+		# all allies join the war against the revolutionaries.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -493,7 +493,7 @@ ITA_red_britain_effect = {
 			SRB = { transfer_state = PREV }
 		}
 
-		# il governo ripiega sul sud-est
+		# the government falls back to the south-east
 		if = {
 			limit = {
 				NOT = { owns_state = 126 }
@@ -504,10 +504,10 @@ ITA_red_britain_effect = {
 	}
 
 
-	# --- l'eredita' materiale della rivoluzione ---
-	# Un tag appena nato non ha NESSUNA tecnologia e nessun deposito:
-	# senza questi due blocchi la Guardia Rossa nasce disarmata e la
-	# repubblica non puo' nemmeno cominciare a produrre un fucile.
+	# --- the material legacy of the revolution ---
+	# A newborn tag has NO technology and no stockpile:
+	# without these two blocks the Red Guard is born unarmed and the
+	# republic cannot even start producing a rifle.
 	if = {
 		limit = { country_exists = SRB }
 		SRB = {
@@ -525,10 +525,10 @@ ITA_red_britain_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
-	# Il nucleo armato della rivoluzione: non e' l'esercito
-	# regolare, che resta col governo, ma quello che i comitati
-	# riescono a mettere in piedi nelle prime settimane.
+	# --- the Red Guard ---
+	# The armed core of the revolution: not the regular army,
+	# which stays with the government, but what the committees
+	# manage to set up in the first weeks.
 	if = {
 		limit = { country_exists = SRB }
 		SRB = {
@@ -573,30 +573,30 @@ ITA_red_britain_effect = {
 
 
 # ============================================================
-#   PORTOGALLO -> PRS (LT_redspa, insieme alla Spagna)
-#   Lisbona, Porto, Santarem e l'Alentejo. Al governo restano la
-#   Guarda, nell'interno conservatore del nord-est, e le isole
-#   atlantiche, dove ripiega la capitale.
-#   4 stati su 7 (~57% per numero, ma e' tutto il peso del paese:
-#   Madeira e Azzorre sono un ridotto simbolico).
+#   PORTUGAL -> PRS (LT_redspa, together with Spain)
+#   Lisbon, Porto, Santarem and the Alentejo. The government keeps
+#   Guarda, in the conservative north-east interior, and the
+#   Atlantic islands, where the capital falls back.
+#   4 states out of 7 (~57% by number, but it is all the weight of the country:
+#   Madeira and the Azores are a symbolic redoubt).
 #
-#   NOTA: il tag richiesto era PSR, gia' occupato dalla Philippine
-#   Second Republic. Si usa PRS.
+#   NOTE: the requested tag was PSR, already taken by the Philippine
+#   Second Republic. PRS is used.
 # ============================================================
 ITA_red_portugal_effect = {
 
 	POR = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug. Se resta dentro,
-		# tutti gli alleati entrano in guerra contro i rivoluzionari.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug. If it stays in,
+		# all allies join the war against the revolutionaries.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -619,7 +619,7 @@ ITA_red_portugal_effect = {
 			PRS = { transfer_state = PREV }
 		}
 
-		# il governo ripiega sulla Guarda
+		# the government falls back to Guarda
 		if = {
 			limit = {
 				NOT = { owns_state = 112 }
@@ -630,10 +630,10 @@ ITA_red_portugal_effect = {
 	}
 
 
-	# --- l'eredita' materiale della rivoluzione ---
-	# Un tag appena nato non ha NESSUNA tecnologia e nessun deposito:
-	# senza questi due blocchi la Guardia Rossa nasce disarmata e la
-	# repubblica non puo' nemmeno cominciare a produrre un fucile.
+	# --- the material legacy of the revolution ---
+	# A newborn tag has NO technology and no stockpile:
+	# without these two blocks the Red Guard is born unarmed and the
+	# republic cannot even start producing a rifle.
 	if = {
 		limit = { country_exists = PRS }
 		PRS = {
@@ -651,10 +651,10 @@ ITA_red_portugal_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
-	# Il nucleo armato della rivoluzione: non e' l'esercito
-	# regolare, che resta col governo, ma quello che i comitati
-	# riescono a mettere in piedi nelle prime settimane.
+	# --- the Red Guard ---
+	# The armed core of the revolution: not the regular army,
+	# which stays with the government, but what the committees
+	# manage to set up in the first weeks.
 	if = {
 		limit = { country_exists = PRS }
 		PRS = {
@@ -700,21 +700,21 @@ ITA_red_portugal_effect = {
 
 # ============================================================
 #   PPR - ITA_red_poland_effect
-#   La Polonia si spacca: alla Repubblica Popolare il triangolo industriale e le grandi citta',
-#   al governo residuo l'est rurale, con capitale a Bialystok.
+#   Poland splits: the People's Republic gets the industrial triangle and the big cities,
+#   the remaining government gets the rural east, with capital at Bialystok.
 # ============================================================
 ITA_red_poland_effect = {
 	POL = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -755,7 +755,7 @@ ITA_red_poland_effect = {
 		}
 	}
 
-	# --- l'eredita' materiale della rivoluzione ---
+	# --- the material legacy of the revolution ---
 	if = {
 		limit = { country_exists = PPR }
 		PPR = {
@@ -773,7 +773,7 @@ ITA_red_poland_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
+	# --- the Red Guard ---
 	if = {
 		limit = { country_exists = PPR }
 		PPR = {
@@ -822,22 +822,22 @@ ITA_red_poland_effect = {
 
 # ============================================================
 #   GSR - ITA_red_greece_effect
-#   La Grecia si spacca lungo la faglia del 1946: la terraferma - Macedonia ed Epiro,
-#   dove stava l'ELAS - alla Repubblica Socialista, le isole al governo, che ripiega
-#   a Creta come nel '41.
+#   Greece splits along the 1946 fault line: the mainland - Macedonia and Epirus,
+#   where ELAS was - goes to the Socialist Republic, the islands to the government, which falls back
+#   to Crete as in '41.
 # ============================================================
 ITA_red_greece_effect = {
 	GRE = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -870,7 +870,7 @@ ITA_red_greece_effect = {
 		}
 	}
 
-	# --- l'eredita' materiale della rivoluzione ---
+	# --- the material legacy of the revolution ---
 	if = {
 		limit = { country_exists = GSR }
 		GSR = {
@@ -888,7 +888,7 @@ ITA_red_greece_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
+	# --- the Red Guard ---
 	if = {
 		limit = { country_exists = GSR }
 		GSR = {
@@ -937,22 +937,22 @@ ITA_red_greece_effect = {
 
 # ============================================================
 #   SSR - ITA_red_scandinavia_effect
-#   Non una guerra civile ma tre in una volta. Il sud abitato di Svezia, Norvegia e
-#   Danimarca passa all'Unione; i tre governi ripiegano sulle rispettive periferie -
-#   Norrbotten, Troms e la Groenlandia - e restano in guerra con essa.
+#   Not one civil war but three at once. The inhabited south of Sweden, Norway and
+#   Denmark goes to the Union; the three governments fall back to their own peripheries -
+#   Norrbotten, Troms and Greenland - and stay at war with it.
 # ============================================================
 ITA_red_scandinavia_effect = {
 	SWE = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -989,16 +989,16 @@ ITA_red_scandinavia_effect = {
 	}
 
 	NOR = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1032,16 +1032,16 @@ ITA_red_scandinavia_effect = {
 	}
 
 	DEN = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1073,7 +1073,7 @@ ITA_red_scandinavia_effect = {
 		}
 	}
 
-	# --- l'eredita' materiale della rivoluzione ---
+	# --- the material legacy of the revolution ---
 	if = {
 		limit = { country_exists = SSR }
 		SSR = {
@@ -1091,7 +1091,7 @@ ITA_red_scandinavia_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
+	# --- the Red Guard ---
 	if = {
 		limit = { country_exists = SSR }
 		SSR = {
@@ -1150,22 +1150,22 @@ ITA_red_scandinavia_effect = {
 
 # ============================================================
 #   YUG - ITA_red_yugoslavia_effect
-#   La Federazione si ricompone a forza da sei paesi. Ognuno conserva un lembo e resta
-#   in guerra, tranne il Montenegro: ha un solo stato e quindi non puo' spaccarsi -
-#   passa intero e il tag MNT sparisce.
+#   The Federation is forcibly rebuilt from six countries. Each keeps a strip and stays
+#   at war, except Montenegro: it has a single state and so cannot split -
+#   it goes over whole and the MNT tag disappears.
 # ============================================================
 ITA_red_yugoslavia_effect = {
 	SER = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1198,16 +1198,16 @@ ITA_red_yugoslavia_effect = {
 	}
 
 	CRO = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1238,16 +1238,16 @@ ITA_red_yugoslavia_effect = {
 	}
 
 	BOS = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1276,16 +1276,16 @@ ITA_red_yugoslavia_effect = {
 	}
 
 	SLV = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1315,16 +1315,16 @@ ITA_red_yugoslavia_effect = {
 	}
 
 	MAC = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1353,16 +1353,16 @@ ITA_red_yugoslavia_effect = {
 	}
 
 	MNT = {
-		# Esce dalla fazione QUI e non nel focus: cosi' vale anche
-		# quando la rivoluzione parte dal debug.
+		# Leaves the faction HERE, not in the focus: so it also works
+		# when the revolution starts from debug.
 		leave_faction = yes
 
-		# leave_faction toglie la fazione ma NON le garanzie, che
-		# restano attive e chiamano il garante in guerra contro i
-		# rivoluzionari. Bastava un membro NATO che garantiva questo
-		# paese (BEL garantisce Francia e Inghilterra, FRA la Polonia,
-		# ROM la Grecia) per trascinare dentro tutta l'alleanza, e con
-		# lei l'Italia. Qui le garanzie si spezzano una per una.
+		# leave_faction removes the faction but NOT the guarantees, which
+		# stay active and call the guarantor to war against the
+		# revolutionaries. A single NATO member guaranteeing this
+		# country (BEL guarantees France and England, FRA Poland,
+		# ROM Greece) was enough to drag in the whole alliance, and with
+		# it Italy. Here the guarantees are broken one by one.
 		every_other_country = {
 			limit = { PREV = { is_guaranteed_by = PREV } }
 			diplomatic_relation = {
@@ -1383,7 +1383,7 @@ ITA_red_yugoslavia_effect = {
 		}
 	}
 
-	# --- l'eredita' materiale della rivoluzione ---
+	# --- the material legacy of the revolution ---
 	if = {
 		limit = { country_exists = YUG }
 		YUG = {
@@ -1401,7 +1401,7 @@ ITA_red_yugoslavia_effect = {
 		}
 	}
 
-	# --- la Guardia Rossa ---
+	# --- the Red Guard ---
 	if = {
 		limit = { country_exists = YUG }
 		YUG = {

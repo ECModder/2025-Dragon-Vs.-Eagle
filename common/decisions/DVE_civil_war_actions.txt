@@ -1,50 +1,49 @@
 # ============================================================
-#   DvE - la guerra civile giorno per giorno
+#   DvE - the civil war day by day
 #
-#   Menu comune alle quattro fazioni principali: RUS, SOV, RUR e
-#   NRE. Si apre con la bandiera DVE_civil_war_active, che
-#   RUS_second_civil_war_effect mette a tutte e quattro (e che si
-#   puo' alzare a mano con la decisione di DEBUG).
+#   Menu common to the four main factions: RUS, SOV, RUR and
+#   NRE. It opens with the flag DVE_civil_war_active, which
+#   RUS_second_civil_war_effect sets on all four (and which can
+#   be raised by hand with the DEBUG decision).
 #
-#   Tutto costa punti politici: in guerra civile il tempo del
-#   governo e' la risorsa che scarseggia davvero.
+#   Everything costs political power: in a civil war the government's time
+#   is the resource that is really scarce.
 #
-#   La milizia usa il template "Territorialnoye Opolcheniye", che
-#   esiste in tutti gli ordini di battaglia delle quattro fazioni
-#   (history/units/*_civil_war.txt e RUS_2025.txt). Le unita'
-#   nascono nella capitale della fazione, indicata esplicitamente.
+#   The militia uses the template "Territorialnoye Opolcheniye", which
+#   exists in the orders of battle of all four factions
+#   (history/units/*_civil_war.txt and RUS_2025.txt). The units
+#   spawn in the faction's capital, explicitly specified.
 # ============================================================
 
 DVE_civil_war_category = {
 
 	# ==========================================================
-	#   MILIZIA TERRITORIALE
+	#   TERRITORIAL MILITIA
 	# ==========================================================
 	# ==========================================================
-	#   MILIZIA TERRITORIALE
+	#   TERRITORIAL MILITIA
 	#
-	#   Meccanica presa da Kaiserredux (ACW_Recruitment_Decisions):
-	#     - la decisione e' MIRATA su uno stato che controlli, non
-	#       generica: scegli tu da dove chiamare gli uomini
-	#     - non e' istantanea, ci mette dei giorni (days_remove).
-	#       Alla scadenza scatta remove_effect e la milizia compare
-	#       nello stato da cui l'hai chiamata
-	#     - una bandiera di paese impedisce di averne due in corso
-	#       insieme: si recluta in un posto alla volta
-	#     - una bandiera di stato con @ROOT segna lo stato come gia'
-	#       spremuto, cosi' ogni provincia da' uomini una volta sola
-	#     - il template viene creato al volo se non esiste
-	#       (division_template dentro un hidden_effect), quindi non
-	#       dipende piu' dall'ordine di battaglia
+	#   Mechanic inspired by Kaiserredux (American Civil War Recruitment_Decisions):
+	#     - the decision is targeted at a state you control, not
+	#       generic: you choose where to call the men from
+	#     - it is not instant, it takes days (days_remove).
+	#       On expiry remove_effect fires and the militia appears
+	#       in the state you called it from
+	#     - a country flag prevents having two in progress
+	#       at once: you recruit in one place at a time
+	#     - a state flag with @ROOT marks the state as already
+	#       squeezed, so each province gives men only once
+	#     - the template is created on the fly if it does not exist
+	#       (division_template inside a hidden_effect), so it no longer
+	#       depends on the order of battle
 	# ==========================================================
 	DVE_cw_raise_militia = {
 
 		icon = GFX_decision_generic_army_support
 		allowed = { OR = { tag = RUS tag = SOV tag = RUR tag = NRE } }
 
-		# Senza state_target = yes il gioco non riconosce la decisione come
-		# mirata su uno stato e non la mostra proprio: era il motivo per cui
-		# "Raise the Territorial Militia" spariva dal menu.
+		# Without 'state_target = yes' the game does not recognise the decision as
+		# targeted at a state and does not show it at all.
 		state_target = yes
 		on_map_mode = map_and_decisions_view
 
@@ -114,7 +113,7 @@ DVE_civil_war_category = {
 		ai_will_do = { base = 30 }
 	}
 
-	# --- la leva di massa resta generale, ma occupa lo stesso slot ---
+	# --- mass conscription stays general, but takes the same slot ---
 	DVE_cw_mass_levy = {
 
 		icon = GFX_decision_generic_army_support
@@ -171,7 +170,7 @@ DVE_civil_war_category = {
 	}
 
 	# ==========================================================
-	#   REQUISIZIONI
+	#   REQUISITIONS
 	# ==========================================================
 	DVE_cw_requisition_food = {
 
@@ -238,8 +237,8 @@ DVE_civil_war_category = {
 	}
 
 	# ==========================================================
-	#   CONSENSO
-	#   Ogni fazione spinge le proprie ideologie.
+	#   CONSENT
+	#   Each faction pushes its own ideologies.
 	# ==========================================================
 	DVE_cw_rally_support = {
 
@@ -286,7 +285,7 @@ DVE_civil_war_category = {
 	}
 
 	# ==========================================================
-	#   ORDINE PUBBLICO
+	#   PUBLIC ORDER
 	# ==========================================================
 	DVE_cw_shoot_deserters = {
 
