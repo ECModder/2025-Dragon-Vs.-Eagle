@@ -1027,8 +1027,10 @@
 		cost = 1
 
 		allow_branch = {
-			has_completed_focus = EGY_coup_detat
-			has_completed_focus = EGY_the_free_elections_of_2027
+			OR = {
+				has_completed_focus = EGY_coup_detat
+				has_completed_focus = EGY_the_free_elections_of_2027
+			}
 		}
 		prerequisite = {
 			focus = EGY_coup_detat
@@ -1735,8 +1737,15 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			set_politics = {
+				ruling_party = revolutionary_socialism
+			}
+			add_popularity = {
+				ideology = revolutionary_socialism
+				popularity = 40
+			}
+			add_political_power = 50
+			add_stability = -0.05
 		}
 	}
 
@@ -1757,8 +1766,7 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			add_ideas = EGY_a_pan_arab_social_and_optimistic_egypt
 		}
 	}
 
@@ -1779,8 +1787,12 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			add_political_power = 50
+			add_stability = 0.03
+			#  	if = {
+    		#		limit = { EGY_advisor_id = { is_hired_as_advisor = yes } }
+    		#		deactivate_advisor = EGY_advisor_id
+			#	}
 		}
 	}
 
@@ -1801,8 +1813,7 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			add_political_power = 20
 		}
 	}
 
@@ -1823,8 +1834,30 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			HAM = {
+				add_opinion_modifier = {
+					target = EGY
+					modifier = medium_increase
+				}
+			}
+			PAL = {
+				add_opinion_modifier = {
+					target = EGY
+					modifier = medium_increase
+				}
+			}
+			USA = {
+				add_opinion_modifier = {
+					target = EGY
+					modifier = medium_decrease
+				}
+			}
+			ISR = {
+				add_opinion_modifier = {
+					target = EGY
+					modifier = medium_decrease
+				}
+			}
 		}
 	}
 
@@ -1845,8 +1878,22 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			add_political_power = -50
+			add_war_support = 0.05
+			add_manpower = -2000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1500
+			}
+			PAL = {
+				add_political_power = 100
+				add_war_support = 0.05
+				add_manpower = 2000
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+				}
+			}
 		}
 	}
 
@@ -1867,8 +1914,10 @@
 		}
 		
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.02
+			add_command_power = -20
+			add_political_power = -20
+			add_stability = -0.1
+			add_war_support = 0.05
 		}
 	}
 
@@ -4630,7 +4679,7 @@ focus = {
 		
 		completion_reward = {
 			navy_experience = 25
-			add_dynamic_modifier = { modifier = EGY_state_of_the_egyptian_airforce }
+			add_dynamic_modifier = { modifier = EGY_state_of_the_egyptian_navy }
 			set_variable = { EGY_navy_dockyard_construction_speed = 0.05 }
 			force_update_dynamic_modifier = yes
 		}
@@ -4929,7 +4978,7 @@ focus = {
 		
 		completion_reward = {
 			air_experience = 30
-			add_dynamic_modifier = { modifier = EGY_state_of_the_egyptian_navy }
+			add_dynamic_modifier = { modifier = EGY_state_of_the_egyptian_airforce }
 			set_variable = { EGY_air_mission_efficency = 0.05 }
 			force_update_dynamic_modifier = yes
 		}
