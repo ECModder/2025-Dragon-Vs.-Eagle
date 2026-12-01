@@ -22,18 +22,18 @@ INT_uprising_category = {
 		ai_will_do = { factor = 20 }
 	}
 
-	INT_uprising_trigger_SPA = {
+	INT_uprising_trigger_USR = {
 		icon = GFX_decision_revolt
 		allowed = { tag = INT }
-		visible = { country_exists = SPA }
+		visible = { country_exists = USR }
 		available = {
-			NOT = { SPA = { is_subject_of = INT } }
+			NOT = { USR = { is_subject_of = INT } }
 		}
 		cost = 50
 		fire_only_once = no
 		days_re_enable = 30
 		complete_effect = {
-			SPA = { country_event = { id = dve_intup.1 days = 1 } }
+			USR = { country_event = { id = dve_intup.6 days = 1 } }
 		}
 		ai_will_do = { factor = 20 }
 	}
@@ -76,6 +76,16 @@ INT_uprising_category = {
 		visible = { country_exists = ENG }
 		available = {
 			NOT = { ENG = { is_subject_of = INT } }
+			# Only after the UK has been dissolved and the English Republic proclaimed
+			# (events dve_engr.6 and dve_engr.9, DVE_ENG_republic_effects.txt).
+			custom_trigger_tooltip = {
+				tooltip = INT_uprising_ENG_dissolved_tt
+				has_global_flag = ENG_union_dissolved
+			}
+			custom_trigger_tooltip = {
+				tooltip = INT_uprising_ENG_republic_tt
+				has_global_flag = ENG_republic_declared
+			}
 		}
 		cost = 50
 		fire_only_once = no

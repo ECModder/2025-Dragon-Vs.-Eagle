@@ -1,0 +1,411 @@
+# ============================================================
+#   DvE - UK DISSOLUTION, ENGLISH REPUBLIC AND CIVIL WAR
+#
+#   Replaces the red revolution (ITA_red_britain_effect) in the
+#   European crisis. All events are in events/DVE_ENG_republic.txt
+#   (namespace dve_engr); every step is scheduled from the start
+#   effects below. No $PARAM$ effects: values are written out.
+#
+#   Timeline (days after ENG's second-wave collapse, C):
+#     wave 1 of ENG   +10 Holyrood ultimatum, +18 Belfast
+#     C+1   Scotland leaves        C+9  Wales leaves
+#     C+17  Northern Ireland       C+41 the Union is dissolved
+#     C+42  Crown in crisis        C+48 flight to Canada
+#     C+55  English Republic       C+76 monarchist coup, civil war
+#   Then: victory check (weekly) -> focus "The Constituent Elections" ->
+#   a week of events (dve_engel): back one of six parties, the most
+#   popular wins. The Internationale offer (dve_engr.15) stays.
+#
+#   Territory: SCO 120 121 133 136 933, WLS 122, NIR 119.
+#   Civil war: BRF takes 123 125 127 338, the Republic keeps the rest.
+#   Effects below run in ENG scope; ROOT must be ENG.
+# ============================================================
+
+# ------------------------------------------------------------
+#   Entry points (ENG scope)
+# ------------------------------------------------------------
+
+# Wave 1 of the crisis reached ENG: the two flavour events.
+ENG_wave1_flavor_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = ENG_wave1_flavor_done } }
+		set_country_flag = ENG_wave1_flavor_done
+		news_event = { id = dve_engr.1 days = 10 }
+		news_event = { id = dve_engr.2 days = 18 }
+	}
+}
+
+# The second wave hits ENG: the Union starts to fall apart.
+ENG_dissolution_start_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = ENG_dissolution_started } }
+		set_country_flag = ENG_dissolution_started
+		set_global_flag = ENG_dissolution_started
+		news_event = { id = dve_engr.3 days = 1 }
+		news_event = { id = dve_engr.4 days = 9 }
+		news_event = { id = dve_engr.5 days = 17 }
+		news_event = { id = dve_engr.6 days = 41 }
+		news_event = { id = dve_engr.7 days = 42 }
+		news_event = { id = dve_engr.8 days = 48 }
+		news_event = { id = dve_engr.9 days = 55 }
+		news_event = { id = dve_engr.10 days = 76 }
+	}
+}
+
+
+# ------------------------------------------------------------
+#   Secessions (ENG scope)
+# ------------------------------------------------------------
+
+ENG_secede_SCO_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 120   # Scottish Highlands
+				state = 121   # Scottish Lowlands
+				state = 133   # Strathclyde
+				state = 136   # Aberdeenshire
+				state = 933   # Shetland
+			}
+		}
+		add_core_of = SCO
+		SCO = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = SCO }
+		SCO = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 121 } set_capital = { state = 121 } }
+			add_ideas = ENG_breakaway_state
+			set_stability = 0.45
+			set_war_support = 0.55
+			ENG_cw_guard_SCO_effect = yes
+		}
+	}
+}
+
+ENG_secede_WLS_effect = {
+	every_owned_state = {
+		limit = { state = 122 }   # Wales
+		add_core_of = WLS
+		WLS = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = WLS }
+		WLS = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 122 } set_capital = { state = 122 } }
+			add_ideas = ENG_breakaway_state
+			set_stability = 0.45
+			set_war_support = 0.50
+			ENG_cw_guard_WLS_effect = yes
+		}
+	}
+}
+
+ENG_secede_NIR_effect = {
+	every_owned_state = {
+		limit = { state = 119 }   # Northern Ireland
+		add_core_of = NIR
+		NIR = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = NIR }
+		NIR = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 119 } set_capital = { state = 119 } }
+			add_ideas = ENG_breakaway_state
+			set_stability = 0.35
+			set_war_support = 0.60
+			ENG_cw_guard_NIR_effect = yes
+		}
+	}
+}
+
+# Small home guards for the three breakaway states (their own scope).
+ENG_cw_guard_SCO_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Scottish Guard" } }
+			division_template = {
+				name = "Scottish Guard"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	121 = { create_unit = { division = "name = \"Scottish Guard\" division_template = \"Scottish Guard\" start_experience_factor = 0.30 start_equipment_factor = 0.75" owner = SCO count = 6 allow_spawning_on_enemy_provs = yes } }
+}
+
+ENG_cw_guard_WLS_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Welsh Guard" } }
+			division_template = {
+				name = "Welsh Guard"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	122 = { create_unit = { division = "name = \"Welsh Guard\" division_template = \"Welsh Guard\" start_experience_factor = 0.30 start_equipment_factor = 0.75" owner = WLS count = 4 allow_spawning_on_enemy_provs = yes } }
+}
+
+ENG_cw_guard_NIR_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Ulster Guard" } }
+			division_template = {
+				name = "Ulster Guard"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	119 = { create_unit = { division = "name = \"Ulster Guard\" division_template = \"Ulster Guard\" start_experience_factor = 0.30 start_equipment_factor = 0.75" owner = NIR count = 4 allow_spawning_on_enemy_provs = yes } }
+}
+
+
+# ------------------------------------------------------------
+#   Final dissolution, flight of the Crown, Republic (ENG scope)
+# ------------------------------------------------------------
+
+# The Union ends: ENG is only England now, and no alliance or
+# guarantee drags anyone into the coming chaos.
+ENG_dissolution_final_effect = {
+	set_global_flag = ENG_union_dissolved
+	set_country_flag = ENG_union_dissolved
+
+	# leave_faction drops the alliance but NOT the guarantees: they are
+	# broken one by one (same trap as in ITA_red_britain_effect).
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	every_other_country = {
+		limit = { PREV = { is_guaranteed_by = PREV } }
+		diplomatic_relation = {
+			country = PREV
+			relation = guarantee
+			active = no
+		}
+	}
+
+	add_stability = -0.10
+	add_political_power = -50
+}
+
+# The Royal Family leaves with the crown jewels.
+ENG_flight_effect = {
+	set_global_flag = ENG_royals_in_canada
+	add_popularity = { ideology = absolutism popularity = -0.10 }
+	add_stability = -0.05
+	if = {
+		limit = { country_exists = CAN }
+		CAN = { add_ideas = ENG_crown_in_exile }
+	}
+}
+
+# The Republic is proclaimed: provisional government of the
+# Republican Front (Leninists, Stalinists, socialists, social democrats).
+ENG_republic_effect = {
+	set_global_flag = ENG_republic_declared
+	set_country_flag = ENG_republic
+
+	# The map name follows the Republic, whatever the ruling party (SPB, Labour Left):
+	# the communist governments drop it again (DVE_ENG_election_effects.txt).
+	set_cosmetic_tag = ENG_REPUBLIC
+
+	set_party_name = { ideology = progressive name = "Republican Front" long_name = "British Republican Front" }
+	if = {
+		limit = { NOT = { has_country_flag = ENG_republic_leader_given } }
+		set_country_flag = ENG_republic_leader_given
+		create_country_leader = { name = "Republican Provisional Council" desc = "POLITICS_LEADER_DESC" picture = "gfx/leaders/ENG/english_parliament.dds" expire = "2100.1.1" ideology = social_democracy }
+	}
+	set_politics = {
+		ruling_party = progressive
+		elections_allowed = no
+	}
+	set_popularities = {
+		totalitarian_socialism = 8
+		authoritarian_socialism = 10
+		vanguard_socialism = 10
+		revolutionary_socialism = 8
+		progressive = 34
+		liberal = 14
+		centrist = 8
+		conservative = 4
+		reactionary = 2
+		authoritarianism = 0
+		autocracy = 0
+		absolutism = 0
+		ultranationalism = 2
+		fundamentalism = 0
+	}
+	add_ideas = ENG_provisional_republic
+	set_stability = 0.35
+	set_war_support = 0.45
+
+	# The Republic gets its own focus tree (Constituent Elections).
+	load_focus_tree = ENG_republic_focus
+}
+
+
+# ------------------------------------------------------------
+#   Monarchist coup and civil war (ENG scope)
+# ------------------------------------------------------------
+
+ENG_cw_spawn_BRF_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 123   # Cornwall
+				state = 125   # East Anglia
+				state = 127   # South-east England
+				state = 338   # Gloucestershire
+			}
+		}
+		add_core_of = BRF
+		BRF = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = BRF }
+		BRF = {
+			DVE_cw_new_faction_setup_effect = yes
+			if = { limit = { owns_state = 127 } set_capital = { state = 127 } }
+			ENG_cw_gov_BRF_effect = yes
+			ENG_cw_army_BRF_effect = yes
+		}
+	}
+}
+
+# BRF scope: the coup government.
+ENG_cw_gov_BRF_effect = {
+	add_ideas = ENG_restoration_front
+	set_party_name = { ideology = reactionary name = "NRF" long_name = "National Restoration Front" }
+	if = {
+		limit = { NOT = { has_country_flag = ENG_cw_leader_given } }
+		set_country_flag = ENG_cw_leader_given
+		create_country_leader = { name = "Restoration Council" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = hardline_conservatism }
+	}
+	set_politics = {
+		ruling_party = reactionary
+		elections_allowed = no
+	}
+	set_popularities = {
+		totalitarian_socialism = 0
+		authoritarian_socialism = 0
+		vanguard_socialism = 0
+		revolutionary_socialism = 0
+		progressive = 0
+		liberal = 2
+		centrist = 4
+		conservative = 14
+		reactionary = 44
+		authoritarianism = 8
+		autocracy = 6
+		absolutism = 10
+		ultranationalism = 12
+		fundamentalism = 0
+	}
+	set_stability = 0.40
+	set_war_support = 0.75
+}
+
+# BRF scope: the officers who joined the coup bring real units.
+ENG_cw_army_BRF_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Loyalist Regiment" } }
+			division_template = {
+				name = "Loyalist Regiment"
+				regiments = {
+					infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }  infantry = { x = 1 y = 2 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+		}
+	}
+	127 = { create_unit = { division = "name = \"Loyalist Regiment\" division_template = \"Loyalist Regiment\" start_experience_factor = 0.35 start_equipment_factor = 0.85" owner = BRF count = 10 allow_spawning_on_enemy_provs = yes } }
+	125 = { create_unit = { division = "name = \"Loyalist Regiment\" division_template = \"Loyalist Regiment\" start_experience_factor = 0.35 start_equipment_factor = 0.85" owner = BRF count = 4 allow_spawning_on_enemy_provs = yes } }
+}
+
+# ENG scope: the failed coup becomes a civil war.
+ENG_civil_war_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = ENG_civil_war_started } }
+		set_global_flag = ENG_civil_war_started
+		set_country_flag = ENG_civil_war
+		ENG_cw_spawn_BRF_effect = yes
+		if = {
+			limit = { country_exists = BRF NOT = { has_war_with = BRF } }
+			declare_war_on = { target = BRF type = annex_everything }
+		}
+		add_ideas = ENG_civil_war_spirit
+	}
+}
+
+# ENG scope, weekly: has the Republic won?
+ENG_cw_victory_check_effect = {
+	if = {
+		limit = {
+			has_global_flag = ENG_civil_war_started
+			NOT = { has_global_flag = ENG_civil_war_over }
+			OR = {
+				NOT = { country_exists = BRF }
+				AND = { country_exists = BRF BRF = { has_capitulated = yes } }
+			}
+		}
+		set_global_flag = ENG_civil_war_over
+		# Whatever is left of the rebels is absorbed.
+		if = {
+			limit = { country_exists = BRF }
+			BRF = {
+				every_owned_state = {
+					ENG = { transfer_state = PREV }
+				}
+			}
+		}
+		remove_ideas = ENG_civil_war_spirit
+		news_event = { id = dve_engr.11 days = 3 }
+	}
+}
+
+
+# ------------------------------------------------------------
+#   Elections: see DVE_ENG_election_effects.txt (focus + events
+#   dve_engel, six parties, the most popular wins).
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+#   Weekly director for the whole path (no scope: wrap in ENG)
+# ------------------------------------------------------------
+ENG_republic_weekly_effect = {
+	if = {
+		limit = { country_exists = ENG }
+		ENG = {
+			if = {
+				limit = { has_global_flag = ENG_civil_war_started }
+				ENG_cw_victory_check_effect = yes
+			}
+			# The European road to the Vanguard: the Internationale won.
+			if = {
+				limit = {
+					has_global_flag = ENG_republic_declared
+					has_global_flag = DVE_superevent_INT_victory
+					NOT = { has_global_flag = ENG_vanguard_in_power }
+					NOT = { has_global_flag = ENG_int_offer_sent }
+				}
+				set_global_flag = ENG_int_offer_sent
+				news_event = { id = dve_engr.15 }
+			}
+		}
+	}
+}

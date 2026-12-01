@@ -7,14 +7,14 @@ give_guarantee = NKO
 
 recruit_character = SOV_vladimir_putin
 
-# --- generali (common/characters/DVE_RUS.txt) ---
+# --- generals (common/characters/DVE_RUS.txt) ---
 recruit_character = RUS_sergey_shoigu
 recruit_character = RUS_valery_gerasimov
 recruit_character = RUS_nikolai_bogdanovsky
 recruit_character = RUS_sergei_rudskoy
 recruit_character = RUS_yevgeny_burdinsky
 
-# --- consiglieri politici, uno per partito ---
+# --- political advisors, one per party ---
 recruit_character = RUS_gennady_zyuganov
 recruit_character = RUS_factory_committee
 recruit_character = RUS_sergey_mironov
@@ -118,7 +118,7 @@ set_variable = { SOV_paranoia_inspection_re_enable_days = 180 } #Inpsection deci
 set_variable = { SOV_paranoia_inspection_remove_days = 7 } #Inspection decisions time to complete
 set_variable = { SOV_paranoia_inspection_decision_cost = 50 } #Inspection decisions cost
 
-# DvE bugfix: evento vanilla inesistente (la cartella events e' sostituita)
+# DvE bugfix: nonexistent vanilla event (the events folder is replaced)
 #country_event = { id = NSB_soviet_paranoia_system_events.01 days = 90 random_days = 10 } # EVENT ACTIVATING THE PARANOIA SYSTEM
 
 # Civil war preparation 
@@ -370,13 +370,13 @@ capital = 219 # Moscow
 
 starting_train_buffer = 3.0
 
-# DvE: schieramento 2025 sul fronte ucraino. Prima qui c'erano i due
-# set_oob del 1936 (SOV_1936 / SOV_1936_nsb): set_oob sostituisce
-# l'ordine di battaglia, quindi cancellavano quello nuovo.
+# DvE: 2025 deployment on the Ukrainian front. Before, here were the two
+# 1936 set_oob (SOV_1936 / SOV_1936_nsb): set_oob replaces
+# the order of battle, so they erased the new one.
 set_oob = "RUS_2025"
 
-# DvE: i magazzini non erano mai stati riempiti: 68 divisioni senza
-# un fucile. Questa e' la scorta della Federazione ancora intera.
+# DvE: the stockpiles were never filled: 68 divisions without
+# a rifle. This is the stockpile of the Federation, still intact.
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 25000 }
 add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 3000 }
 add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 3000 }
@@ -525,8 +525,8 @@ if = {
 set_country_flag = SOV_TEST_REMOVE_VANILLA_ADVISORS_flag
 
 # === DvE national spirits ===
-# I sette spiriti sono definiti in common/ideas/RUS.txt.
-# "Politicized Military" resta quello vanilla, come richiesto.
+# The seven spirits are defined in common/ideas/RUS.txt.
+# "Politicized Military" stays the vanilla one, as requested.
 add_ideas = {
 	RUS_the_russian_regime
 	RUS_csto_military_alliance
@@ -540,9 +540,9 @@ add_ideas = {
 
 1939.1.1 = {
 
-	# DvE bugfix: le righe marcate #DvE-1939# erano residui del vanilla 1939 (patto M-R,
-	# purghe, leggi di guerra, rivendicazioni sui Baltici, OOB sovietici 1939): il blocco
-	# 1939.1.1 si esegue anche a partita 2025 e sovrascriveva la situazione di partenza.
+	# DvE bugfix: the lines marked #DvE-1939# were leftovers of vanilla 1939 (M-R pact,
+	# purges, war laws, claims on the Baltics, Soviet 1939 OOB): the
+	# 1939.1.1 block also runs in a 2025 game and overwrote the starting situation.
 #DvE-1939# 	add_political_power = 1198
 #DvE-1939# 	add_command_power = 100
 #DvE-1939# 	set_stability = 0.75
@@ -918,8 +918,8 @@ add_mastery = {
 			basic_heavy_tank = 1    # Should be available in 1936 (T-35)
 			basic_medium_tank = 1 # Should be available in 1936 (T-28)
 		}
-		# DvE: rimosso - il blocco 1939 si esegue anche a partita 2025
-		# e sostituiva RUS_2025 con le 242 divisioni sovietiche.
+		# DvE: removed - the 1939 block also runs in a 2025 game
+		# and replaced RUS_2025 with the 242 Soviet divisions.
 	}
 	if = {
 		limit = {
@@ -930,8 +930,8 @@ add_mastery = {
 			basic_heavy_tank_chassis = 1
 			basic_medium_tank_chassis = 1 
 		}
-		# DvE: rimosso - il blocco 1939 si esegue anche a partita 2025
-		# e sostituiva RUS_2025 con le 242 divisioni sovietiche.
+		# DvE: removed - the 1939 block also runs in a 2025 game
+		# and replaced RUS_2025 with the 242 Soviet divisions.
 	}
 	if = {
 		limit = { not = { has_dlc = "Man the Guns" } }
@@ -991,7 +991,7 @@ add_to_faction = TNS
 add_to_faction = NOA
 add_to_faction = CIN
 
-# DvE bugfix: agenti sovietici della Seconda guerra mondiale (Rado, Philby, Sorge, Chernyak) disattivati per la partenza 2025
+# DvE bugfix: Soviet agents of the Second World War (Rado, Philby, Sorge, Chernyak) disabled for the 2025 start
 #DvE-1936# 
 #DvE-1936# if = {
 #DvE-1936# 	limit = {

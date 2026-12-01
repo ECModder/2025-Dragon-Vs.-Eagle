@@ -1,13 +1,13 @@
 # ============================================================
-#   DvE - con chi sta Mosca
+#   DvE - who Moscow sides with
 #
-#   Parte da RUS_second_civil_war_effect due ore dopo lo scoppio
-#   della guerra civile. Mosca e' in guerra con tutte e tre le
-#   fazioni: qui decide se restare sola contro tutti o se fare pace
-#   con una e combattere le altre due al suo fianco.
+#   Starts from RUS_second_civil_war_effect two hours after the outbreak
+#   of the civil war. Moscow is at war with all three
+#   factions: here it decides whether to stay alone against all or make peace
+#   with one and fight the other two at its side.
 #
-#   Chi si sceglie non e' gratis: si adotta il suo partito, il suo
-#   leader e la sua ideologia, e si perde l'apparato che si aveva.
+#   Whoever is chosen is not free: you adopt its party, its
+#   leader and its ideology, and you lose the apparatus you had.
 # ============================================================
 
 add_namespace = dve_civilwar
@@ -20,12 +20,12 @@ country_event = {
 
 	is_triggered_only = yes
 
-	# --- restare il governo di Mosca ---
+	# --- stay the government of Moscow ---
 	option = {
 		name = dve_civilwar.1.a
 		ai_chance = { factor = 55 }
 
-		# nessuna pace: l'apparato tiene la linea contro tutti e tre
+		# no peace: the apparatus holds the line against all three
 		add_stability = 0.05
 		add_war_support = 0.05
 		add_political_power = 100
@@ -36,7 +36,7 @@ country_event = {
 		name = dve_civilwar.1.b
 		ai_chance = { factor = 15 }
 
-		# Mosca depone le armi con una delle tre e le si mette accanto.
+		# Moscow lays down arms with one of the three and sides with it.
 		white_peace = SOV
 		SOV = {
 			if = {
@@ -48,7 +48,7 @@ country_event = {
 		}
 		give_military_access = SOV
 
-		# e ne adotta bandiera, partito e organo dirigente
+		# and adopts its flag, party and ruling body
 		set_politics = {
 			ruling_party = authoritarian_socialism
 			elections_allowed = no
@@ -71,7 +71,7 @@ country_event = {
 		name = dve_civilwar.1.c
 		ai_chance = { factor = 15 }
 
-		# Mosca depone le armi con una delle tre e le si mette accanto.
+		# Moscow lays down arms with one of the three and sides with it.
 		white_peace = RUR
 		RUR = {
 			if = {
@@ -83,7 +83,7 @@ country_event = {
 		}
 		give_military_access = RUR
 
-		# e ne adotta bandiera, partito e organo dirigente
+		# and adopts its flag, party and ruling body
 		set_politics = {
 			ruling_party = centrist
 			elections_allowed = no
@@ -106,7 +106,7 @@ country_event = {
 		name = dve_civilwar.1.opt_d
 		ai_chance = { factor = 15 }
 
-		# Mosca depone le armi con una delle tre e le si mette accanto.
+		# Moscow lays down arms with one of the three and sides with it.
 		white_peace = NRE
 		NRE = {
 			if = {
@@ -118,7 +118,7 @@ country_event = {
 		}
 		give_military_access = NRE
 
-		# e ne adotta bandiera, partito e organo dirigente
+		# and adopts its flag, party and ruling body
 		set_politics = {
 			ruling_party = ultranationalism
 			elections_allowed = no

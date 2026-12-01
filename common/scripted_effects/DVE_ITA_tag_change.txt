@@ -1,44 +1,44 @@
 # ============================================================
-#   DvE - CAMBIO DI TAG A FINE PERCORSO PRE-GUERRA CIVILE
+#   DvE - TAG CHANGE AT THE END OF THE PRE-CIVIL-WAR PATH
 #
-#   Stesso meccanismo della Russia post-sconfitta (common/
+#   Same mechanism as post-defeat Russia (common/
 #   scripted_effects/DVE_RUS_tag_change.txt): chi porta a termine
-#   il colpo di stato non si limita a cambiare governo, cambia
-#   proprio paese. Il giocatore continua col nuovo tag.
+#   the coup does not just change the government, it changes
+#   the country itself. The player continues with the new tag.
 #
-#   L'effetto e' change_tag_from, eseguito NELLO SCOPE DEL NUOVO
-#   PAESE - sposta il giocatore dal vecchio. E' lo stesso
-#   meccanismo con cui il gioco base fa nascere Vichy dalla
-#   Francia (common/decisions/FRA.txt).
+#   The effect is change_tag_from, run IN THE SCOPE OF THE NEW
+#   COUNTRY - it moves the player from the old one. It is the same
+#   mechanism the base game uses to make Vichy rise from
+#   France (common/decisions/FRA.txt).
 #
-#   ORDINE DELLE OPERAZIONI - conta davvero:
-#     1) tecnologia, unita' e scorte, FINCHE' l'Italia ha ancora
-#        gli stati: a paese svuotato transfer_units_fraction
-#        fallisce, lo avverte il gioco base stesso
-#     2) territorio e cores
-#     3) governo, capitale, albero focus e change_tag_from
+#   ORDER OF OPERATIONS - it really matters:
+#     1) technology, units and stockpiles, WHILE Italy still has
+#        the states: with an emptied country transfer_units_fraction
+#        fails, the base game itself warns about it
+#     2) territory and cores
+#     3) government, capital, focus tree and change_tag_from
 #
-#   Ogni effetto e' protetto da country_exists: se per qualche
-#   motivo il tag di destinazione esistesse gia', non si fa
-#   niente e l'Italia resta l'Italia.
+#   Every effect is protected by country_exists: if for some
+#   reason the target tag already existed, nothing is done
+#   and Italy stays Italy.
 #
-#   Usati da common/national_focus/italy.txt:
+#   Used by common/national_focus/italy.txt:
 #     LT_coup, LT_warrev   -> ITA_become_INT_effect
 #     ST_stalincoup        -> ITA_become_SRI_effect
 # ============================================================
 
 # ============================================================
 #   Lotta Comunista - "Coup de Main" / "War Revolution" -> INT
-#   L'Internazionale nasce: il tag INT eredita territorio,
-#   esercito, scorte e tecnologia, e passa al suo albero
-#   nazionale (INT_focus, common/national_focus/INT_focus.txt).
+#   The International is born: the INT tag inherits territory,
+#   army, stockpiles and technology, and moves to its tree
+#   national tree (INT_focus, common/national_focus/INT_focus.txt).
 # ============================================================
 ITA_become_INT_effect = {
 
 	if = {
 		limit = { NOT = { country_exists = INT } }
 
-		# 1) tecnologia, unita' e scorte, prima di svuotare l'Italia
+		# 1) technology, units and stockpiles, before emptying Italy
 		INT = { inherit_technology = ITA }
 		transfer_units_fraction = {
 			target = INT
@@ -49,13 +49,13 @@ ITA_become_INT_effect = {
 			air_ratio = 1.0
 		}
 
-		# 2) territorio e cores
+		# 2) territory and cores
 		every_owned_state = {
 			add_core_of = INT
 			INT = { transfer_state = PREV }
 		}
 
-		# 3) il nuovo Stato, e il giocatore ci passa dentro
+		# 3) the new State, and the player moves into it
 		INT = {
 			set_capital = { state = 159 }   # Lombardia - Milano
 			set_politics = {
@@ -65,12 +65,12 @@ ITA_become_INT_effect = {
 			add_popularity = { ideology = vanguard_socialism popularity = 0.20 }
 			set_country_flag = INT_born_from_italy
 
-			# transfer_units_fraction sposta quello che l'Italia aveva
-			# gia' messo in campo, ma un paese che nasce da un colpo di
-			# stato non puo' contare solo su quello - specie se il
-			# giocatore non aveva ancora costruito un esercito vero.
-			# 30 divisioni di garanzia, armate con le scorte appena
-			# ereditate (stockpile_ratio = 1.0 qui sopra).
+			# transfer_units_fraction moves what Italy had
+			# already fielded, but a country born from a
+			# coup cannot count only on that - especially if the
+			# player had not yet built a real army.
+			# 30 guarantee divisions, equipped with the stockpiles just
+			# inherited (stockpile_ratio = 1.0 above).
 			hidden_effect = {
 				if = {
 					limit = { NOT = { has_template = "Guardia Internazionalista" } }
@@ -107,10 +107,10 @@ ITA_become_INT_effect = {
 }
 
 # ============================================================
-#   la corrente stalinista - "Colpo di Stato Stalinista" -> SRI
-#   La Repubblica Socialista d'Italia nasce: il tag SRI eredita
-#   territorio, esercito, scorte e tecnologia, e passa al suo
-#   albero nazionale (SRI_focus, common/national_focus/
+#   the Stalinist current - "Colpo di Stato Stalinista" -> SRI
+#   The Socialist Republic of Italy is born: the SRI tag inherits
+#   territory, army, stockpiles and technology, and moves to its
+#   national tree (SRI_focus, common/national_focus/
 #   SRI_focus.txt).
 # ============================================================
 ITA_become_SRI_effect = {
@@ -118,7 +118,7 @@ ITA_become_SRI_effect = {
 	if = {
 		limit = { NOT = { country_exists = SRI } }
 
-		# 1) tecnologia, unita' e scorte, prima di svuotare l'Italia
+		# 1) technology, units and stockpiles, before emptying Italy
 		SRI = { inherit_technology = ITA }
 		transfer_units_fraction = {
 			target = SRI
@@ -129,13 +129,13 @@ ITA_become_SRI_effect = {
 			air_ratio = 1.0
 		}
 
-		# 2) territorio e cores
+		# 2) territory and cores
 		every_owned_state = {
 			add_core_of = SRI
 			SRI = { transfer_state = PREV }
 		}
 
-		# 3) il nuovo Stato, e il giocatore ci passa dentro
+		# 3) the new State, and the player moves into it
 		SRI = {
 			set_capital = { state = 2 }   # Roma
 			set_politics = {
@@ -145,9 +145,9 @@ ITA_become_SRI_effect = {
 			add_popularity = { ideology = authoritarian_socialism popularity = 0.20 }
 			set_country_flag = SRI_born_from_italy
 
-			# stessa logica di ITA_become_INT_effect: 20 divisioni di
-			# garanzia, armate con le scorte appena ereditate
-			# (stockpile_ratio = 1.0 qui sopra).
+			# same logic as ITA_become_INT_effect: 20 guarantee divisions,
+			# equipped with the stockpiles just inherited
+			# (stockpile_ratio = 1.0 above).
 			hidden_effect = {
 				if = {
 					limit = { NOT = { has_template = "Guardia di Stato" } }

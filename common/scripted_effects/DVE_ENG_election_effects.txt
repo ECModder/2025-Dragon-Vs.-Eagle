@@ -1,0 +1,222 @@
+# ============================================================
+#   DvE - ENGLISH REPUBLIC: THE CONSTITUENT ELECTIONS (congress)
+#
+#   Started by the focus ENG_rep_constituent_elections (SOV-style
+#   congress). A week of events (events/DVE_ENG_election.txt,
+#   namespace dve_engel): the player backs one of four parties in
+#   each of three rounds (CPB, CWO, RCP, SPB), then the most popular
+#   wins. If the RCP wins, its congress (dve_engel.5) can hand the
+#   party to Internationalism or to Labour Left, but only if the
+#   player influenced the RCP (backed it in at least two rounds).
+#   The winner's focus is completed by the event that closes it.
+#   No $PARAM$ effects. All effects run in ENG scope (ROOT = ENG).
+# ============================================================
+
+# Party names of the six currents (history set_party_name style).
+ENG_election_names_effect = {
+	set_country_flag = ENG_party_names_set
+	set_party_name = { ideology = totalitarian_socialism name = "CPB" long_name = "Communist Party of Britain" }
+	set_party_name = { ideology = authoritarian_socialism name = "CWO" long_name = "Communist Workers' Organisation" }
+	set_party_name = { ideology = vanguard_socialism name = "Internationalism" long_name = "Internationalism - Communist Struggle" }
+	set_party_name = { ideology = revolutionary_socialism name = "RCP" long_name = "Revolutionary Communist Party" }
+	set_party_name = { ideology = progressive name = "SPB" long_name = "Socialist Party of Britain" }
+	set_party_name = { ideology = liberal name = "Labour Left" long_name = "Labour Party Left" }
+}
+
+# Campaign opens: four parties level, Internationalism and Labour Left small inside the RCP.
+ENG_election_start_effect = {
+	set_country_flag = ENG_election_running
+	set_variable = { ENG_rcp_influence = 0 }
+	ENG_election_names_effect = yes
+	set_popularities = {
+		totalitarian_socialism = 22
+		authoritarian_socialism = 20
+		vanguard_socialism = 5
+		revolutionary_socialism = 22
+		progressive = 24
+		liberal = 5
+		centrist = 2
+		conservative = 0
+		reactionary = 0
+		authoritarianism = 0
+		autocracy = 0
+		absolutism = 0
+		ultranationalism = 0
+		fundamentalism = 0
+	}
+}
+
+# Reads the four popularities and flags the winner (ties: first in order).
+ENG_election_tally_effect = {
+	set_variable = { ENG_el_p1 = party_popularity_100@totalitarian_socialism }
+	set_variable = { ENG_el_p2 = party_popularity_100@authoritarian_socialism }
+	set_variable = { ENG_el_p3 = party_popularity_100@revolutionary_socialism }
+	set_variable = { ENG_el_p4 = party_popularity_100@progressive }
+	set_variable = { ENG_el_max = ENG_el_p1 }
+	set_variable = { ENG_el_win = 1 }
+	if = {
+		limit = { check_variable = { ENG_el_p2 > ENG_el_max } }
+		set_variable = { ENG_el_max = ENG_el_p2 }
+		set_variable = { ENG_el_win = 2 }
+	}
+	if = {
+		limit = { check_variable = { ENG_el_p3 > ENG_el_max } }
+		set_variable = { ENG_el_max = ENG_el_p3 }
+		set_variable = { ENG_el_win = 3 }
+	}
+	if = {
+		limit = { check_variable = { ENG_el_p4 > ENG_el_max } }
+		set_variable = { ENG_el_max = ENG_el_p4 }
+		set_variable = { ENG_el_win = 4 }
+	}
+	if = {
+		limit = { check_variable = { ENG_el_win = 1 } }
+		set_country_flag = ENG_won_cpb
+	}
+	if = {
+		limit = { check_variable = { ENG_el_win = 2 } }
+		set_country_flag = ENG_won_cwo
+	}
+	if = {
+		limit = { check_variable = { ENG_el_win = 3 } }
+		set_country_flag = ENG_won_rcp
+	}
+	if = {
+		limit = { check_variable = { ENG_el_win = 4 } }
+		set_country_flag = ENG_won_spb
+	}
+}
+
+# Communist Party of Britain governs: government, leader, spirit.
+ENG_election_apply_cpb_effect = {
+	set_global_flag = ENG_election_done
+	clr_country_flag = ENG_election_running
+	# The ideology name of the country applies from now on (no "Republic of Britain").
+	drop_cosmetic_tag = yes
+	if = {
+		limit = { NOT = { has_country_flag = ENG_leader_cpb_given } }
+		set_country_flag = ENG_leader_cpb_given
+		create_country_leader = { name = "CPB Central Committee" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = jacobinism }
+	}
+	set_politics = {
+		ruling_party = totalitarian_socialism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = totalitarian_socialism popularity = 0.15 }
+	add_stability = 0.05
+	if = { limit = { has_idea = ENG_provisional_republic } remove_ideas = ENG_provisional_republic }
+	add_ideas = ENG_gov_cpb
+}
+
+# Communist Workers' Organisation governs: government, leader, spirit.
+ENG_election_apply_cwo_effect = {
+	set_global_flag = ENG_election_done
+	clr_country_flag = ENG_election_running
+	# The ideology name of the country applies from now on (no "Republic of Britain").
+	drop_cosmetic_tag = yes
+	if = {
+		limit = { NOT = { has_country_flag = ENG_leader_cwo_given } }
+		set_country_flag = ENG_leader_cwo_given
+		create_country_leader = { name = "CWO Executive" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = maximalism }
+	}
+	set_politics = {
+		ruling_party = authoritarian_socialism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = authoritarian_socialism popularity = 0.15 }
+	add_stability = 0.05
+	if = { limit = { has_idea = ENG_provisional_republic } remove_ideas = ENG_provisional_republic }
+	add_ideas = ENG_gov_cwo
+}
+
+# Internationalism - Communist Struggle governs: government, leader, spirit.
+ENG_election_apply_internationalism_effect = {
+	set_global_flag = ENG_election_done
+	clr_country_flag = ENG_election_running
+	# The ideology name of the country applies from now on (no "Republic of Britain").
+	drop_cosmetic_tag = yes
+	set_politics = {
+		ruling_party = vanguard_socialism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = vanguard_socialism popularity = 0.15 }
+	add_stability = 0.05
+	if = { limit = { has_idea = ENG_provisional_republic } remove_ideas = ENG_provisional_republic }
+	add_ideas = ENG_gov_internationalism
+	set_global_flag = ENG_vanguard_in_power
+}
+
+# Revolutionary Communist Party governs: government, leader, spirit.
+ENG_election_apply_rcp_effect = {
+	set_global_flag = ENG_election_done
+	clr_country_flag = ENG_election_running
+	# The ideology name of the country applies from now on (no "Republic of Britain").
+	drop_cosmetic_tag = yes
+	if = {
+		limit = { NOT = { has_country_flag = ENG_leader_rcp_given } }
+		set_country_flag = ENG_leader_rcp_given
+		create_country_leader = { name = "RCP Central Committee" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = trotskyism }
+	}
+	set_politics = {
+		ruling_party = revolutionary_socialism
+		elections_allowed = no
+	}
+	add_popularity = { ideology = revolutionary_socialism popularity = 0.15 }
+	add_stability = 0.05
+	if = { limit = { has_idea = ENG_provisional_republic } remove_ideas = ENG_provisional_republic }
+	add_ideas = ENG_gov_rcp
+}
+
+# Socialist Party of Britain governs: government, leader, spirit.
+ENG_election_apply_spb_effect = {
+	set_global_flag = ENG_election_done
+	clr_country_flag = ENG_election_running
+	if = {
+		limit = { NOT = { has_country_flag = ENG_leader_spb_given } }
+		set_country_flag = ENG_leader_spb_given
+		create_country_leader = { name = "SPB National Council" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = syndicalism }
+	}
+	set_politics = {
+		ruling_party = progressive
+		elections_allowed = yes
+	}
+	add_popularity = { ideology = progressive popularity = 0.15 }
+	add_stability = 0.05
+	if = { limit = { has_idea = ENG_provisional_republic } remove_ideas = ENG_provisional_republic }
+	add_ideas = ENG_gov_spb
+}
+
+# Labour Party Left governs: government, leader, spirit.
+ENG_election_apply_labour_left_effect = {
+	set_global_flag = ENG_election_done
+	clr_country_flag = ENG_election_running
+	if = {
+		limit = { NOT = { has_country_flag = ENG_leader_labour_left_given } }
+		set_country_flag = ENG_leader_labour_left_given
+		create_country_leader = { name = "Labour Left Convention" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = left_populism }
+	}
+	set_politics = {
+		ruling_party = liberal
+		elections_allowed = yes
+	}
+	add_popularity = { ideology = liberal popularity = 0.15 }
+	add_stability = 0.05
+	if = { limit = { has_idea = ENG_provisional_republic } remove_ideas = ENG_provisional_republic }
+	add_ideas = ENG_gov_labour_left
+}
+
+# Applies the party the tally flagged. The RCP is not applied here: its congress (dve_engel.5) decides.
+ENG_election_apply_winner_effect = {
+	if = {
+		limit = { has_country_flag = ENG_won_cpb }
+		ENG_election_apply_cpb_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = ENG_won_cwo }
+		ENG_election_apply_cwo_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = ENG_won_spb }
+		ENG_election_apply_spb_effect = yes
+	}
+}

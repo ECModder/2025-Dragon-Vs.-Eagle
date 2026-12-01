@@ -1,7 +1,7 @@
 ﻿capital = 70
 
 # ==================== CUSTOM DVE MOD INJECTION ====================
-# DvE: questo file non aveva nomi di partito ne' leader al 2025.
+# DvE: this file had no party names or leaders in 2025.
 set_party_name = { ideology = totalitarian_socialism long_name = "Komunisticka strana Slovenska" name = "KSS" }
 set_party_name = { ideology = authoritarian_socialism long_name = "Smer - socialna demokracia" name = "Smer" }
 set_party_name = { ideology = vanguard_socialism long_name = "Vzdor - strana prace" name = "Vzdor" }
@@ -16,9 +16,9 @@ set_party_name = { ideology = absolutism long_name = "Uhorska koruna" name = "Ha
 set_party_name = { ideology = ultranationalism long_name = "Slovenska narodna strana" name = "SNS" }
 set_party_name = { ideology = fundamentalism long_name = "Republika" name = "Republika" }
 
-# DvE bugfix: Fico (Smer) e' gia' leader di authoritarian_socialism; come classical_populism finiva nel gruppo conservative (KDH) - disattivato
+# DvE bugfix: Fico (Smer) is already leader of authoritarian_socialism; as classical_populism he ended up in the conservative group (KDH) - disabled
 #DvE-1936# create_country_leader = { name = "Robert Fico" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = classical_populism }
-# DvE: leader del partito di governo, prima mancava
+# DvE: ruling party leader, previously missing
 create_country_leader = { name = "Robert Fico" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = market_socialism }
 create_country_leader = { name = "Michal Simecka" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = progressivism }
 create_country_leader = { name = "Peter Pellegrini" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = paternalism }
@@ -127,7 +127,7 @@ if = {
 
 
 1939.1.1 = {
-	# DvE bugfix: residui vanilla 1939 disattivati (#DvE-1939#): il blocco si esegue anche a partita 2025.
+	# DvE bugfix: vanilla 1939 leftovers disabled (#DvE-1939#): the block also runs in a 2025 game.
 	
 #DvE-1939# 	add_political_power = 1198
 #DvE-1939# 	add_command_power = 100
@@ -169,8 +169,8 @@ set_grand_doctrine = new_battlefield_support
 	}
 }
 
-# DvE: disattivato - si eseguiva anche a partita 2025 e sovrascriveva
-		# il governo moderno.
+# DvE: disabled - it also ran in a 2025 game and overwrote
+		# the modern government.
 #set_politics = {
 #	ruling_party = centrist
 #	last_election = "1933.3.5"

@@ -1,15 +1,15 @@
 # ============================================================
-#   DvE - GUERRA CIVILE ITALIANA A SEI FAZIONI
+#   DvE - ITALIAN CIVIL WAR WITH SIX FACTIONS
 #
-#   Per ora richiamabile SOLO dalle decisioni di DEBUG (common/
-#   decisions/DVE_debug.txt, DVE_debug_italy_category) - non e'
-#   ancora agganciata a nessun focus. Stesso schema, riga per
-#   riga, della guerra civile cinese (DVE_CHN_effects.txt): niente
-#   start_civil_war (creerebbe tag dinamici invece di quelli
-#   veri), ogni fazione riceve una lista esplicita di stati via
-#   every_owned_state + limit, cosi' l'ITA (che sopravvive come
-#   fazione a se') mantiene automaticamente tutto cio' che non e'
-#   nella lista di nessuno.
+#   For now it can be called ONLY from the DEBUG decisions (common/
+#   decisions/DVE_debug.txt, DVE_debug_italy_category) - it is not
+#   yet hooked to any focus. Same scheme, line by
+#   line, as the Chinese civil war (DVE_CHN_effects.txt): no
+#   start_civil_war (it would create dynamic tags instead of the
+#   real ones), each faction gets an explicit list of states via
+#   every_owned_state + limit, so ITA (which survives as a
+#   faction itself) keeps automatically everything that is not
+#   in anyone's list.
 #
 #   Partition of the 38 Italian states (ITA keeps what no list names):
 #     ITA 18  Roma(2) Cagliari(114) Sicily(115) Abruzzo(157)
@@ -37,16 +37,16 @@
 #   Armies (ITA_civil_war_army_effect): INT 36, SRI 16, RSI 14, LOM 8,
 #   TYR 4, IRC 10, spread province by province; ITA 3 in Rome and 8 garrisons.
 #
-#   Guerre dichiarate quando scoppia tutto:
-#     ITA contro tutte e cinque le fazioni (il governo legittimo
-#       contro chi si e' staccato)
-#     INT contro RSI e SRI (comunisti contro fascisti, e le due
-#       correnti socialiste rivali - vedi le rispettive history)
-#     SRI contro RSI (comunisti contro fascisti)
+#   Wars declared when everything breaks out:
+#     ITA against all five factions (the legitimate government
+#       against those who broke away)
+#     INT against RSI and SRI (communists against fascists, and the two
+#       rival socialist currents - see the respective histories)
+#     SRI against RSI (communists against fascists)
 #     IRC fights ITA only; every faction gets a wargoal on TYR;
 #       when ITA falls: IRC ultimatum + Padania war (DVE_IRC_effects.txt)
-#     LOM e TYR restano fuori dalle guerre ideologiche: vogliono
-#       l'indipendenza, non conquistare il resto del paese.
+#     LOM and TYR stay out of the ideological wars: they want
+#       independence, not to conquer the rest of the country.
 # ============================================================
 
 
@@ -178,7 +178,7 @@ ITA_cw_spawn_RSI_effect = {
 }
 
 # ============================================================
-#   LOM - Padania (separatista settentrionale).
+#   LOM - Padania (northern separatist).
 #   3 states, capital Veneto.
 # ============================================================
 ITA_cw_spawn_LOM_effect = {
@@ -208,8 +208,8 @@ ITA_cw_spawn_LOM_effect = {
 }
 
 # ============================================================
-#   TYR - Alto Adige/South Tyrol (separatista di lingua tedesca).
-#   1 stato.
+#   TYR - Alto Adige/South Tyrol (German-speaking separatist).
+#   1 state.
 # ============================================================
 ITA_cw_spawn_TYR_effect = {
 
@@ -273,7 +273,7 @@ ITA_cw_spawn_IRC_effect = {
 }
 
 # ============================================================
-#   LA GUERRA CIVILE COMPLETA
+#   THE FULL CIVIL WAR
 # ============================================================
 ITA_civil_war_effect = {
 
@@ -281,8 +281,8 @@ ITA_civil_war_effect = {
 	set_country_flag = DVE_civil_war_active
 	set_global_flag = ITA_civil_war_active
 
-	# --- l'Italia esce dalla NATO: un governo che si sta
-	#     sgretolando non puo' restare in un'alleanza militare ---
+	# --- Italy leaves NATO: a government that is
+	#     crumbling cannot stay in a military alliance ---
 	if = {
 		limit = { is_in_faction = yes }
 		leave_faction = yes
@@ -291,7 +291,7 @@ ITA_civil_war_effect = {
 	add_stability = -0.30
 	add_war_support = 0.10
 
-	# --- le cinque fazioni prendono territorio e cores ---
+	# --- the five factions take territory and cores ---
 	ITA_cw_spawn_INT_effect = yes
 	ITA_cw_spawn_SRI_effect = yes
 	ITA_cw_spawn_RSI_effect = yes
@@ -299,14 +299,14 @@ ITA_civil_war_effect = {
 	ITA_cw_spawn_TYR_effect = yes
 	ITA_cw_spawn_IRC_effect = yes
 
-	# --- eserciti e guarnigione di Roma ---
+	# --- armies and the garrison of Rome ---
 	ITA_civil_war_army_effect = yes
 
-	# --- 2 giorni dopo, il Comando Interforze F.F.A.A. prende il
-	#     potere a Roma (events/DVE_ITA_civil_war.txt) ---
+	# --- 2 days later, the Joint Command F.F.A.A. takes
+	#     power in Rome (events/DVE_ITA_civil_war.txt) ---
 	country_event = { id = dve_itacw.1 days = 2 }
 
-	# --- le guerre: Roma (governo legittimo) contro tutte le fazioni ---
+	# --- the wars: Rome (legitimate government) against all the factions ---
 	if = { limit = { country_exists = INT } declare_war_on = { target = INT type = annex_everything } }
 	if = { limit = { country_exists = SRI } declare_war_on = { target = SRI type = annex_everything } }
 	if = { limit = { country_exists = RSI } declare_war_on = { target = RSI type = annex_everything } }
@@ -314,7 +314,7 @@ ITA_civil_war_effect = {
 	if = { limit = { country_exists = TYR } declare_war_on = { target = TYR type = annex_everything } }
 	if = { limit = { country_exists = IRC } declare_war_on = { target = IRC type = annex_everything } }
 
-	# --- comunisti contro fascisti ---
+	# --- communists against fascists ---
 	if = {
 		limit = { country_exists = INT country_exists = RSI }
 		INT = { declare_war_on = { target = RSI type = annex_everything } }
@@ -324,7 +324,7 @@ ITA_civil_war_effect = {
 		SRI = { declare_war_on = { target = RSI type = annex_everything } }
 	}
 
-	# --- le due correnti socialiste rivali, come da lore ---
+	# --- the two rival socialist currents, as per lore ---
 	if = {
 		limit = { country_exists = INT country_exists = SRI }
 		INT = { declare_war_on = { target = SRI type = annex_everything } }
@@ -342,10 +342,10 @@ ITA_civil_war_effect = {
 
 
 # ============================================================
-#   GLI ESERCITI
-#   Separato cosi' si puo' richiamare da solo dal debug, dopo gli
-#   spawn singoli che il territorio lo danno ma le truppe no.
-#   Includes anche la guarnigione italiana a Roma.
+#   THE ARMIES
+#   Kept separate so it can be called alone from debug, after the
+#   single spawns that give the territory but not the troops.
+#   Also includes the Italian garrison in Rome.
 # ============================================================
 ITA_civil_war_army_effect = {
 
@@ -646,16 +646,16 @@ ITA_civil_war_army_effect = {
 
 
 # ============================================================
-#   ANNULLA TUTTO
-#   L'Italia si riprende le cinque fazioni e i loro cores. Serve
-#   solo al debug, per rifare la prova da capo.
+#   UNDO EVERYTHING
+#   Italy takes back the five factions and their cores. Only
+#   for debug, to redo the test from scratch.
 # ============================================================
 ITA_civil_war_reset_effect = {
 
 	clr_country_flag = ITA_civil_war
 	clr_country_flag = DVE_civil_war_active
 
-	# --- rientra nella NATO, per rifare la prova da capo ---
+	# --- rejoins NATO, to redo the test from scratch ---
 	if = {
 		limit = { NOT = { is_in_faction = yes } }
 		USA = { add_to_faction = ITA }

@@ -124,3 +124,43 @@ country_event = {
 		name = dve_intup.5.a
 	}
 }
+
+# Sent by INT_uprising_trigger_USR. ROOT = USR, which already holds
+# power, so the offer is union with INT rather than an uprising.
+country_event = {
+	id = dve_intup.6
+	title = dve_intup.6.t
+	desc = dve_intup.6.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = INT_uprising_offer_received
+	}
+
+	option = {
+		name = dve_intup.6.a
+		ai_chance = { factor = 90 }
+		INT_uprising_seize_power_effect = yes
+	}
+	option = {
+		name = dve_intup.6.b
+		ai_chance = { factor = 10 }
+		INT = { country_event = { id = dve_intup.7 } }
+	}
+}
+
+# Sent to INT when USR declines. FROM = USR.
+country_event = {
+	id = dve_intup.7
+	title = dve_intup.7.t
+	desc = dve_intup.7.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = dve_intup.7.a
+	}
+}

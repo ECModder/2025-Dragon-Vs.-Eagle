@@ -1,0 +1,196 @@
+add_namespace = dve_sprcw
+
+# 3 May 2027: Spain breaks up. Fires for SPR (schedule in
+# common/on_actions/DVE_SPR_civil_war_on_actions.txt or the debug
+# decision); the country splits in "immediate", then a human player
+# may move to one of the factions.
+country_event = {
+	id = dve_sprcw.1
+	title = dve_sprcw.1.t
+	desc = dve_sprcw.1.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = SPR_civil_war_started }
+	}
+
+	immediate = {
+		hidden_effect = { SPR_civil_war_effect = yes }
+	}
+
+	option = {
+		name = dve_sprcw.1.a
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = dve_sprcw.1.b
+		trigger = { is_ai = no country_exists = CAT }
+		ai_chance = { factor = 0 }
+		CAT = { change_tag_from = SPR }
+	}
+	option = {
+		name = dve_sprcw.1.c
+		trigger = { is_ai = no country_exists = USR }
+		ai_chance = { factor = 0 }
+		USR = { change_tag_from = SPR }
+	}
+	option = {
+		name = dve_sprcw.1.opt_d
+		trigger = { is_ai = no country_exists = FAT }
+		ai_chance = { factor = 0 }
+		FAT = { change_tag_from = SPR }
+	}
+	option = {
+		name = dve_sprcw.1.e
+		trigger = { is_ai = no country_exists = GLC }
+		ai_chance = { factor = 0 }
+		GLC = { change_tag_from = SPR }
+	}
+	option = {
+		name = dve_sprcw.1.f
+		trigger = { is_ai = no country_exists = ETA }
+		ai_chance = { factor = 0 }
+		ETA = { change_tag_from = SPR }
+	}
+	option = {
+		name = dve_sprcw.1.g
+		trigger = { is_ai = no country_exists = SPF }
+		ai_chance = { factor = 0 }
+		SPF = { change_tag_from = SPR }
+	}
+}
+
+# News for every other country.
+news_event = {
+	id = dve_sprcw.2
+	title = dve_sprcw.2.t
+	desc = dve_sprcw.2.d
+	picture = GFX_news_event_generic_rally2
+
+	is_triggered_only = yes
+
+	option = {
+		name = dve_sprcw.2.a
+	}
+}
+
+# FAT: who governs the free territories. Fired for FAT a day after
+# the outbreak (from SPR_civil_war_effect).
+country_event = {
+	id = dve_sprcw.10
+	title = dve_sprcw.10.t
+	desc = dve_sprcw.10.d
+	picture = GFX_report_event_generic_rebels
+
+	is_triggered_only = yes
+
+	# Anarchy (left_anarchist, no one governs), in the Soviets' Red Front
+	option = {
+		name = dve_sprcw.10.a
+		ai_chance = { factor = 50 }
+		set_politics = {
+			ruling_party = revolutionary_socialism
+			elections_allowed = no
+		}
+		set_popularities = {
+			totalitarian_socialism = 0
+			authoritarian_socialism = 0
+			vanguard_socialism = 4
+			revolutionary_socialism = 80
+			progressive = 3
+			liberal = 0
+			centrist = 3
+			conservative = 0
+			reactionary = 0
+			authoritarianism = 0
+			autocracy = 0
+			absolutism = 0
+			ultranationalism = 0
+			fundamentalism = 0
+			anarchism = 10
+		}
+		SPR_cw_red_front_effect = yes
+	}
+
+	# Jesus Huerta de Soto: anarcho-capitalist, at war with the Soviets
+	option = {
+		name = dve_sprcw.10.b
+		ai_chance = { factor = 50 }
+		create_country_leader = { name = "Jesús Huerta de Soto" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2065.1.1" ideology = anarco_capitalism }
+		set_politics = {
+			ruling_party = centrist
+			elections_allowed = no
+		}
+		set_popularities = {
+			totalitarian_socialism = 0
+			authoritarian_socialism = 0
+			vanguard_socialism = 0
+			revolutionary_socialism = 3
+			progressive = 3
+			liberal = 0
+			centrist = 70
+			conservative = 8
+			reactionary = 4
+			authoritarianism = 0
+			autocracy = 0
+			absolutism = 0
+			ultranationalism = 0
+			fundamentalism = 0
+			anarchism = 12
+		}
+		if = {
+			limit = {
+				country_exists = USR
+				NOT = { has_war_with = USR }
+			}
+			declare_war_on = { target = USR type = annex_everything }
+		}
+	}
+}
+
+# Two weeks in: the army takes power in Madrid (fired from SPR_civil_war_effect).
+country_event = {
+	id = dve_sprcw.20
+	title = dve_sprcw.20.t
+	desc = dve_sprcw.20.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = SPR_civil_war_started
+		NOT = { has_country_flag = SPR_cw_junta }
+	}
+
+	option = {
+		name = dve_sprcw.20.a
+		ai_chance = { factor = 100 }
+		SPR_cw_junta_effect = yes
+	}
+}
+
+# The war is over: the junta picks the regime (fired from SPR_cw_victory_check_effect).
+country_event = {
+	id = dve_sprcw.30
+	title = dve_sprcw.30.t
+	desc = dve_sprcw.30.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	# Francoist regime
+	option = {
+		name = dve_sprcw.30.a
+		ai_chance = { factor = 40 }
+		SPR_cw_victory_fascist_effect = yes
+	}
+
+	# bourgeois democracy restored
+	option = {
+		name = dve_sprcw.30.b
+		ai_chance = { factor = 60 }
+		SPR_cw_victory_democracy_effect = yes
+	}
+}

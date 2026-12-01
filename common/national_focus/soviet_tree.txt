@@ -1,5 +1,5 @@
 # ============================================================
-#   SOVIET UNION (SOV) - albero completo
+#   SOVIET UNION (SOV) - complete tree
 #
 # "All Communist Tree": 3 decision-making centers that start from the same root.
 # Political Decision Congress - the institutional backbone and
@@ -17,10 +17,10 @@
 focus_tree = {
 	id = soviet_focus
 
-	# NON si auto-seleziona: l'albero di partenza di SOV e'
-	# SOV_civil_war_focus (soviet_civil_war.txt). Questo viene
-	# caricato dal focus "If Lenin could see us..." a guerra
-	# civile vinta, oppure a mano con load_focus_tree.
+	# does NOT auto-select: the starting tree of SOV is
+	# SOV_civil_war_focus (soviet_civil_war.txt). This one is
+	# loaded by the focus "If Lenin could see us..." once the
+	# civil war is won, or by hand with load_focus_tree.
 	country = {
 		factor = 0
 	}
@@ -706,9 +706,9 @@ focus_tree = {
 		}
 	}
 
-	# DvE bugfix: la definizione di questo focus mancava, ma era gia' referenziato
-	# (mutually_exclusive di SOV_continue_five_year_plans, prerequisito di tre focus)
-	# e ne esistevano gia' icona, spirito e localizzazione. Ricostruito speculare
+	# DvE bugfix: the definition of this focus was missing, but it was already referenced
+	# (mutually_exclusive with SOV_continue_five_year_plans, prerequisite of three focuses)
+	# and its icon, spirit and localisation already existed. Rebuilt as a mirror
 	# a SOV_continue_five_year_plans.
 	focus = {
 		id = SOV_a_digital_trotsky
@@ -1625,8 +1625,8 @@ focus_tree = {
 			add_political_power = 80
 			add_stability = 0.04
 			set_country_flag = SOV_political_decision_congress_done
-			# Da qui parte la catena delle sei decisioni politiche,
-			# una ogni 3 giorni (events/DVE_sov_political_congress.txt)
+			# From here starts the chain of the six political decisions,
+			# one every 3 days (events/DVE_sov_political_congress.txt)
 			country_event = { id = dve_sovpol.1 days = 3 }
 		}
 	}

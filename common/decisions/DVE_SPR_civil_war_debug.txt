@@ -1,0 +1,59 @@
+# DvE - debug decision for the Spanish civil war (console: debug).
+
+DVE_debug_spain_category = {
+
+	# Starts the war now instead of on 3 May 2027 (event dve_sprcw.1).
+	DVE_debug_spain_civil_war = {
+		icon = GFX_decision_revolt
+		allowed = { original_tag = SPR }
+		visible = {
+			is_ai = no
+			is_debug = yes
+			tag = SPR
+			NOT = { has_global_flag = SPR_civil_war_started }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			SPR_civil_war_start_effect = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Fires the junta coup of event dve_sprcw.20 now.
+	DVE_debug_spain_junta = {
+		icon = GFX_decision_revolt
+		allowed = { original_tag = SPR }
+		visible = {
+			is_ai = no
+			is_debug = yes
+			tag = SPR
+			has_global_flag = SPR_civil_war_started
+			NOT = { has_country_flag = SPR_cw_junta }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			country_event = { id = dve_sprcw.20 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Fires the end of the war: event dve_sprcw.30 (Francoist regime or democracy).
+	DVE_debug_spain_victory = {
+		icon = GFX_decision_revolt
+		allowed = { original_tag = SPR }
+		visible = {
+			is_ai = no
+			is_debug = yes
+			tag = SPR
+			has_global_flag = SPR_civil_war_started
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			country_event = { id = dve_sprcw.30 }
+		}
+		ai_will_do = { base = 0 }
+	}
+}

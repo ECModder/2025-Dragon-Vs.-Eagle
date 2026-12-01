@@ -1,20 +1,20 @@
 # ============================================================
-#   DvE - decisioni DEBUG
+#   DvE - DEBUG decisions
 #
-#   Si aprono digitando in console:   debug
-#   Si richiudono digitando ancora:  debug
+#   They open by typing in the console: debug
+#   They close by typing again: debug
 #
-#   Tutte hanno cost = 0 e nessun tempo di esecuzione, cosi' il
-#   test e' immediato. Nessuna e' visibile fuori dalla modalita' debug, e l'IA non le vede mai.
+#   All have cost = 0 and no execution time, so the
+#   test is immediate. None is visible outside debug mode, and the AI never sees them.
 #
-#   Per aggiungerne altre basta copiare uno di questi blocchi
-#   dentro la categoria giusta e dargli una voce di localizzazione
+#   To add more just copy one of these blocks
+#   into the right category and give it a localisation entry
 #   in localisation/english/DVE_debug_l_english.yml
 # ============================================================
 
 DVE_debug_general_category = {
 
-	# --- risorse politiche ------------------------------------
+	# --- political resources ------------------------------------
 	DVE_debug_give_pp = {
 		icon = GFX_decision_generic_political_address
 		allowed = { always = yes }
@@ -63,7 +63,7 @@ DVE_debug_general_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- industria e forze ------------------------------------
+	# --- industry and forces ----------------------------------
 	DVE_debug_give_industry = {
 		icon = GFX_decision_generic_construction
 		allowed = { always = yes }
@@ -74,8 +74,8 @@ DVE_debug_general_category = {
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
-			# add_building_construction vuole uno scope di stato,
-			# non di paese: senza capital_scope il gioco lo scarta
+			# add_building_construction needs a state scope,
+			# not a country one: without capital_scope the game discards it
 			capital_scope = {
 				capital_scope = {
 					add_extra_state_shared_building_slots = 10
@@ -109,7 +109,7 @@ DVE_debug_general_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- ideologie: mette al potere ogni gruppo ---------------
+	# --- ideologies: puts every group in power ----------------
 	DVE_debug_rule_totalitarian_socialism = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { always = yes }
@@ -350,7 +350,7 @@ DVE_debug_general_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- guerra civile generica -------------------------------
+	# --- generic civil war ------------------------------------
 	DVE_debug_force_civil_war = {
 		icon = GFX_decision_revolt
 		allowed = { always = yes }
@@ -373,13 +373,13 @@ DVE_debug_general_category = {
 }
 
 # ============================================================
-#   RUSSIA - scenari
+#   RUSSIA - scenarios
 # ============================================================
 DVE_debug_russia_category = {
 
-	# --- sconfitta / pace bianca in Ucraina -------------------
-	# Fa esattamente quello che dovrebbe fare l'evento di fine
-	# guerra: carica l'albero post-sconfitta e apre la crisi.
+	# --- defeat / white peace in Ukraine ----------------------
+	# Does exactly what the end-of-war event should do:
+	# loads the post-defeat tree and opens the crisis.
 	DVE_debug_lost_ukraine = {
 		icon = GFX_decision_revolt
 		allowed = { original_tag = RUS }
@@ -390,14 +390,14 @@ DVE_debug_russia_category = {
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
-			# stesso identico percorso della sconfitta vera, cosi' non
-			# ci sono due versioni da tenere allineate
+			# exactly the same path as the real defeat, so there are not
+			# two versions to keep aligned
 			RUS_ukraine_defeat_effect = yes
 		}
 		ai_will_do = { base = 0 }
 	}
 
-	# --- guerra d'Ucraina: gli altri due esiti ----------------
+	# --- Ukraine war: the other two outcomes ------------------
 	DVE_debug_win_ukraine = {
 		icon = GFX_decision_generic_army_support
 		allowed = { original_tag = RUS }
@@ -430,7 +430,7 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- solo il trattato, senza l'albero --------------------
+	# --- only the treaty, without the tree --------------------
 	DVE_debug_peace_settlement = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = RUS }
@@ -449,7 +449,7 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- apre il menu della guerra civile ---------------------
+	# --- opens the civil war menu -----------------------------
 	DVE_debug_open_cw_menu = {
 		icon = GFX_decision_revolt
 		allowed = { OR = { tag = RUS tag = SOV tag = RUR tag = NRE } }
@@ -465,9 +465,9 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- la catena del Sovnarkom ------------------------------
-	# Riprogramma tutta la catena da adesso, senza aspettare la
-	# guerra civile: Sovnarkom a +3 giorni, le tre correnti a
+	# --- the Sovnarkom chain ----------------------------------
+	# Reschedules the whole chain from now, without waiting for the
+	# civil war: Sovnarkom at +3 days, the three currents at
 	# +10, +11 e +12.
 	DVE_debug_sovnarkom_chain = {
 		icon = GFX_decision_generic_political_address
@@ -485,7 +485,7 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- torna all'albero iniziale ----------------------------
+	# --- back to the initial tree -----------------------------
 	DVE_debug_reload_starting_tree = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = RUS }
@@ -506,7 +506,7 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- salta direttamente alla crisi di successione ---------
+	# --- jumps straight to the succession crisis --------------
 	DVE_debug_open_succession = {
 		icon = GFX_decision_generic_arrest
 		allowed = { original_tag = RUS }
@@ -520,7 +520,7 @@ DVE_debug_russia_category = {
 			set_country_flag = RUS_pd_putin_is_dead
 			set_country_flag = RUS_pd_succession_open
 			add_stability = -0.15
-			# come nel focus: morto Putin governa il blocco reazionario
+			# as in the focus: with Putin dead the reactionary bloc governs
 			set_politics = { ruling_party = reactionary elections_allowed = no }
 			add_popularity = { ideology = reactionary popularity = 0.20 }
 			add_popularity = { ideology = autocracy popularity = -0.20 }
@@ -528,7 +528,7 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- il timer scade adesso --------------------------------
+	# --- the timer expires now --------------------------------
 	DVE_debug_succession_timeout = {
 		icon = GFX_decision_revolt
 		allowed = { original_tag = RUS }
@@ -545,7 +545,7 @@ DVE_debug_russia_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- colpo di stato pulito, crisi risolta -----------------
+	# --- clean coup, crisis resolved --------------------------
 	DVE_debug_clean_coup = {
 		icon = GFX_decision_generic_civil_support
 		allowed = { original_tag = RUS }
@@ -565,16 +565,16 @@ DVE_debug_russia_category = {
 }
 
 # ============================================================
-#   CINA - guerra civile
-#   La spartizione degli stati sta in
-#   common/scripted_effects/DVE_CHN_effects.txt ed e' PROVVISORIA:
-#   sono assegnati solo i 29 stati identificabili per nome, gli
-#   altri (quelli chiamati "China 1"..."China 19") restano a PRC.
+#   CHINA - civil war
+#   The division of the states is in
+#   common/scripted_effects/DVE_CHN_effects.txt and is PROVISIONAL:
+#   only the 29 states identifiable by name are assigned, the
+#   others (those called "China 1"..."China 19") stay with PRC.
 # ============================================================
 DVE_debug_china_category = {
 
-	# --- la guerra civile completa -----------------------------
-	# Spartizione + eserciti + dichiarazioni di guerra.
+	# --- the full civil war -----------------------------------
+	# Partition + armies + war declarations.
 	DVE_debug_china_civil_war = {
 		icon = GFX_decision_revolt
 		allowed = { original_tag = PRC }
@@ -593,10 +593,10 @@ DVE_debug_china_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- fa nascere una fazione alla volta, senza guerra -------
-	# Serve a controllare bandiera, partiti, leader e ideologia
-	# di un singolo tag facendo tag-switch, senza far scoppiare
-	# tutto il resto.
+	# --- spawns one faction at a time, without war ------------
+	# Used to check flag, parties, leader and ideology
+	# of a single tag by doing a tag switch, without triggering
+	# everything else.
 	DVE_debug_china_spawn_ccr = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = PRC }
@@ -687,7 +687,7 @@ DVE_debug_china_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- i vicini si servono: Russia, Mongolia, Corea, Rep. Cinese ---
+	# --- the neighbours help themselves: Russia, Mongolia, Korea, Rep. of China ---
 	DVE_debug_china_occupations = {
 		icon = GFX_decision_revolt
 		allowed = { original_tag = PRC }
@@ -706,9 +706,9 @@ DVE_debug_china_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- solo gli eserciti -------------------------------------
-	# Da usare dopo gli spawn singoli, che il territorio lo danno
-	# ma le divisioni no.
+	# --- only the armies --------------------------------------
+	# To use after the single spawns, which give the territory
+	# but not the divisions.
 	DVE_debug_china_armies = {
 		icon = GFX_decision_generic_political_address
 		allowed = { original_tag = PRC }
@@ -724,10 +724,10 @@ DVE_debug_china_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- annulla tutto -----------------------------------------
-	# La Cina si riprende i quattro tag e i loro cores, cosi' la
-	# prova si puo' rifare da capo. Le divisioni gia' create NON
-	# spariscono: restano ai tag, che pero' non hanno piu' terra.
+	# --- undo everything -----------------------------------------
+	# China takes back the four tags and their cores, so the
+	# test can be redone from scratch. The divisions already created do NOT
+	# disappear: they stay with the tags, which however no longer have land.
 	DVE_debug_china_reset = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = PRC }
@@ -745,15 +745,15 @@ DVE_debug_china_category = {
 }
 
 # ============================================================
-#   L'EUROPA ROSSA - far scoppiare le rivoluzioni a mano
+#   RED EUROPE - starting the revolutions by hand
 #
-#   Ogni decisione fa esattamente cio' che farebbe il focus
-#   italiano corrispondente: spacca il paese, da' territorio e
-#   cores al tag socialista, gli schiera la Guardia Rossa sulla
-#   capitale e apre la guerra civile.
+#   Each decision does exactly what the corresponding Italian
+#   focus would do: splits the country, gives territory and
+#   cores to the socialist tag, deploys the Red Guard on the
+#   capital and opens the civil war.
 #
-#   Si vedono sia giocando l'Italia sia giocando il paese che si
-#   spacca, cosi' si puo' provare da entrambe le parti.
+#   They show up both when playing Italy and when playing the country that
+#   splits, so it can be tested from both sides.
 # ============================================================
 DVE_debug_red_europe_category = {
 
@@ -903,17 +903,17 @@ DVE_debug_red_europe_category = {
 }
 
 # ============================================================
-#   GUERRA CIVILE ITALIANA A SEI FAZIONI - solo debug per ora
-#   La spartizione degli stati sta in common/scripted_effects/
-#   DVE_ITA_civil_war_effects.txt. Non ancora agganciata a
-#   nessun focus: e' il modo per provare il meccanismo (INT/SRI/
-#   RSI/LOM/TYR che nascono insieme, guerre dichiarate, la
-#   guarnigione italiana a Roma) prima di scriverlo nell'albero.
+#   ITALIAN CIVIL WAR WITH SIX FACTIONS - debug only for now
+#   The division of the states is in common/scripted_effects/
+#   DVE_ITA_civil_war_effects.txt. Not yet hooked to
+#   any focus: it is the way to test the mechanism (INT/SRI/
+#   RSI/LOM/TYR spawning together, wars declared, the
+#   Italian garrison in Rome) before writing it into the tree.
 # ============================================================
 DVE_debug_italy_category = {
 
-	# --- la guerra civile completa -----------------------------
-	# Spartizione + eserciti + dichiarazioni di guerra, tutto insieme.
+	# --- the full civil war -----------------------------------
+	# Partition + armies + war declarations, all together.
 	DVE_debug_italy_civil_war = {
 		icon = GFX_decision_revolt
 		allowed = { original_tag = ITA }
@@ -932,10 +932,10 @@ DVE_debug_italy_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- fa nascere una fazione alla volta, senza guerra -------
-	# Serve a controllare bandiera, partiti, leader e ideologia
-	# di un singolo tag facendo tag-switch, senza far scoppiare
-	# tutto il resto.
+	# --- spawns one faction at a time, without war ------------
+	# Used to check flag, parties, leader and ideology
+	# of a single tag by doing a tag switch, without triggering
+	# everything else.
 	DVE_debug_italy_spawn_int = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = ITA }
@@ -1048,9 +1048,9 @@ DVE_debug_italy_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- solo gli eserciti (e la guarnigione di Roma) ----------
-	# Da usare dopo gli spawn singoli, che il territorio lo danno
-	# ma le divisioni no.
+	# --- only the armies (and the Rome garrison) --------------
+	# To use after the single spawns, which give the territory
+	# but not the divisions.
 	DVE_debug_italy_armies = {
 		icon = GFX_decision_generic_political_address
 		allowed = { original_tag = ITA }
@@ -1066,10 +1066,10 @@ DVE_debug_italy_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- annulla tutto ------------------------------------------
-	# L'Italia si riprende le cinque fazioni e i loro cores, cosi'
-	# la prova si puo' rifare da capo. Le divisioni gia' create NON
-	# spariscono: restano ai tag, che pero' non hanno piu' terra.
+	# --- undo everything ------------------------------------------
+	# Italy takes back the five factions and their cores, so
+	# the test can be redone from scratch. The divisions already created do NOT
+	# disappear: they stay with the tags, which however no longer have land.
 	DVE_debug_italy_reset = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = ITA }
@@ -1087,12 +1087,12 @@ DVE_debug_italy_category = {
 }
 
 # ============================================================
-#   GUERRA CIVILE FRANCESE A UNDICI FAZIONI - solo debug per ora
-#   La spartizione degli stati sta in common/scripted_effects/
-#   DVE_FRA_civil_war_effects.txt. Non ancora agganciata a nessun
-#   focus: e' il modo per provare il meccanismo (FSR/CMU/FRS/MOF/
-#   BRY/VAF/ANF/FAC/COR/CTL che nascono insieme, guerre dichiarate)
-#   prima di scriverlo nell'albero.
+#   FRENCH CIVIL WAR WITH ELEVEN FACTIONS - debug only for now
+#   The division of the states is in common/scripted_effects/
+#   DVE_FRA_civil_war_effects.txt. Not yet hooked to any
+#   focus: it is the way to test the mechanism (FSR/CMU/FRS/MOF/
+#   BRY/VAF/ANF/FAC/COR/CTL spawning together, wars declared)
+#   before writing it into the tree.
 # ============================================================
 DVE_debug_france_category = {
 

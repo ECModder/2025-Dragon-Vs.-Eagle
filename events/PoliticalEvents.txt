@@ -1,20 +1,20 @@
 # ============================================================
-#   DvE - eventi politici del gioco base, disinnescati
+#   DvE - base game political events, defused
 #
-#   Questi eventi (colpi di stato, "Spring" democratiche, derive
-#   ideologiche) hanno trigger scritti sulle quattro ideologie
+#   These events (coups, democratic "Spring" events, ideological
+#   drifts) have triggers written on the four ideologies
 #   vanilla: democratic, fascism, communism, neutrality.
-#   In questa mod quelle ideologie NON esistono, e un confronto
-#   come "democratic > 0.7" su un'ideologia inesistente passa
-#   sempre: risultato, gli eventi piovevano addosso a tutti a caso
-#   ("The Soviet Spring" all'URSS, e cosi' via).
+#   In this mod those ideologies do NOT exist, and a comparison
+#   like "democratic > 0.7" on a nonexistent ideology always
+#   passes: result, the events rained down on everyone at random
+#   ("The Soviet Spring" to the USSR, and so on).
 #
-#   Il file e' copiato intero dal gioco base, in modo che gli id
-#   restino definiti, ma agli eventi incriminati e' stato aggiunto
-#   "always = no" nel trigger: restano nel gioco, non partono piu'.
-#   La guerra civile russa della mod ha le sue meccaniche.
+#   The file is copied whole from the base game, so the ids
+#   stay defined, but the offending events got
+#   "always = no" in the trigger: they stay in the game, but no longer fire.
+#   The mod's Russian civil war has its own mechanics.
 #
-#   Per riattivarne uno basta togliere la riga marcata DvE.
+#   To reactivate one, just remove the line marked DvE.
 # ============================================================
 
 ###########################
@@ -31,7 +31,7 @@ country_event = {
 	picture = GFX_report_event_worker_protests
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		NOT = { has_government = communism }
 		communism > 0.6
 		NOT = { communism > 0.7 }
@@ -248,7 +248,7 @@ country_event = {
 	picture = GFX_report_event_gathering_protest
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		has_idea_with_trait = communist_revolutionary
 		NOT = { has_government = communism }
 		communism > 0.2
@@ -358,7 +358,7 @@ country_event = {
 	picture = GFX_report_event_desertion_poster
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		has_idea_with_trait = communist_revolutionary
 		NOT = { has_government = communism }
 		communism > 0.3
@@ -558,7 +558,7 @@ country_event = {
 	picture = GFX_report_event_fascist_gathering
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		NOT = { has_government = fascism }
 		fascism > 0.6
 		NOT = { fascism > 0.7 }
@@ -861,7 +861,7 @@ country_event = {
 	picture = GFX_report_event_fascist_militia
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		has_idea_with_trait = fascist_demagogue
 		NOT = { has_government = fascism }
 		fascism > 0.3
@@ -968,7 +968,7 @@ country_event = {
 	picture = GFX_report_event_worker_protests
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		has_idea_with_trait = fascist_demagogue
 		NOT = { has_government = fascism }
 		fascism > 0.25
@@ -1035,7 +1035,7 @@ country_event = {
 	picture = GFX_report_event_journalists_speech
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		NOT = { has_government = democratic }
 		democratic > 0.6
 		NOT = { democratic > 0.7 }
@@ -1152,7 +1152,7 @@ country_event = {
 	picture = GFX_report_event_journalists_speech
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		has_idea_with_trait = democratic_reformer
 		NOT = { has_government = democratic }
 		NOT = { has_country_flag = democracy_opposition_formed }
@@ -1244,7 +1244,7 @@ country_event = {
 	picture = GFX_report_event_election_vote
 	
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		has_idea_with_trait = democratic_reformer
 		NOT = { has_government = democratic }
 		has_country_flag = democracy_opposition_formed
@@ -1542,7 +1542,7 @@ country_event = {
 
 ### Revolution
 # political.21 Fascis
-	trigger = { always = no }   # DvE: disinnescato
+	trigger = { always = no }   # DvE: defused
 t
 country_event = {
 	id = political.21
@@ -1551,7 +1551,7 @@ country_event = {
 	picture = GFX_report_event_fascist_militia
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		fascism > 0.7
 		num_of_controlled_states > 1
 		#has_idea = fascist_revolutionaries
@@ -1719,7 +1719,7 @@ country_event = {
 	picture = GFX_report_event_worker_protests
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		communism > 0.7
 		num_of_controlled_states > 1
 		#has_idea = communist_revolutionaries
@@ -1894,7 +1894,7 @@ country_event = {
 	picture = GFX_report_event_gathering_protest
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		democratic > 0.7
 		num_of_controlled_states > 1
 		#has_idea = democratic_revolutionaries
@@ -2087,7 +2087,7 @@ country_event = {
 	picture = GFX_report_event_fascists_posing
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		fascism < 0.3
 		has_idea = fascist_revolutionaries
 	}
@@ -2109,7 +2109,7 @@ country_event = {
 	picture = GFX_report_event_stalin_propaganda
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		communism < 0.3
 		has_idea = communist_revolutionaries
 	}
@@ -2131,7 +2131,7 @@ country_event = {
 	picture = GFX_report_event_europe_funeral
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		democratic < 0.3
 		has_idea = democratic_revolutionaries
 	}
@@ -2161,7 +2161,7 @@ country_event = {
 	picture = GFX_report_event_journalists_speech
 
 	trigger = {
-		always = no   # DvE: disinnescato, trigger su ideologie vanilla
+		always = no   # DvE: defused, trigger on vanilla ideologies
 		OR = {
 			has_government = fascism
 			has_government = communism
