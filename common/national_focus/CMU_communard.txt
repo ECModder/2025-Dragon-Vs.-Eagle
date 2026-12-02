@@ -1,0 +1,2953 @@
+# ============================================================
+#   COMMUNARD REPUBLIC (tag CMU), id CMU_communard_focus
+#   Trunk: Commune -> Congress -> 4 exclusive group branches
+#   (totalitarian, authoritarian, vanguard, revolutionary), each with
+#   two currents (vanguard: one current, two chains). A current sets
+#   the leader/sub-ideology, renames the party (set_party_name +
+#   DVE_pnv_<group> for the panel) and sets flag CMU_cur_<current>.
+#   French civil war and economy on the left, foreign policy and
+#   the Workers' Red Army on the right.
+# ============================================================
+
+focus_tree = {
+	id = CMU_communard_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = CMU
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	continuous_focus_position = { x = 1250 y = 1350 }
+
+	focus = {
+		id = CMU_vive_la_commune
+		icon = GFX_goal_pariscommune
+		x = 39
+		y = 0
+		cost = 7
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = CMU_second_commune
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_council_of_the_commune
+		icon = GFX_goal_SOV_the_central_council
+		x = 37
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_vive_la_commune }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_arm_the_banlieue
+		icon = GFX_goal_INT_cw_call_to_arms_proletariat
+		x = 41
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_vive_la_commune }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 15
+			add_manpower = 15000
+		}
+	}
+
+	focus = {
+		id = CMU_commune_congress
+		icon = GFX_goal_INT_pol_unified_congress
+		x = 39
+		y = 2
+		cost = 3
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_council_of_the_commune }
+		prerequisite = { focus = CMU_arm_the_banlieue }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_tot_root
+		icon = GFX_goal_SOV_cheka_model
+		x = 30
+		y = 3
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_commune_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 3 totalitarian_socialism > 0.15 }
+			modifier = { factor = 3 totalitarian_socialism > 0.25 }
+			modifier = { factor = 4 totalitarian_socialism > 0.40 }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = totalitarian_socialism elections_allowed = no }
+			add_popularity = { ideology = totalitarian_socialism popularity = 0.15 }
+			add_ideas = CMU_tot_public_safety
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_tot_jacobins
+		icon = GFX_goal_SOV_all_power_to_party
+		x = 29
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_root }
+		mutually_exclusive = { focus = CMU_tot_maoists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_party_name = { ideology = totalitarian_socialism long_name = "Pôle de Renaissance Communiste en France" name = "PRCF" }
+			set_country_flag = CMU_cur_prcf
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_tot_one_and_indivisible
+		icon = GFX_goal_generic_national_unity
+		x = 28
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_jacobins }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_tot_law_of_maximum
+		icon = GFX_goal_INT_eco_radical_redistribution
+		x = 29
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_jacobins }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_tot_maximum
+		}
+	}
+
+	focus = {
+		id = CMU_tot_representatives_on_mission
+		icon = GFX_goal_SOV_restore_political_commissariats
+		x = 29
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_one_and_indivisible }
+		prerequisite = { focus = CMU_tot_law_of_maximum }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_tot_revolutionary_calendar
+		icon = GFX_goal_propagandamanifest
+		x = 28
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_representatives_on_mission }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = totalitarian_socialism popularity = 0.05 }
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_tot_patriotic_clubs
+		icon = GFX_goal_INT_pol_workers_clubs
+		x = 29
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_representatives_on_mission }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_manpower = 20000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_tot_year_two
+		icon = GFX_goal_SOV_strong_supreme_soviet
+		x = 29
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_revolutionary_calendar focus = CMU_tot_patriotic_clubs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_tot_public_safety add_idea = CMU_tot_public_safety_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_tot_maoists
+		icon = GFX_goal_redbook
+		x = 31
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_root }
+		mutually_exclusive = { focus = CMU_tot_jacobins }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			create_country_leader = {
+				name = "Comité central de l'OCML-VP"
+				desc = "CMU_ldr_ocml_desc"
+				picture = "gfx/leaders/CMU/portrait_large_comite_central.dds"
+				expire = "2100.1.1"
+				ideology = maoism
+				traits = { }
+			}
+			set_party_name = { ideology = totalitarian_socialism long_name = "Organisation Communiste Marxiste-Léniniste - Voie Prolétarienne" name = "OCML-VP" }
+			set_variable = { DVE_pnv_totalitarian_socialism = 40 }
+			set_country_flag = CMU_cur_ocml
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_tot_serve_the_people
+		icon = GFX_goal_SOV_ensure_peoples_support
+		x = 31
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_maoists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_tot_serve_the_people_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_tot_etablis
+		icon = GFX_goal_INT_eco_labor_mobilization
+		x = 32
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_maoists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_tot_mass_line
+		icon = GFX_goal_SOV_democratic_centralism
+		x = 31
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_serve_the_people }
+		prerequisite = { focus = CMU_tot_etablis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = totalitarian_socialism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CMU_tot_against_revisionism
+		icon = GFX_goal_SOV_denouncing_chinese_revisionism
+		x = 31
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_mass_line }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 100
+			add_timed_idea = { idea = CMU_rectification days = 180 }
+		}
+	}
+
+	focus = {
+		id = CMU_tot_red_countryside
+		icon = GFX_goal_INT_eco_agricultural_communes
+		x = 32
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_mass_line }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_tot_vive_la_revolution
+		icon = GFX_goal_SOV_implacable_ideology
+		x = 31
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_against_revisionism focus = CMU_tot_red_countryside }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_tot_public_safety add_idea = CMU_tot_public_safety_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_tot_paris_sections
+		icon = GFX_goal_councilcity
+		x = 30
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_tot_popular_societies
+		icon = GFX_goal_SOV_otdel_propagandy
+		x = 30
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_paris_sections }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_manpower = 15000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_tot_republican_schools
+		icon = GFX_goal_publicschool
+		x = 30
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_popular_societies }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CMU_tot_republic_year_two
+		icon = GFX_goal_SOV_the_union_restored
+		x = 30
+		y = 9
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_tot_year_two focus = CMU_tot_vive_la_revolution }
+		prerequisite = { focus = CMU_tot_republican_schools }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_tot_public_safety_2 add_idea = CMU_tot_year_two_spirit }
+			add_stability = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_aut_root
+		icon = GFX_goal_INT_pol_militarized_labour_unions
+		x = 36
+		y = 3
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_commune_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 3 authoritarian_socialism > 0.15 }
+			modifier = { factor = 3 authoritarian_socialism > 0.25 }
+			modifier = { factor = 4 authoritarian_socialism > 0.40 }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = authoritarian_socialism elections_allowed = no }
+			add_popularity = { ideology = authoritarian_socialism popularity = 0.15 }
+			add_ideas = CMU_aut_workers_party
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_aut_pcf
+		icon = GFX_goal_newparty
+		x = 35
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_root }
+		mutually_exclusive = { focus = CMU_aut_lcr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_party_name = { ideology = authoritarian_socialism long_name = "Parti Communiste Français" name = "PCF" }
+			set_country_flag = CMU_cur_pcf
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_aut_work_wages_bread
+		icon = GFX_goal_RUR_pro_welfare_state
+		x = 34
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_pcf }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = CMU_aut_industrial_sovereignty
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 35
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_pcf }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_aut_nuclear_workers
+		icon = GFX_goal_INT_eco_clean_energy_grid
+		x = 35
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_work_wages_bread }
+		prerequisite = { focus = CMU_aut_industrial_sovereignty }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CMU_aut_fete_huma
+		icon = GFX_goal_demonstrations
+		x = 34
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_nuclear_workers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_aut_factory_sections
+		icon = GFX_goal_INT_eco_socialization_means
+		x = 35
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_nuclear_workers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_aut_party_working_class
+		icon = GFX_goal_SOV_restore_authority_of_party
+		x = 35
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_fete_huma focus = CMU_aut_factory_sections }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_aut_workers_party add_idea = CMU_aut_workers_party_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_aut_lcr
+		icon = GFX_goal_INT_pol_trotskyism_young_again
+		x = 37
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_root }
+		mutually_exclusive = { focus = CMU_aut_pcf }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			create_country_leader = {
+				name = "Direction nationale de la LCR"
+				desc = "CMU_ldr_lcr_desc"
+				picture = "gfx/leaders/CMU/portrait_large_workers_council.dds"
+				expire = "2100.1.1"
+				ideology = maximalism
+				traits = { }
+			}
+			set_party_name = { ideology = authoritarian_socialism long_name = "Ligue Communiste Révolutionnaire" name = "LCR" }
+			set_variable = { DVE_pnv_authoritarian_socialism = 41 }
+			set_country_flag = CMU_cur_lcr
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_aut_may_68
+		icon = GFX_goal_demonstrations
+		x = 37
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_lcr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_popularity = { ideology = authoritarian_socialism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CMU_aut_rouge
+		icon = GFX_goal_propagandamanifest
+		x = 38
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_lcr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CMU_aut_self_management
+		icon = GFX_goal_INT_eco_workspace_democracy
+		x = 37
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_may_68 }
+		prerequisite = { focus = CMU_aut_rouge }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_aut_self_management_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_aut_youth_revolt
+		icon = GFX_goal_INT_pol_workers_clubs
+		x = 37
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_self_management }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_manpower = 20000
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_aut_revolutionary_unity
+		icon = GFX_goal_INT_pol_united_front_tactic
+		x = 38
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_self_management }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_aut_ligue_command
+		icon = GFX_goal_SOV_trotsky_young_once_again
+		x = 37
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_youth_revolt focus = CMU_aut_revolutionary_unity }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_aut_workers_party add_idea = CMU_aut_workers_party_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_aut_cgt_leadership
+		icon = GFX_goal_controlledunion
+		x = 36
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_aut_defence_committees
+		icon = GFX_goal_SOV_revolutionary_committees
+		x = 36
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_cgt_leadership }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.05
+			add_timed_idea = { idea = CMU_rectification days = 120 }
+		}
+	}
+
+	focus = {
+		id = CMU_aut_labour_code
+		icon = GFX_goal_INT_eco_work_coercion
+		x = 36
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_defence_committees }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_aut_workers_republic
+		icon = GFX_goal_INT_pol_state_of_councils
+		x = 36
+		y = 9
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_aut_party_working_class focus = CMU_aut_ligue_command }
+		prerequisite = { focus = CMU_aut_labour_code }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_aut_workers_party_2 add_idea = CMU_aut_workers_republic_spirit }
+			add_stability = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_van_root
+		icon = GFX_goal_SOV_all_power_to_soviets
+		x = 42
+		y = 3
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_commune_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 3 vanguard_socialism > 0.15 }
+			modifier = { factor = 3 vanguard_socialism > 0.25 }
+			modifier = { factor = 4 vanguard_socialism > 0.40 }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = vanguard_socialism elections_allowed = no }
+			add_popularity = { ideology = vanguard_socialism popularity = 0.15 }
+			add_ideas = CMU_van_vanguard
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_van_internationalists
+		icon = GFX_goal_INT_pol_true_leninism
+		x = 41
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_country_flag = CMU_cur_internationalists
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_van_democratic_centralism
+		icon = GFX_goal_INT_pol_democratic_centralism
+		x = 40
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_internationalists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_timed_idea = { idea = CMU_rectification days = 120 }
+		}
+	}
+
+	focus = {
+		id = CMU_van_party_cadres
+		icon = GFX_goal_SOV_new_party_cadres
+		x = 41
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_internationalists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = CMU_van_factory_cells
+		icon = GFX_goal_INT_eco_socialization_means
+		x = 41
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_democratic_centralism }
+		prerequisite = { focus = CMU_van_party_cadres }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_van_internationalist_press
+		icon = GFX_goal_propagandamanifest
+		x = 40
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_factory_cells }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_popularity = { ideology = vanguard_socialism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CMU_van_professional_revolutionaries
+		icon = GFX_goal_intellvanguard
+		x = 41
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_factory_cells }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CMU_van_general_staff
+		icon = GFX_goal_SOV_the_central_council
+		x = 41
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_internationalist_press focus = CMU_van_professional_revolutionaries }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_van_vanguard add_idea = CMU_van_vanguard_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_van_cgt_committees
+		icon = GFX_goal_laborunion
+		x = 43
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_van_general_strike
+		icon = GFX_goal_INT_cw_confiscate_means_of_production
+		x = 43
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_cgt_committees }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_van_bourses_du_travail
+		icon = GFX_goal_workersclubs
+		x = 44
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_cgt_committees }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_van_workers_clubs
+		icon = GFX_goal_INT_pol_workers_clubs
+		x = 43
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_general_strike }
+		prerequisite = { focus = CMU_van_bourses_du_travail }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_manpower = 15000
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_van_barracks_committees
+		icon = GFX_goal_INT_mil_political_commissars
+		x = 43
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_workers_clubs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = CMU_van_unified_command
+		icon = GFX_goal_INT_mil_military_decision_center
+		x = 44
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_workers_clubs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_van_committees
+		}
+	}
+
+	focus = {
+		id = CMU_van_all_power_committees
+		icon = GFX_goal_SOV_state_of_the_councils
+		x = 43
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_barracks_committees focus = CMU_van_unified_command }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_van_vanguard add_idea = CMU_van_vanguard_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_van_cadre_schools
+		icon = GFX_goal_SOV_cadre_bureaucratic_planning
+		x = 42
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 50
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CMU_van_communist_youth
+		icon = GFX_goal_INT_pol_new_agit_prop
+		x = 42
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_cadre_schools }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_manpower = 15000
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_van_internationalist_duty
+		icon = GFX_goal_INT_for_internationalist_europe
+		x = 42
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_communist_youth }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CMU_van_world_party
+		icon = GFX_goal_SOV_the_communist_international
+		x = 42
+		y = 9
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_van_general_staff focus = CMU_van_all_power_committees }
+		prerequisite = { focus = CMU_van_internationalist_duty }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_van_vanguard_2 add_idea = CMU_van_world_party_spirit }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_rev_root
+		icon = GFX_goal_SOV_all_power_to_revolution
+		x = 48
+		y = 3
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_commune_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 3 revolutionary_socialism > 0.15 }
+			modifier = { factor = 3 revolutionary_socialism > 0.25 }
+			modifier = { factor = 4 revolutionary_socialism > 0.40 }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = revolutionary_socialism elections_allowed = no }
+			add_popularity = { ideology = revolutionary_socialism popularity = 0.15 }
+			add_ideas = CMU_rev_permanent
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_rev_pcr
+		icon = GFX_goal_support_fourth_int
+		x = 47
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_root }
+		mutually_exclusive = { focus = CMU_rev_lo }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			create_country_leader = {
+				name = "Comité central du PCR"
+				desc = "CMU_ldr_pcr_desc"
+				picture = "gfx/leaders/RCA/portrait_large_revolutionary_central_committee.dds"
+				expire = "2100.1.1"
+				ideology = trotskyism
+				traits = { }
+			}
+			set_party_name = { ideology = revolutionary_socialism long_name = "Parti Communiste Révolutionnaire" name = "PCR" }
+			set_variable = { DVE_pnv_revolutionary_socialism = 42 }
+			set_country_flag = CMU_cur_pcr
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_rev_permanent_revolution
+		icon = GFX_goal_SOV_permanent_revolution_principle
+		x = 46
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_pcr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_popularity = { ideology = revolutionary_socialism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CMU_rev_transitional_programme
+		icon = GFX_goal_trotconst
+		x = 47
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_pcr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CMU_rev_against_bureaucracy
+		icon = GFX_goal_SOV_anti_corruption_campaigns
+		x = 47
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_permanent_revolution }
+		prerequisite = { focus = CMU_rev_transitional_programme }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_timed_idea = { idea = CMU_rectification days = 120 }
+		}
+	}
+
+	focus = {
+		id = CMU_rev_red_guard
+		icon = GFX_goal_INT_mil_red_army
+		x = 46
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_against_bureaucracy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = CMU_rev_workers_control
+		icon = GFX_goal_INT_eco_advanced_economic_planning
+		x = 47
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_against_bureaucracy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_rev_workers_control_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_rev_fourth_international
+		icon = GFX_goal_SOV_true_trotskyist_revolution
+		x = 47
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_red_guard focus = CMU_rev_workers_control }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_rev_permanent add_idea = CMU_rev_permanent_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_rev_lo
+		icon = GFX_goal_workersunite
+		x = 49
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_root }
+		mutually_exclusive = { focus = CMU_rev_pcr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			create_country_leader = {
+				name = "Comité exécutif de Lutte Ouvrière"
+				desc = "CMU_ldr_lo_desc"
+				picture = "gfx/leaders/CMU/portrait_large_Commune_Government.dds"
+				expire = "2100.1.1"
+				ideology = socialism
+				traits = { }
+			}
+			set_party_name = { ideology = revolutionary_socialism long_name = "Lutte Ouvrière" name = "LO" }
+			set_variable = { DVE_pnv_revolutionary_socialism = 43 }
+			set_country_flag = CMU_cur_lo
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_rev_travailleuses
+		icon = GFX_goal_demonstrations
+		x = 49
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_lo }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = revolutionary_socialism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CMU_rev_factory_bulletins
+		icon = GFX_goal_propagandamanifest
+		x = 50
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_lo }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CMU_rev_workers_party
+		icon = GFX_goal_partyworking1
+		x = 49
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_travailleuses }
+		prerequisite = { focus = CMU_rev_factory_bulletins }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_rev_open_the_books
+		icon = GFX_goal_INT_eco_seize_the_wealth
+		x = 49
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_workers_party }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_rev_ban_layoffs
+		icon = GFX_goal_INT_eco_to_each_needs
+		x = 50
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_workers_party }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_rev_no_layoffs
+		}
+	}
+
+	focus = {
+		id = CMU_rev_workers_struggle
+		icon = GFX_goal_pariscommune
+		x = 49
+		y = 8
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_open_the_books focus = CMU_rev_ban_layoffs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_rev_permanent add_idea = CMU_rev_permanent_2 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_rev_barracks_agitation
+		icon = GFX_goal_INT_mil_political_commissars
+		x = 48
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = CMU_rev_workers_militias
+		icon = GFX_goal_INT_mil_workers_army
+		x = 48
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_barracks_agitation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_manpower = 20000
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_rev_press_freedom
+		icon = GFX_goal_SOV_restart_agitprop
+		x = 48
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_workers_militias }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_rev_no_borders
+		icon = GFX_goal_INT_for_world_is_burning
+		x = 48
+		y = 9
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_rev_fourth_international focus = CMU_rev_workers_struggle }
+		prerequisite = { focus = CMU_rev_press_freedom }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_rev_permanent_2 add_idea = CMU_rev_no_borders_spirit }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CMU_cw_civil_war
+		icon = GFX_goal_INT_cw_revolutionary_fervor
+		x = 5
+		y = 0
+		cost = 5
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.10
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = CMU_cw_federes
+		icon = GFX_goal_INT_cw_red_guards
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_civil_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = CMU_cw_federes_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_cw_barricades
+		icon = GFX_goal_generic_fortify_city
+		x = 5
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_civil_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = CMU_cw_barricades_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_cw_red_marseille
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 8
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_civil_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1198 }
+				1198 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = dockyard size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = CMU_cw_levee
+		icon = GFX_goal_INT_cw_call_to_arms_proletariat
+		x = 2
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_federes }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = CMU_cw_levee_spirit
+			add_manpower = 30000
+		}
+	}
+
+	focus = {
+		id = CMU_cw_siege_paris
+		icon = GFX_goal_generic_occupy_start_war
+		x = 5
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_barricades }
+		available = { has_war_with = FRA }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_timed_idea = { idea = CMU_cw_siege days = 180 }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = CMU_cw_canuts
+		icon = GFX_goal_generic_demand_territory
+		x = 8
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_red_marseille }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_state_claim = 32
+			add_state_claim = 21
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_cw_paris
+		icon = GFX_goal_redfra
+		x = 5
+		y = 3
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_siege_paris }
+		available = { controls_state = 1197 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_capital = { state = 1197 }
+			add_stability = 0.10
+			add_political_power = 100
+			1197 = { add_core_of = ROOT }
+		}
+	}
+
+	focus = {
+		id = CMU_cw_against_versailles
+		icon = GFX_goal_generic_major_war
+		x = 2
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_paris }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = CMU_cw_south_rises
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 8
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_paris }
+		prerequisite = { focus = CMU_cw_canuts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_state_claim = 31
+			add_state_claim = 19
+			add_state_claim = 22
+			add_manpower = 15000
+		}
+	}
+
+	focus = {
+		id = CMU_cw_victory
+		icon = GFX_goal_peoplesfrance
+		x = 5
+		y = 5
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_cw_against_versailles }
+		prerequisite = { focus = CMU_cw_south_rises }
+		available = {
+			OR = {
+				NOT = { country_exists = FRA }
+				FRA = { has_capitulated = yes }
+				NOT = { has_war_with = FRA }
+			}
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = FRA }
+				add_core_of = ROOT
+			}
+			add_stability = 0.10
+			add_political_power = 150
+		}
+	}
+
+	focus = {
+		id = CMU_eco_commissariat_plan
+		icon = GFX_goal_INT_eco_socialist_economy_question
+		x = 17
+		y = 0
+		cost = 5
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_political_power = 50
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_banks
+		icon = GFX_goal_INT_eco_seize_the_wealth
+		x = 15
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_commissariat_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_eco_cac40
+		icon = GFX_goal_INT_eco_nationalize_private
+		x = 19
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_commissariat_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_rents
+		icon = GFX_goal_house
+		x = 23
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_commissariat_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = CMU_eco_rent_moratorium
+		}
+	}
+
+	focus = {
+		id = CMU_eco_planification
+		icon = GFX_goal_SOV_reinstates_gosplan
+		x = 13
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_banks }
+		prerequisite = { focus = CMU_eco_cac40 }
+		mutually_exclusive = { focus = CMU_eco_autogestion focus = CMU_eco_cooperatives }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = CMU_eco_planification_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_eco_autogestion
+		icon = GFX_goal_INT_eco_workspace_democracy
+		x = 17
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_banks }
+		prerequisite = { focus = CMU_eco_cac40 }
+		mutually_exclusive = { focus = CMU_eco_planification focus = CMU_eco_cooperatives }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = CMU_eco_autogestion_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_eco_cooperatives
+		icon = GFX_goal_coopfactories
+		x = 21
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_banks }
+		prerequisite = { focus = CMU_eco_cac40 }
+		mutually_exclusive = { focus = CMU_eco_planification focus = CMU_eco_autogestion }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = CMU_eco_cooperatives_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_eco_hlm
+		icon = GFX_goal_SRI_eco_building_stalinkas
+		x = 24
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_rents }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_eco_five_year_plan
+		icon = GFX_goal_gosplan
+		x = 13
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_planification }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_grands_travaux
+		icon = GFX_goal_INT_eco_centralize_economic_planning
+		x = 13
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_five_year_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_plant_councils
+		icon = GFX_goal_INT_eco_collective_economic_outlook
+		x = 17
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_autogestion }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_federated_enterprises
+		icon = GFX_goal_INT_eco_peer_to_peer_economy
+		x = 17
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_plant_councils }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.05
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_coop_bank
+		icon = GFX_goal_socialcredit
+		x = 21
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_cooperatives }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_coop_market
+		icon = GFX_goal_SOV_smart_production_chains
+		x = 21
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_coop_bank }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_jours_heureux
+		icon = GFX_goal_INT_eco_rewards_heavy_industry
+		x = 17
+		y = 5
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_grands_travaux focus = CMU_eco_federated_enterprises focus = CMU_eco_coop_market }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = CMU_eco_jours_heureux_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_eco_edf
+		icon = GFX_goal_INT_eco_clean_energy_grid
+		x = 11
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_jours_heureux }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_airbus
+		icon = GFX_goal_INT_mil_expand_aircraft_industry
+		x = 14
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_jours_heureux }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 31 }
+				31 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_renault
+		icon = GFX_goal_INT_eco_variable_production_quotas
+		x = 17
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_jours_heureux }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1212 }
+				1212 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_total
+		icon = GFX_goal_generic_oil_refinery
+		x = 20
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_jours_heureux }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = fuel_silo size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_ports
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 23
+		y = 6
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_jours_heureux }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1198 }
+				1198 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = dockyard size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 15 }
+				15 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = dockyard size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_reactors
+		icon = GFX_goal_continuous_research
+		x = 11
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_edf }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CMU_eco_rafale_ariane
+		icon = GFX_goal_INT_mil_increase_aircraft_production
+		x = 14
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_airbus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = air_equipment }
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = rocketry }
+		}
+	}
+
+	focus = {
+		id = CMU_eco_peoples_car
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 17
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_renault }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_synthetic_fuel
+		icon = GFX_goal_generic_oil_refinery
+		x = 20
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_total }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_sncf
+		icon = GFX_goal_reichsautobahn
+		x = 23
+		y = 7
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_ports }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = CMU_eco_sncf_spirit
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_eco_republic_of_labour
+		icon = GFX_goal_INT_eco_unified_computer_network
+		x = 17
+		y = 8
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_eco_peoples_car }
+		prerequisite = { focus = CMU_eco_reactors focus = CMU_eco_rafale_ariane focus = CMU_eco_synthetic_fuel focus = CMU_eco_sncf }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			swap_ideas = { remove_idea = CMU_eco_jours_heureux_spirit add_idea = CMU_eco_republic_of_labour_spirit }
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_for_foreign_question
+		icon = GFX_goal_generic_alliance
+		x = 56
+		y = 0
+		cost = 5
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_for_moscow
+		icon = GFX_goal_SOV_rebirth_of_cominform
+		x = 54
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_foreign_question }
+		mutually_exclusive = { focus = CMU_for_french_road focus = CMU_for_rome }
+		available = {
+			country_exists = SOV
+			SOV = { OR = { has_government = totalitarian_socialism has_government = authoritarian_socialism has_government = vanguard_socialism has_government = revolutionary_socialism has_government = progressive has_government = anarchism } }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			SOV = { add_opinion_modifier = { target = ROOT modifier = SOC_red_brotherhood } reverse_add_opinion_modifier = { target = ROOT modifier = SOC_red_brotherhood } }
+		}
+	}
+
+	focus = {
+		id = CMU_for_french_road
+		icon = GFX_goal_peoplesfrance
+		x = 56
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_foreign_question }
+		mutually_exclusive = { focus = CMU_for_moscow focus = CMU_for_rome }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_for_rome
+		icon = GFX_goal_INT_for_revolution_crosses_alps
+		x = 58
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_foreign_question }
+		mutually_exclusive = { focus = CMU_for_moscow focus = CMU_for_french_road }
+		available = {
+			country_exists = INT
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			INT = { add_opinion_modifier = { target = ROOT modifier = SOC_red_brotherhood } reverse_add_opinion_modifier = { target = ROOT modifier = SOC_red_brotherhood } }
+		}
+	}
+
+	focus = {
+		id = CMU_for_kremlin
+		icon = GFX_goal_generic_improve_relations
+		x = 54
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_moscow }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_for_soviet_advisers
+		icon = GFX_goal_SOV_restore_the_red_army
+		x = 54
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_kremlin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_for_soviet_advisers_spirit
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = CMU_for_soviet_bloc
+		icon = GFX_goal_SOV_create_the_minsk_pact
+		x = 54
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_soviet_advisers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = SOV SOV = { is_faction_leader = yes } NOT = { is_in_faction_with = SOV } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				SOV = { add_to_faction = ROOT }
+			}
+			else = {
+				add_political_power = 100
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_for_brotherhood
+		icon = GFX_goal_SOV_anti_fascist_bastion
+		x = 54
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_soviet_bloc }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_for_brotherhood_spirit
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_for_neither
+		icon = GFX_goal_generic_neutrality_focus
+		x = 56
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_french_road }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_for_commune_federation
+		icon = GFX_goal_generic_major_alliance
+		x = 56
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_neither }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { is_in_faction = yes NOT = { is_faction_leader = yes } }
+				leave_faction = yes
+			}
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = CMU_faction_communes
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_for_invite_neighbours
+		icon = GFX_goal_generic_military_sphere
+		x = 56
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_commune_federation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			every_neighbor_country = {
+				limit = { OR = { has_government = totalitarian_socialism has_government = authoritarian_socialism has_government = vanguard_socialism has_government = revolutionary_socialism has_government = progressive has_government = anarchism } is_in_faction = no is_subject = no }
+				ROOT = { add_to_faction = PREV }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CMU_for_third_pole
+		icon = GFX_goal_INT_for_sister_republics
+		x = 56
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_invite_neighbours }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_for_third_pole_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_for_thank_italy
+		icon = GFX_goal_INT_cw_internationalist_united_front
+		x = 58
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_rome }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_for_italian_comrades
+		}
+	}
+
+	focus = {
+		id = CMU_for_join_international
+		icon = GFX_goal_INT_for_revolutionary_international
+		x = 58
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_thank_italy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_global_flag = DVE_intl_founded NOT = { has_country_flag = DVE_intl_member } DVE_intl_can_join = yes }
+				DVE_intl_join_effect = yes
+			}
+			else_if = {
+				limit = { country_exists = INT INT = { is_faction_leader = yes } NOT = { is_in_faction_with = INT } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				INT = { add_to_faction = ROOT }
+			}
+			else = {
+				add_political_power = 100
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_for_alpine_corridor
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 58
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_join_international }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_for_tiber_seine
+		icon = GFX_goal_INT_for_internationalist_europe
+		x = 58
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_alpine_corridor }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 75
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = electronics }
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CMU_for_among_nations
+		icon = GFX_goal_generic_scientific_exchange
+		x = 56
+		y = 6
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_for_brotherhood focus = CMU_for_third_pole focus = CMU_for_tiber_seine }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CMU_mil_red_army
+		icon = GFX_goal_INT_mil_red_army
+		x = 66
+		y = 0
+		cost = 5
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = CMU_mil_army_officers
+		icon = GFX_goal_connectionsarmy
+		x = 63
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_red_army }
+		mutually_exclusive = { focus = CMU_mil_guard_officers focus = CMU_mil_commissars }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_mil_army_officers_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_mil_guard_officers
+		icon = GFX_goal_INT_cw_red_guards
+		x = 66
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_red_army }
+		mutually_exclusive = { focus = CMU_mil_army_officers focus = CMU_mil_commissars }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_mil_guard_officers_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_mil_commissars
+		icon = GFX_goal_INT_mil_political_commissars
+		x = 69
+		y = 1
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_red_army }
+		mutually_exclusive = { focus = CMU_mil_army_officers focus = CMU_mil_guard_officers }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = CMU_mil_commissars_spirit
+		}
+	}
+
+	focus = {
+		id = CMU_mil_land_forces
+		icon = GFX_goal_generic_army_doctrines
+		x = 62
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_army_officers focus = CMU_mil_guard_officers focus = CMU_mil_commissars }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_workers_militias
+		icon = GFX_goal_INT_mil_workers_army
+		x = 61
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_land_forces }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_manpower = 25000
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = CMU_mil_arms_industry
+		icon = GFX_goal_INT_mil_proletarian_military_industries
+		x = 63
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_land_forces }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_leclerc
+		icon = GFX_goal_generic_army_tanks
+		x = 61
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_workers_militias }
+		prerequisite = { focus = CMU_mil_arms_industry }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_caesar
+		icon = GFX_goal_generic_army_artillery2
+		x = 63
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_workers_militias }
+		prerequisite = { focus = CMU_mil_arms_industry }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 2 category = artillery }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_doctrine
+		icon = GFX_goal_INT_mil_study_new_doctrines
+		x = 62
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_leclerc }
+		prerequisite = { focus = CMU_mil_caesar }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = CMU_mil_army_command
+		icon = GFX_goal_INT_mil_military_decision_center
+		x = 62
+		y = 6
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_doctrine }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_red_navy
+		icon = GFX_goal_INT_mil_red_navy
+		x = 66
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_army_officers focus = CMU_mil_guard_officers focus = CMU_mil_commissars }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 66
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_red_navy }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1198 }
+				1198 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = dockyard size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = dockyard size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_mil_submarines
+		icon = GFX_goal_generic_navy_submarine
+		x = 66
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_shipyards }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = ss_tech }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_med_fleet
+		icon = GFX_goal_INT_mil_expand_red_navy
+		x = 66
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_submarines }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = dd_tech }
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_navy_command
+		icon = GFX_goal_INT_mil_offensive_maritime_strategy
+		x = 66
+		y = 6
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_med_fleet }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_air_force
+		icon = GFX_goal_INT_mil_red_airforce
+		x = 69
+		y = 2
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_army_officers focus = CMU_mil_guard_officers focus = CMU_mil_commissars }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			air_experience = 25
+			random_owned_controlled_state = {
+				limit = { is_controlled_by = ROOT }
+				add_building_construction = { type = air_base level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = CMU_mil_dassault
+		icon = GFX_goal_INT_mil_expand_aircraft_industry
+		x = 68
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_air_force }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_air_defence
+		icon = GFX_goal_generic_radar
+		x = 70
+		y = 3
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_air_force }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_controlled_by = ROOT }
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_controlled_by = ROOT }
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_air_doctrine
+		icon = GFX_goal_generic_air_doctrine
+		x = 69
+		y = 4
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_dassault }
+		prerequisite = { focus = CMU_mil_air_defence }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = air_doctrine }
+			air_experience = 15
+		}
+	}
+
+	focus = {
+		id = CMU_mil_jets
+		icon = GFX_goal_INT_mil_reds_in_the_sky
+		x = 69
+		y = 5
+		cost = 5
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_air_doctrine }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 2 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_air_command
+		icon = GFX_goal_INT_mil_automatic_aircraft_systems
+		x = 69
+		y = 6
+		cost = 7
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_jets }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = CMU_mil_shield
+		icon = GFX_goal_INT_mil_glory_red_army
+		x = 66
+		y = 7
+		cost = 10
+		available_if_capitulated = no
+		prerequisite = { focus = CMU_mil_army_command focus = CMU_mil_navy_command focus = CMU_mil_air_command }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.05
+			add_manpower = 20000
+		}
+	}
+
+}
