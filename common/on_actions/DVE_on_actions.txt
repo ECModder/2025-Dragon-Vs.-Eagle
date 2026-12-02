@@ -78,80 +78,30 @@ on_actions = {
 			}
 
 			every_country = {
-				limit = {
-					check_variable = { num_owned_states = 1 }
-					is_ai = yes
-					any_owned_state = {
-        				state_population < 500000
-    				}
-
-					# Exeptions
-					NOT = {
-						OR = {
-							tag = ICE
-							tag = TNS
-							tag = BOT
-							tag = UZB
-							tag = NCY
-						}
-					}
-				}
-				if = {
-					limit = {
-						OR = {
-							has_war = yes
-							any_country = {
-								OR = {
-									has_wargoal_against = PREV
-									is_justifying_wargoal_against = PREV
-								}
-							}
-						}
-					}
-					remove_ideas = DVE_minor_spirit
-				}
-				else = {
-					if = {
-						limit = {
-							NOT = { has_idea = DVE_minor_spirit }
-						}
-						add_ideas = DVE_minor_spirit
-					}
-				}
+				DVE_update_minor_spirit_effect = yes
 			}
 		}
 	}
 
-	on_weekly = {
+	on_monthly = {
 		effect = {
 			every_country = {
-				limit = {
-					check_variable = { num_owned_states = 1 }
-					is_ai = yes
-				}
-				if = {
-					limit = {
-						OR = {
-							has_war = yes
-							any_country = {
-								OR = {
-									has_wargoal_against = PREV
-									is_justifying_wargoal_against = PREV
-								}
-							}
-						}
-					}
-					remove_ideas = DVE_minor_spirit
-				}
-				else = {
-					if = {
-						limit = {
-							NOT = { has_idea = DVE_minor_spirit }
-						}
-						add_ideas = DVE_minor_spirit
-					}
-				}
+				DVE_update_minor_spirit_effect = yes
 			}
+		}
+	}
+
+	on_declare_war = {
+		effect = {
+			ROOT = { DVE_update_minor_spirit_effect = yes }
+			FROM = { DVE_update_minor_spirit_effect = yes }
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			ROOT = { DVE_update_minor_spirit_effect = yes }
+			FROM = { DVE_update_minor_spirit_effect = yes }
 		}
 	}
 
