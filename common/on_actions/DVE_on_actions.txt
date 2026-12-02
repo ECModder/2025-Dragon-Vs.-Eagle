@@ -76,6 +76,68 @@ on_actions = {
 				# cap concurrent purchase orders at 3 across all markets.
 				set_variable = { DVE_market_orders_active = 0 }
 			}
+
+			every_country = {
+				limit = {
+					check_variable = { num_owned_states = 1 }
+					is_ai = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							has_war = yes
+							any_country = {
+								OR = {
+									has_wargoal_against = PREV
+									is_justifying_wargoal_against = PREV
+								}
+							}
+						}
+					}
+					remove_ideas = DVE_minor_spirit
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = { has_idea = DVE_minor_spirit }
+						}
+						add_ideas = DVE_minor_spirit
+					}
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			every_country = {
+				limit = {
+					check_variable = { num_owned_states = 1 }
+					is_ai = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							has_war = yes
+							any_country = {
+								OR = {
+									has_wargoal_against = PREV
+									is_justifying_wargoal_against = PREV
+								}
+							}
+						}
+					}
+					remove_ideas = DVE_minor_spirit
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = { has_idea = DVE_minor_spirit }
+						}
+						add_ideas = DVE_minor_spirit
+					}
+				}
+			}
 		}
 	}
 
