@@ -31,7 +31,23 @@ DVE_crisis_g3_open = {
 }
 
 # Gate for this country's tier (country scope).
+# Before INT completes Domino Effect only these can fall: Italy (INT is born from its
+# civil war), France, Britain, Spain, Germany and the Yugoslav block.
 DVE_crisis_gate_open = {
+	OR = {
+		tag = ITA
+		tag = FRA
+		tag = ENG
+		tag = SPR
+		tag = GER
+		tag = SER
+		tag = CRO
+		tag = BOS
+		tag = SLV
+		tag = MAC
+		tag = MNT
+		has_global_flag = DVE_crisis_domino
+	}
 	OR = {
 		check_variable = { DVE_crisis_tier = 1 }
 		AND = { check_variable = { DVE_crisis_tier = 2 } DVE_crisis_g2_open = yes }
