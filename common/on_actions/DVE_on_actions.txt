@@ -81,6 +81,20 @@ on_actions = {
 				limit = {
 					check_variable = { num_owned_states = 1 }
 					is_ai = yes
+					any_owned_state = {
+        				state_population < 500000
+    				}
+
+					# Exeptions
+					NOT = {
+						OR = {
+							tag = ICE
+							tag = TNS
+							tag = BOT
+							tag = UZB
+							tag = NCY
+						}
+					}
 				}
 				if = {
 					limit = {
