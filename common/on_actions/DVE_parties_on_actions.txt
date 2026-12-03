@@ -1,4 +1,4 @@
-# DvE - political parties: keep the panel numbers fresh (human daily, every country weekly).
+# DvE - political parties: keep the panel numbers fresh (every country every 6 months).
 on_actions = {
 
 	# on_startup has no scope: every_country provides the one the effect needs.
@@ -10,21 +10,13 @@ on_actions = {
 		}
 	}
 
-	# Runs in every country's scope: the human one daily.
-	on_daily = {
+	# Every country, human included: every 6 months. Party actions and elections refresh at once.
+	on_monthly = {
 		effect = {
+			add_to_variable = { DVE_pt_refresh_months = 1 }
 			if = {
-				limit = { is_ai = no }
-				DVE_pt_refresh_effect = yes
-			}
-		}
-	}
-
-	# AI countries (shown when observing or taking over): once a week.
-	on_weekly = {
-		effect = {
-			if = {
-				limit = { is_ai = yes }
+				limit = { check_variable = { DVE_pt_refresh_months > 5 } }
+				set_variable = { DVE_pt_refresh_months = 0 }
 				DVE_pt_refresh_effect = yes
 			}
 		}

@@ -1,0 +1,18 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# Writes the active mode to game.log.
+			if = {
+				limit = { has_global_flag = DVE_mode_performance }
+				log = "DVE on_startup: performance mode"
+			}
+			else_if = {
+				limit = { has_global_flag = DVE_mode_immersion }
+				log = "DVE on_startup: immersion mode"
+			}
+			else = {
+				log = "DVE on_startup: no mode flag"
+			}
+		}
+	}
+}
