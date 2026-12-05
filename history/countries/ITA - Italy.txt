@@ -34,7 +34,7 @@ add_ideas = {
 # MODERN DYNAMIC MODIFIERS & VARIABLES
 # ============================================
 
-# ESERCITO ITALIANO (Replaces Regio Esercito)
+# ESERCITO ITALIANO (Sostituisce Regio Esercito)
 set_variable = { ITA_esercito_italiano_max_dig_in_factor = 0.1 }
 set_variable = { ITA_esercito_italiano_land_doctrine_cost_factor = 0.05 }
 set_variable = { ITA_esercito_italiano_army_speed_factor = 0.05 }
@@ -43,15 +43,15 @@ set_variable = { ITA_esercito_italiano_army_core_defence_factor = 0.1 }
 
 add_dynamic_modifier = { modifier = ITA_esercito_italiano_dynamic_modifier }
 
-# AERONAUTICA MILITARE (Replaces Regia Aeronautica)
+# AERONAUTICA MILITARE (Sostituisce Regia Aeronautica)
 set_variable = { ITA_aeronautica_militare_air_superiority_bonus_in_combat = 0.05 }
 set_variable = { ITA_aeronautica_militare_air_doctrine_cost_factor = 0.05 }
-set_variable = { ITA_aeronautica_militare_air_night_penalty = -0.15 } # Modern night vision
+set_variable = { ITA_aeronautica_militare_air_night_penalty = -0.15 } # Visori notturni moderni
 set_variable = { ITA_aeronautica_militare_air_accidents_factor = -0.10 }
 
 add_dynamic_modifier = { modifier = ITA_aeronautica_militare_dynamic_modifier }
 
-# MARINA MILITARE (Replaces Regia Marina)
+# MARINA MILITARE (Sostituisce Regia Marina)
 set_variable = { ITA_marina_militare_screening_efficiency = 0.10 }
 set_variable = { ITA_marina_militare_naval_doctrine_cost_factor = 0.05 }
 set_variable = { ITA_marina_militare_naval_coordination = 0.10 }
@@ -74,11 +74,11 @@ add_breakthrough_progress = {
 }
 
 set_technology = {
-	# Infantry and Support
+	# Fanteria e Supporto
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	infantry_weapons2 = 1
-	infantry_weapons3 = 1 # Modern weapons (e.g. Beretta ARX160)
+	infantry_weapons3 = 1 # Armi moderne (es. Beretta ARX160)
 	tech_support = 1		
 	tech_engineers = 1
 	tech_recon = 1
@@ -90,19 +90,19 @@ set_technology = {
 	mechanised_infantry2 = 1
 	mechanised_infantry3 = 1 # Freccia / Dardo
 	
-	# Artillery and Anti-Air
+	# Artiglieria e Antiaerea
 	gw_artillery = 1
 	interwar_artillery = 1
 	artillery1 = 1
 	artillery4 = 1 # PzH 2000
 	interwar_antiair = 1
 	antiair2 = 1
-	antiair5 = 1 # SAMP/T systems
+	antiair5 = 1 # Sistemi SAMP/T
 	interwar_antitank = 1
 	antitank2 = 1
-	antitank5 = 1 # ATGM missiles (Spike)
+	antitank5 = 1 # Missili ATGM (Spike)
 
-	# Industry and Engineering (Completed up to late game)
+	# Industria e Ingegneria (Completata fino al late game)
 	basic_machine_tools = 1
 	improved_machine_tools = 1
 	advanced_machine_tools = 1
@@ -135,7 +135,7 @@ set_grand_doctrine = grand_battleplan
 set_grand_doctrine = new_fleet_in_being
 set_grand_doctrine = new_operational_integrity	
 
-# Armored vehicles
+# Mezzi Corazzati
 if = {
 	limit = { NOT = { has_dlc = "No Step Back" } }
 	set_technology = {
@@ -206,7 +206,7 @@ if = {
 	set_naval_oob = "ITA_2025_naval_mtg"
 }
 
-# Aviation
+# Aviazione
 if = {
 	limit = { has_dlc = "By Blood Alone" }
 	set_air_oob = "ITA_2025_air_bba"
@@ -268,17 +268,24 @@ set_party_name = { ideology = ultranationalism name = "CP" long_name = "CasaPoun
 set_party_name = { ideology = fundamentalism name = "PP" long_name = "Partito Pontificio" }
 
 create_country_leader = { name = "Central Committee" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Central_Committee.dds" expire = "2100.1.1" ideology = stalinism }
-create_country_leader = { name = "Central Committee" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Central_Committee.dds" expire = "2100.1.1" ideology = maoism }
-create_country_leader = { name = "Workers' Councils" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_workers_council.dds" expire = "2100.1.1" ideology = leninist_internationalism }
-create_country_leader = { name = "Central Council" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Central_Council.dds" expire = "2100.1.1" ideology = trotskyism }
+# DvE bugfix: leader duplicato (ITA_central_committee e' gia' reclutato)
+#create_country_leader = { name = "Central Committee" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Central_Committee.dds" expire = "2100.1.1" ideology = maoism }
+# DvE bugfix: leader duplicato, lo stesso personaggio e' gia' reclutato con recruit_character
+#create_country_leader = { name = "Workers' Councils" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_workers_council.dds" expire = "2100.1.1" ideology = leninist_internationalism }
+# DvE bugfix: leader duplicato, lo stesso personaggio e' gia' reclutato con recruit_character
+#create_country_leader = { name = "Central Council" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Central_Council.dds" expire = "2100.1.1" ideology = trotskyism }
 create_country_leader = { name = "General Secretaries" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Secretaries.dds" expire = "2100.1.1" ideology = populist_socialism }
-create_country_leader = { name = "Enzo Maraio" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_enzo_maraio.dds" expire = "2095.1.1" ideology = neo_socialism }
+# DvE bugfix: leader duplicato, lo stesso personaggio e' gia' reclutato con recruit_character
+#create_country_leader = { name = "Enzo Maraio" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_enzo_maraio.dds" expire = "2095.1.1" ideology = neo_socialism }
 create_country_leader = { name = "Elly Schlein" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_elly_schlein.dds" expire = "2095.1.1" ideology = social_liberal }
-create_country_leader = { name = "Giorgia Meloni" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_giorgia_meloni.dds" expire = "2095.1.1" ideology = classical_populism }
+# DvE bugfix: leader duplicato, lo stesso personaggio e' gia' reclutato con recruit_character
+#create_country_leader = { name = "Giorgia Meloni" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_giorgia_meloni.dds" expire = "2095.1.1" ideology = classical_populism }
 create_country_leader = { name = "Matteo Salvini" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_salvini.dds" expire = "2095.1.1" ideology = hardline_conservatism }
 create_country_leader = { name = "Roberto Vannacci" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_roberto_vannacci.dds" expire = "2095.1.1" ideology = illiberal_democracy }
-create_country_leader = { name = "Grand Governing Leadership" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_grand_governing_leadership.dds" expire = "2100.1.1" ideology = neo_fascist }
-create_country_leader = { name = "Emanuele Filiberto di Savoia" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_emanuele_filiberto.dds" expire = "2095.1.1" ideology = casa_savoia }
+# DvE bugfix: leader duplicato, lo stesso personaggio e' gia' reclutato con recruit_character
+#create_country_leader = { name = "Grand Governing Leadership" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_grand_governing_leadership.dds" expire = "2100.1.1" ideology = neo_fascist }
+# DvE bugfix: leader duplicato, lo stesso personaggio e' gia' reclutato con recruit_character
+#create_country_leader = { name = "Emanuele Filiberto di Savoia" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_emanuele_filiberto.dds" expire = "2095.1.1" ideology = casa_savoia }
 
 set_politics = {
 	ruling_party = conservative
@@ -319,7 +326,7 @@ recruit_character = ITA_central_committee
 recruit_character = ITA_central_council
 recruit_character = ITA_grand_governing_leadership
 recruit_character = ITA_workers_council
-# DvE bugfix: non-existent character; Salvini is already created with create_country_leader
+# DvE bugfix: personaggio inesistente; Salvini e' gia' creato con create_country_leader
 #recruit_character = ITA_matteo_salvini
 
 # ============================================
@@ -338,7 +345,7 @@ add_equipment_to_stockpile = {
 # MODERN VARIANTS (BBA / NSB / MTG)
 # ============================================
 
-# TANKS (NSB)
+# CARRI ARMATI (NSB)
 if = {
 	limit = {
 		has_dlc = "No Step Back"
@@ -370,7 +377,7 @@ if = {
 	}
 }
 
-# AIRCRAFT (BBA)
+# AEREI (BBA)
 if = {
 	limit = {
 		has_dlc = "By Blood Alone"
@@ -379,7 +386,7 @@ if = {
 		name = "Eurofighter Typhoon"
 		type = modern_small_airframe
 		modules = {
-			fixed_main_weapon_slot = heavy_mg_2x # Modern cannon simulation
+			fixed_main_weapon_slot = heavy_mg_2x # Simulazione cannoni moderni
 			engine_type_slot = jet_engine_2x
 			special_type_slot_1 = drop_tanks
 			special_type_slot_2 = air_ground_radar
@@ -388,7 +395,7 @@ if = {
 	}
 }
 
-# SHIPS (MTG)
+# NAVI (MTG)
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	create_equipment_variant = {
