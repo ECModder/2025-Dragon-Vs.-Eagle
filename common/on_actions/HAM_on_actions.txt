@@ -1,0 +1,18 @@
+on_actions = {
+    on_daily_HAM = {
+        effect = {
+            if = {
+                limit = {
+                    date > 2026.10.7
+                    date < 2026.10.9
+                    has_completed_focus = HAM_we_shall_fight_to_the_end
+                    NOT = {
+                        has_country_flag = HAM_milestone_event_fired
+                    }
+                }
+                set_country_flag = HAM_milestone_event_fired
+                news_event = { id = dve_ham.9 }
+            }
+        }
+    }
+}
