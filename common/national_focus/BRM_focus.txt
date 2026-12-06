@@ -1,0 +1,567 @@
+# Myanmar junta (BRM) focus tree, 2025-2026.
+
+focus_tree = {
+	id = DVE_BRM_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = BRM
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 100 y = 1100 }
+
+	# ---------------- State Administration Council ----------------
+
+	focus = {
+		id = DVE_BRM_hold_the_state
+		icon = GFX_focus_generic_military_dictatorship
+		x = 12
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.03
+		}
+	}
+
+	# ---------------- Security law and staged elections ----------------
+
+	focus = {
+		id = DVE_BRM_private_security_law
+		icon = GFX_focus_generic_national_security
+		x = 6
+		y = 1
+		cost = 2
+		prerequisite = { focus = DVE_BRM_hold_the_state }
+		available = {
+			date > 2025.2.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			set_country_flag = DVE_BRM_security_law
+			add_ideas = DVE_BRM_security_contractors
+			if = {
+				limit = { country_exists = PRC }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = PRC }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 100 producer = PRC }
+				add_opinion_modifier = { target = PRC modifier = DVE_BRM_security_partner }
+				PRC = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_security_partner } }
+			}
+			news_event = { id = dve_brm.1 hours = 6 }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_voter_rolls
+		icon = GFX_focus_generic_vote
+		x = 5
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_private_security_law }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 30
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_proxy_party
+		icon = GFX_focus_generic_public_meetings
+		x = 7
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_private_security_law }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_popularity = { ideology = conservative popularity = 0.05 }
+			set_party_name = { ideology = conservative long_name = "Union Solidarity and Development Party" name = "USDP" }
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_phased_elections
+		icon = GFX_focus_generic_election
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = DVE_BRM_voter_rolls }
+		prerequisite = { focus = DVE_BRM_proxy_party }
+		available = {
+			date > 2025.11.22
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			custom_effect_tooltip = DVE_BRM_phased_elections_tt
+			hidden_effect = { country_event = { id = dve_brm.10 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_formal_legitimacy
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = DVE_BRM_phased_elections }
+		available = {
+			has_global_flag = DVE_BRM_elections_held
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 75
+			if = {
+				limit = { country_exists = PRC }
+				add_opinion_modifier = { target = PRC modifier = DVE_BRM_election_recognition }
+			}
+			if = {
+				limit = { country_exists = RUS }
+				add_opinion_modifier = { target = RUS modifier = DVE_BRM_election_recognition }
+			}
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_the_president
+		icon = GFX_focus_generic_improve_the_administration
+		x = 6
+		y = 5
+		cost = 1
+		prerequisite = { focus = DVE_BRM_formal_legitimacy }
+		available = {
+			has_global_flag = DVE_BRM_elections_held
+			date > 2026.4.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			add_ideas = DVE_BRM_civilian_facade
+			add_political_power = 100
+			news_event = { id = dve_brm.14 hours = 6 }
+		}
+	}
+
+	# ---------------- Moscow-Naypyidaw axis ----------------
+
+	focus = {
+		id = DVE_BRM_moscow_axis
+		icon = GFX_focus_generic_military_mission
+		x = 11
+		y = 1
+		cost = 2
+		prerequisite = { focus = DVE_BRM_hold_the_state }
+		available = {
+			date > 2025.3.1
+			country_exists = RUS
+			NOT = { has_war_with = RUS }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_political_power = 30
+			if = {
+				limit = { country_exists = RUS }
+				add_opinion_modifier = { target = RUS modifier = DVE_BRM_moscow_partner }
+				RUS = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_moscow_partner } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = RUS }
+			}
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_small_nuclear_plant
+		icon = GFX_focus_generic_nuclear_development
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_moscow_axis }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.75 uses = 1 category = nuclear }
+			add_political_power = 25
+			news_event = { id = dve_brm.20 hours = 6 }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_dawei_zone
+		icon = GFX_focus_generic_industry_investment
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_moscow_axis }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 994 }
+				994 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_joint_naval_exercise
+		icon = GFX_goal_generic_navy_cruiser
+		x = 10
+		y = 3
+		cost = 3
+		prerequisite = { focus = DVE_BRM_small_nuclear_plant }
+		available = {
+			date > 2025.10.20
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			navy_experience = 25
+			add_war_support = 0.02
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_tiger_2026
+		icon = GFX_goal_generic_special_forces
+		x = 12
+		y = 3
+		cost = 3
+		prerequisite = { focus = DVE_BRM_dawei_zone }
+		available = {
+			date > 2025.12.31
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			add_ideas = DVE_BRM_drone_tactics
+			army_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_military_agreement
+		icon = GFX_goal_generic_military_deal
+		x = 11
+		y = 4
+		cost = 1
+		prerequisite = { focus = DVE_BRM_joint_naval_exercise }
+		prerequisite = { focus = DVE_BRM_tiger_2026 }
+		available = {
+			date > 2026.1.25
+			country_exists = RUS
+			NOT = { has_war_with = RUS }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_ideas = DVE_BRM_russian_agreement
+			army_experience = 15
+			air_experience = 15
+			if = {
+				limit = { country_exists = RUS }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 150 producer = RUS }
+			}
+			news_event = { id = dve_brm.21 hours = 6 }
+		}
+	}
+
+	# ---------------- Air power ----------------
+
+	focus = {
+		id = DVE_BRM_rule_the_sky
+		icon = GFX_goal_generic_air_doctrine
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = DVE_BRM_hold_the_state }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_russian_and_chinese_jets
+		icon = GFX_goal_generic_air_fighter
+		x = 15
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_rule_the_sky }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = { bonus = 0.75 uses = 1 category = cas_bomber }
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = light_fighter }
+			if = {
+				limit = { controls_state = 640 }
+				640 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_jet_fuel_lines
+		icon = GFX_focus_generic_stockpile_fuel
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = DVE_BRM_russian_and_chinese_jets }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = DVE_BRM_asymmetric_air_power }
+				swap_ideas = { remove_idea = DVE_BRM_asymmetric_air_power add_idea = DVE_BRM_supplied_air_power }
+			}
+			add_fuel = 8000
+		}
+	}
+
+	# ---------------- Conscription ----------------
+
+	focus = {
+		id = DVE_BRM_conscription_rolls
+		icon = GFX_focus_generic_manpower
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = DVE_BRM_hold_the_state }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 20000
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_training_depots
+		icon = GFX_focus_generic_military_academy
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_conscription_rolls }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = DVE_BRM_forced_conscription }
+				swap_ideas = { remove_idea = DVE_BRM_forced_conscription add_idea = DVE_BRM_conscription_depots }
+			}
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_village_militias
+		icon = GFX_focus_generic_soldier_salute
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_conscription_rolls }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 10000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_counter_offensive_plan
+		icon = GFX_focus_generic_army_attack
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = DVE_BRM_training_depots }
+		prerequisite = { focus = DVE_BRM_village_militias }
+		available = {
+			has_war = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_timed_idea = { idea = DVE_BRM_counter_offensive days = 180 }
+			army_experience = 20
+		}
+	}
+
+	# ---------------- Counter-insurgency ----------------
+
+	focus = {
+		id = DVE_BRM_four_cuts_doctrine
+		icon = GFX_focus_generic_sabotage
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = DVE_BRM_hold_the_state }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			set_country_flag = DVE_BRM_four_cuts_unlocked
+			army_experience = 10
+			custom_effect_tooltip = DVE_BRM_four_cuts_unlocked_tt
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_burn_the_dry_zone
+		icon = GFX_goal_generic_air_bomber
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_four_cuts_doctrine }
+		available = {
+			country_exists = PDF
+			has_war_with = PDF
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = -0.02
+			custom_effect_tooltip = DVE_BRM_burn_the_dry_zone_tt
+			hidden_effect = { DVE_BRM_four_cuts_effect = yes }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_blackouts
+		icon = GFX_focus_generic_radio_communication
+		x = 25
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_four_cuts_doctrine }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 40
+			if = {
+				limit = { country_exists = PDF }
+				PDF = { add_war_support = -0.05 }
+			}
+			DVE_BRM_outrage_effect = yes
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_convoy_corridors
+		icon = GFX_focus_generic_supply_line
+		x = 24
+		y = 3
+		cost = 5
+		prerequisite = { focus = DVE_BRM_burn_the_dry_zone focus = DVE_BRM_blackouts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_country_flag = DVE_BRM_convoys_unlocked
+			if = {
+				limit = { has_idea = DVE_MMR_ambushed_convoys }
+				remove_ideas = DVE_MMR_ambushed_convoys
+			}
+			add_equipment_to_stockpile = { type = support_equipment amount = 100 }
+			custom_effect_tooltip = DVE_BRM_convoys_unlocked_tt
+		}
+	}
+
+	# ---------------- Military economy ----------------
+
+	focus = {
+		id = DVE_BRM_military_conglomerates
+		icon = GFX_focus_generic_concessions
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = DVE_BRM_hold_the_state }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 50
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_jade_and_rare_earth_stamps
+		icon = GFX_focus_generic_resource_extraction
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = DVE_BRM_military_conglomerates }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_fuel = 3000
+			add_political_power = 30
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_defence_works
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = DVE_BRM_military_conglomerates }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 288 }
+				288 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 995 }
+				995 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = DVE_BRM_kyaukphyu_deep_port
+		icon = GFX_focus_generic_merchant_fleet
+		x = 1
+		y = 3
+		cost = 7
+		prerequisite = { focus = DVE_BRM_defence_works focus = DVE_BRM_jade_and_rare_earth_stamps }
+		available = {
+			has_country_flag = DVE_BRM_security_law
+			controls_state = 1243
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			1243 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = naval_base province = 3651 level = 1 instant_build = yes }
+			}
+		}
+	}
+}

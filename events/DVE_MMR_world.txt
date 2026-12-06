@@ -1,0 +1,498 @@
+# Myanmar and the world: the Rohingya crisis, the ICJ judgment, the Security Council.
+
+add_namespace = dve_mmr
+
+# ---------------- Rohingya crisis ----------------
+
+# New arrivals across the Naf River (BAN)
+country_event = {
+	id = dve_mmr.1
+	title = dve_mmr.1.t
+	desc = dve_mmr.1.d
+	is_triggered_only = yes
+	trigger = {
+		tag = BAN
+		OR = {
+			country_exists = BRM
+			country_exists = TFA
+		}
+	}
+
+	immediate = {
+		hidden_effect = { set_global_flag = DVE_MMR_rohingya_crisis }
+	}
+
+	option = {
+		name = dve_mmr.1.a
+		ai_chance = { base = 65 }
+		add_timed_idea = { idea = DVE_MMR_refugee_camps days = 365 }
+		add_political_power = 25
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.1.b
+		ai_chance = { base = 35 }
+		add_stability = 0.02
+		add_political_power = -25
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_closed_border } }
+		}
+	}
+}
+
+# Accusations in northern Rakhine (TFA)
+country_event = {
+	id = dve_mmr.2
+	title = dve_mmr.2.t
+	desc = dve_mmr.2.d
+	is_triggered_only = yes
+	trigger = {
+		tag = TFA
+		controls_state = 997
+	}
+
+	immediate = {
+		hidden_effect = { set_global_flag = DVE_MMR_rohingya_crisis }
+	}
+
+	option = {
+		name = dve_mmr.2.a
+		ai_chance = { base = 30 }
+		add_stability = -0.03
+		add_political_power = -25
+		if = {
+			limit = { country_exists = BAN }
+			BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.2.b
+		ai_chance = { base = 70 }
+		add_political_power = 25
+		if = {
+			limit = { country_exists = BAN }
+			BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_refugee_dispute } }
+		}
+	}
+}
+
+# The question of return (BAN)
+country_event = {
+	id = dve_mmr.3
+	title = dve_mmr.3.t
+	desc = dve_mmr.3.d
+	is_triggered_only = yes
+	trigger = {
+		tag = BAN
+		OR = {
+			country_exists = BRM
+			country_exists = TFA
+		}
+	}
+
+	option = {
+		name = dve_mmr.3.a
+		trigger = { country_exists = PRC }
+		ai_chance = { base = 55 }
+		custom_effect_tooltip = DVE_MMR_mediation_request_tt
+		hidden_effect = {
+			PRC = { country_event = { id = dve_mmr.4 days = 3 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.3.b
+		trigger = { country_exists = TFA }
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = DVE_MMR_corridor_request_tt
+		hidden_effect = {
+			TFA = { country_event = { id = dve_mmr.8 days = 3 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.3.c
+		ai_chance = { base = 15 }
+		add_stability = -0.02
+	}
+}
+
+# Dhaka asks for mediation (PRC)
+country_event = {
+	id = dve_mmr.4
+	title = dve_mmr.4.t
+	desc = dve_mmr.4.d
+	is_triggered_only = yes
+	trigger = {
+		tag = PRC
+		country_exists = BAN
+	}
+
+	option = {
+		name = dve_mmr.4.a
+		trigger = { country_exists = BRM }
+		ai_chance = { base = 65 }
+		add_political_power = -25
+		BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		hidden_effect = {
+			BRM = { country_event = { id = dve_mmr.5 days = 3 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.4.b
+		ai_chance = { base = 35 }
+		hidden_effect = {
+			BAN = { country_event = { id = dve_mmr.6 days = 3 } }
+		}
+	}
+}
+
+# The Chinese proposal (BRM)
+country_event = {
+	id = dve_mmr.5
+	title = dve_mmr.5.t
+	desc = dve_mmr.5.d
+	is_triggered_only = yes
+	trigger = {
+		tag = BRM
+		country_exists = BAN
+	}
+
+	option = {
+		name = dve_mmr.5.a
+		ai_chance = { base = 40 }
+		add_political_power = -25
+		BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		hidden_effect = {
+			BAN = { country_event = { id = dve_mmr.7 days = 3 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.5.b
+		ai_chance = { base = 60 }
+		BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_refugee_dispute } }
+		hidden_effect = {
+			BAN = { country_event = { id = dve_mmr.6 days = 3 } }
+		}
+	}
+}
+
+# The talks lead nowhere (BAN)
+country_event = {
+	id = dve_mmr.6
+	title = dve_mmr.6.t
+	desc = dve_mmr.6.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmr.6.a
+		add_stability = -0.02
+	}
+}
+
+# A list of names (BAN)
+country_event = {
+	id = dve_mmr.7
+	title = dve_mmr.7.t
+	desc = dve_mmr.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmr.7.a
+		add_political_power = 50
+	}
+}
+
+# Dhaka asks for a humanitarian corridor (TFA)
+country_event = {
+	id = dve_mmr.8
+	title = dve_mmr.8.t
+	desc = dve_mmr.8.d
+	is_triggered_only = yes
+	trigger = {
+		tag = TFA
+		country_exists = BAN
+	}
+
+	option = {
+		name = dve_mmr.8.a
+		ai_chance = { base = 45 }
+		add_political_power = -25
+		BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		hidden_effect = {
+			BAN = { country_event = { id = dve_mmr.9 days = 5 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.8.b
+		ai_chance = { base = 55 }
+		BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_refugee_dispute } }
+		hidden_effect = {
+			BAN = { country_event = { id = dve_mmr.6 days = 5 } }
+		}
+	}
+}
+
+# The corridor opens (BAN)
+country_event = {
+	id = dve_mmr.9
+	title = dve_mmr.9.t
+	desc = dve_mmr.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmr.9.a
+		add_political_power = 25
+		if = {
+			limit = { has_idea = DVE_MMR_refugee_camps }
+			remove_ideas = DVE_MMR_refugee_camps
+		}
+	}
+}
+
+# ---------------- ICJ judgment and Security Council ----------------
+
+# News: the judgment of 19 November 2026
+news_event = {
+	id = dve_mmr.10
+	title = dve_mmr.10.t
+	desc = dve_mmr.10.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmr.10.a
+	}
+}
+
+# Veto offer (PRC)
+country_event = {
+	id = dve_mmr.11
+	title = dve_mmr.11.t
+	desc = dve_mmr.11.d
+	is_triggered_only = yes
+	trigger = {
+		tag = PRC
+		country_exists = BRM
+		NOT = { has_war_with = BRM }
+		NOT = { has_global_flag = DVE_MMR_unsc_resolved }
+	}
+
+	option = {
+		name = dve_mmr.11.a
+		ai_chance = { base = 80 }
+		custom_effect_tooltip = DVE_MMR_veto_offer_tt
+		hidden_effect = {
+			BRM = { country_event = { id = dve_mmr.13 days = 1 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.11.b
+		ai_chance = { base = 20 }
+		add_political_power = 25
+		BRM = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_un_veto_anger } }
+	}
+}
+
+# Veto offer (RUS)
+country_event = {
+	id = dve_mmr.12
+	title = dve_mmr.12.t
+	desc = dve_mmr.12.d
+	is_triggered_only = yes
+	trigger = {
+		tag = RUS
+		country_exists = BRM
+		NOT = { has_war_with = BRM }
+		NOT = { has_global_flag = DVE_MMR_unsc_resolved }
+	}
+
+	option = {
+		name = dve_mmr.12.a
+		ai_chance = { base = 70 }
+		custom_effect_tooltip = DVE_MMR_veto_offer_tt
+		hidden_effect = {
+			BRM = { country_event = { id = dve_mmr.14 days = 1 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.12.b
+		ai_chance = { base = 30 }
+		add_political_power = 15
+		BRM = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_un_veto_anger } }
+	}
+}
+
+# The price of the Chinese veto (BRM)
+country_event = {
+	id = dve_mmr.13
+	title = dve_mmr.13.t
+	desc = dve_mmr.13.d
+	is_triggered_only = yes
+	trigger = {
+		tag = BRM
+		country_exists = PRC
+		NOT = { has_global_flag = DVE_MMR_unsc_resolved }
+	}
+
+	option = {
+		name = dve_mmr.13.a
+		ai_chance = { base = 90 }
+		set_global_flag = DVE_MMR_unsc_vetoed
+		add_stability = -0.03
+		give_military_access = PRC
+		add_opinion_modifier = { target = PRC modifier = DVE_MMR_un_shield }
+		# Kyaukphyu port
+		if = {
+			limit = { 1243 = { is_owned_by = ROOT is_controlled_by = ROOT } }
+			1243 = {
+				add_building_construction = { type = naval_base level = 1 province = 3651 instant_build = yes }
+			}
+		}
+		# Myitsone dam
+		if = {
+			limit = { 1244 = { is_owned_by = ROOT is_controlled_by = ROOT } }
+			PRC = { add_offsite_building = { type = industrial_complex level = 1 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.13.b
+		ai_chance = { base = 10 }
+		add_stability = 0.02
+		PRC = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_un_veto_anger } }
+	}
+}
+
+# The price of the Russian veto (BRM)
+country_event = {
+	id = dve_mmr.14
+	title = dve_mmr.14.t
+	desc = dve_mmr.14.d
+	is_triggered_only = yes
+	trigger = {
+		tag = BRM
+		country_exists = RUS
+		NOT = { has_global_flag = DVE_MMR_unsc_resolved }
+	}
+
+	option = {
+		name = dve_mmr.14.a
+		ai_chance = { base = 90 }
+		set_global_flag = DVE_MMR_unsc_vetoed
+		add_stability = -0.02
+		add_opinion_modifier = { target = RUS modifier = DVE_MMR_un_shield }
+		# Dawei special economic zone
+		if = {
+			limit = { 994 = { is_owned_by = ROOT is_controlled_by = ROOT } }
+			994 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			RUS = { add_offsite_building = { type = industrial_complex level = 1 } }
+		}
+	}
+
+	option = {
+		name = dve_mmr.14.b
+		ai_chance = { base = 10 }
+		add_stability = 0.02
+		RUS = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_un_veto_anger } }
+	}
+}
+
+# News: the draft resolution is vetoed
+news_event = {
+	id = dve_mmr.15
+	title = dve_mmr.15.t
+	desc = dve_mmr.15.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmr.15.a
+	}
+}
+
+# News: the resolution is adopted
+news_event = {
+	id = dve_mmr.16
+	title = dve_mmr.16.t
+	desc = dve_mmr.16.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmr.16.a
+	}
+}
+
+# ---------------- Hidden senders ----------------
+
+# Delivers the ICJ judgment once
+country_event = {
+	id = dve_mmr.100
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = DVE_MMR_icj_judgment }
+				country_exists = BRM
+			}
+			set_global_flag = DVE_MMR_icj_judgment
+			every_country = { news_event = { id = dve_mmr.10 } }
+			BRM = {
+				add_stability = -0.15
+				add_political_power = -75
+				add_timed_idea = { idea = DVE_MMR_icj_pariah days = 730 }
+			}
+			DVE_MMR_western_embargo_effect = yes
+			if = {
+				limit = { country_exists = PRC }
+				PRC = { country_event = { id = dve_mmr.11 days = 5 } }
+			}
+			if = {
+				limit = { country_exists = RUS }
+				RUS = { country_event = { id = dve_mmr.12 days = 7 } }
+			}
+			every_country = { country_event = { id = dve_mmr.101 days = 45 } }
+		}
+	}
+}
+
+# Counts the Security Council vote once
+country_event = {
+	id = dve_mmr.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = DVE_MMR_unsc_resolved } }
+			set_global_flag = DVE_MMR_unsc_resolved
+			if = {
+				limit = { has_global_flag = DVE_MMR_unsc_vetoed }
+				every_country = { news_event = { id = dve_mmr.15 } }
+			}
+			else = {
+				every_country = { news_event = { id = dve_mmr.16 } }
+				if = {
+					limit = { country_exists = BRM }
+					BRM = { add_timed_idea = { idea = DVE_MMR_un_arms_embargo days = 730 } }
+				}
+			}
+		}
+	}
+}

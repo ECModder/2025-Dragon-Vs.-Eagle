@@ -1,0 +1,68 @@
+# ============================================================
+# Kachin Independence Army: Kachin hills and the rare earth mines.
+# Faction and war on BRM are set in the NUG history file.
+# ============================================================
+
+capital = 1240
+
+set_oob = "KIA_2025"
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+}
+
+set_research_slots = 2
+set_stability = 0.55
+set_war_support = 0.70
+set_political_power = 50
+
+add_ideas = {
+	service_by_requirement
+	DVE_KIA_rare_earth_mines
+}
+
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = KIA }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 250 producer = KIA }
+add_equipment_production = {
+	equipment = { type = infantry_equipment_1 creator = "KIA" }
+	requested_factories = 1
+	progress = 0.2
+	efficiency = 50
+}
+
+# === party names ===
+set_party_name = { ideology = totalitarian_socialism long_name = "Communist Party of Burma" name = "CPB" }
+set_party_name = { ideology = authoritarian_socialism long_name = "New Democratic Army - Kachin" name = "NDA-K" }
+set_party_name = { ideology = vanguard_socialism long_name = "Internationalist Socialist Party" name = "ISP" }
+set_party_name = { ideology = revolutionary_socialism long_name = "Hpakant Miners' Committees" name = "Hpakant Committees" }
+set_party_name = { ideology = progressive long_name = "Kachin State People's Party" name = "KSPP" }
+set_party_name = { ideology = liberal long_name = "Kachin Youth Movement" name = "Youth Movement" }
+set_party_name = { ideology = centrist long_name = "Kachin National Consultative Assembly" name = "Consultative Assembly" }
+set_party_name = { ideology = conservative long_name = "Kachin Independence Organisation" name = "KIO" }
+set_party_name = { ideology = reactionary long_name = "Council of Kachin Churches" name = "Church Councils" }
+set_party_name = { ideology = authoritarianism long_name = "Kachin Independence Council" name = "KIC" }
+set_party_name = { ideology = autocracy long_name = "Kachin Independence Army General Headquarters" name = "KIA HQ" }
+set_party_name = { ideology = absolutism long_name = "Council of Hereditary Duwa Chiefs" name = "Duwa Council" }
+set_party_name = { ideology = ultranationalism long_name = "Wunpawng Nationalist Front" name = "Wunpawng Front" }
+set_party_name = { ideology = fundamentalism long_name = "Kachin Christian Union" name = "Christian Union" }
+
+create_country_leader = { name = "N'Ban La" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_NBanLa.png" expire = "2080.1.1" ideology = military_democracy }
+create_country_leader = { name = "People's Councils" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Peoples_Council.png" expire = "2100.1.1" ideology = marxism }
+
+set_politics = {
+	ruling_party = reactionary
+	last_election = "2020.11.8"
+	election_frequency = 60
+	elections_allowed = no
+}
+
+set_popularities = {
+	conservative = 60
+	reactionary = 12
+	progressive = 12
+	centrist = 10
+	ultranationalism = 6
+}

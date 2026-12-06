@@ -1,14 +1,4 @@
-# ============================================================
-#   SOCIALIST GERMANY (tag GDR), id GDR_socialist_germany_focus
-#   Replaces GDR_provisional_focus (its country modifier is 0).
-#   Trunk: revolution -> Congress of Councils (events
-#   gdr_congress.1-5) -> 6 exclusive group branches, each split
-#   into two exclusive currents that create the leader, rename
-#   the party (set_party_name + DVE_pnv_<group> for the panel)
-#   and set flag GDR_cur_<current>.
-#   Economy on the left, foreign policy and army on the right,
-#   revolution in Europe below (after any group capstone).
-# ============================================================
+#   GDR, id GDR_socialist_germany_focus
 
 focus_tree = {
 	id = GDR_socialist_germany_focus
@@ -476,7 +466,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_aut_root
-		icon = GFX_goal_congress
+		icon = GFX_goal_INT_pol_unified_congress
 		x = 32
 		y = 3
 		cost = 7
@@ -1228,7 +1218,7 @@ focus_tree = {
 				desc = "GDR_ldr_rev_interim_desc"
 				picture = "gfx/leaders/CMU/portrait_large_Commune_Government.dds"
 				expire = "2100.1.1"
-				ideology = luxemburgism
+				ideology = socialism
 				traits = { }
 			}
 		}
@@ -1246,15 +1236,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { base = 5 }
 		completion_reward = {
+			set_party_name = { ideology = revolutionary_socialism long_name = "Spartakusbund" name = "Spartakusbund" }
 			create_country_leader = {
 				name = "Zentrale des Spartakusbundes"
 				desc = "GDR_ldr_spartakus_desc"
-				picture = "gfx/leaders/CMU/portrait_large_Commune_Government.dds"
+				picture = "gfx/leaders/CMU/portrait_large_workers_council.dds"
 				expire = "2100.1.1"
 				ideology = luxemburgism
 				traits = { }
 			}
-			set_party_name = { ideology = revolutionary_socialism long_name = "Spartakusbund" name = "Spartakusbund" }
 			set_variable = { DVE_pnv_revolutionary_socialism = 37 }
 			set_country_flag = GDR_cur_spartakus
 			add_political_power = 50
@@ -1357,7 +1347,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_rev_trotskyists
-		icon = GFX_goal_support_fourth_int
+		icon = GFX_goal_INT_pol_trotskyism
 		x = 54
 		y = 4
 		cost = 5
@@ -1370,7 +1360,7 @@ focus_tree = {
 			create_country_leader = {
 				name = "Exekutivkomitee der RKP"
 				desc = "GDR_ldr_rkp_desc"
-				picture = "gfx/leaders/RCA/portrait_large_revolutionary_central_committee.dds"
+				picture = "gfx/leaders/RCA/portrait_large_comite_central.dds"
 				expire = "2100.1.1"
 				ideology = trotskyism
 				traits = { }
@@ -2990,7 +2980,7 @@ focus_tree = {
 		cost = 5
 		available_if_capitulated = no
 		prerequisite = { focus = GDR_for_foreign_question }
-		mutually_exclusive = { focus = GDR_for_german_road focus = GDR_for_rome }
+		mutually_exclusive = { focus = GDR_for_neither focus = GDR_for_rome }
 		available = {
 			country_exists = SOV
 			SOV = { OR = { has_government = totalitarian_socialism has_government = authoritarian_socialism has_government = vanguard_socialism has_government = revolutionary_socialism has_government = progressive has_government = anarchism } }
@@ -3007,12 +2997,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GDR_for_german_road
-		icon = GFX_goal_GDR_for_german_road
+		id = GDR_for_neither
+		icon = GFX_goal_GRU_True_Internationalism
 		x = 3
 		y = 11
 		cost = 5
-		available_if_capitulated = no
+				available_if_capitulated = no
 		prerequisite = { focus = GDR_for_foreign_question }
 		mutually_exclusive = { focus = GDR_for_moscow focus = GDR_for_rome }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3034,7 +3024,7 @@ focus_tree = {
 		cost = 5
 		available_if_capitulated = no
 		prerequisite = { focus = GDR_for_foreign_question }
-		mutually_exclusive = { focus = GDR_for_moscow focus = GDR_for_german_road }
+		mutually_exclusive = { focus = GDR_for_neither focus = GDR_for_moscow }
 		available = {
 			country_exists = INT
 		}
@@ -3070,7 +3060,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_for_soviet_advisers
-		icon = GFX_goal_SOV_restore_the_red_army
+		icon = GFX_goal_INT_mil_military_commissars
 		x = 1
 		y = 13
 		cost = 5
@@ -3123,8 +3113,8 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GDR_for_neither
-		icon = GFX_goal_generic_neutrality_focus
+		id = GDR_for_german_road
+		icon = GFX_goal_GDR_for_german_road
 		x = 3
 		y = 12
 		cost = 5
@@ -3140,7 +3130,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_for_council_federation
-		icon = GFX_goal_generic_major_alliance
+		icon = GFX_goal_INT_pol_complete_ideological_revolution
 		x = 3
 		y = 13
 		cost = 5
@@ -3162,7 +3152,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_for_invite_neighbours
-		icon = GFX_goal_generic_military_sphere
+		icon = GFX_goal_Socialist_Pawn
 		x = 3
 		y = 14
 		cost = 5
@@ -3181,7 +3171,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_for_third_pole
-		icon = GFX_goal_INT_for_sister_republics
+		icon = GFX_goal_INT_for_domino_effect
 		x = 3
 		y = 15
 		cost = 5
@@ -3237,7 +3227,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_for_alpine_corridor
-		icon = GFX_goal_generic_positive_trade_relations
+		icon = GFX_goal_SOV_restore_the_red_army 
 		x = 5
 		y = 14
 		cost = 5
@@ -3281,7 +3271,7 @@ focus_tree = {
 
 	focus = {
 		id = GDR_for_among_nations
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_goal_among_Socialist_nations
 		x = 3
 		y = 16
 		cost = 7

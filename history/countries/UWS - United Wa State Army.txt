@@ -1,0 +1,80 @@
+# ============================================================
+# United Wa State Army and Mong La allies: armed neutrality.
+# ============================================================
+
+capital = 1239
+
+set_oob = "UWS_2025"
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	infantry_weapons2 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+}
+
+set_research_slots = 2
+set_stability = 0.70
+set_war_support = 0.30
+set_political_power = 100
+add_manpower = 10000
+
+add_ideas = {
+	service_by_requirement
+	DVE_UWS_armed_neutrality
+	DVE_UWS_arms_broker
+}
+
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6000 producer = UWS }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 500 producer = UWS }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 250 producer = UWS }
+add_equipment_production = {
+	equipment = { type = infantry_equipment_1 creator = "UWS" }
+	requested_factories = 1
+	progress = 0.2
+	efficiency = 50
+}
+add_equipment_production = {
+	equipment = { type = artillery_equipment_2 creator = "UWS" }
+	requested_factories = 1
+	progress = 0.2
+	efficiency = 50
+}
+
+# === party names ===
+set_party_name = { ideology = totalitarian_socialism long_name = "Communist Party of Burma" name = "CPB" }
+set_party_name = { ideology = authoritarian_socialism long_name = "United Wa State Party" name = "UWSP" }
+set_party_name = { ideology = vanguard_socialism long_name = "Internationalist Socialist Party" name = "ISP" }
+set_party_name = { ideology = revolutionary_socialism long_name = "Wa Highland Peasant Unions" name = "Peasant Unions" }
+set_party_name = { ideology = progressive long_name = "Wa Democratic Party" name = "WDP" }
+set_party_name = { ideology = liberal long_name = "Wa National Unity Party" name = "WNUP" }
+set_party_name = { ideology = centrist long_name = "Cross-Border Trade Chamber" name = "Trade Chamber" }
+set_party_name = { ideology = conservative long_name = "Council of Village Chiefs" name = "Village Chiefs" }
+set_party_name = { ideology = reactionary long_name = "Wa Baptist Council" name = "Baptist Council" }
+set_party_name = { ideology = authoritarianism long_name = "National Democratic Alliance Army of Mong La" name = "NDAA" }
+set_party_name = { ideology = autocracy long_name = "United Wa State Army General Headquarters" name = "UWSA HQ" }
+set_party_name = { ideology = absolutism long_name = "Hereditary Saopha Circle" name = "Saopha Circle" }
+set_party_name = { ideology = ultranationalism long_name = "Greater Wa Front" name = "Greater Wa" }
+set_party_name = { ideology = fundamentalism long_name = "Wa Buddhist Union" name = "Buddhist Union" }
+
+
+create_country_leader = { name = "Bao Youxiang" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_bao_youxiang.png" expire = "2100.1.1" ideology = maoism }
+create_country_leader = { name = "People's Councils" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Peoples_Council.png" expire = "2100.1.1" ideology = marxism }
+
+set_politics = {
+	ruling_party = totalitarian_socialism
+	last_election = "2020.11.8"
+	election_frequency = 60
+	elections_allowed = no
+}
+
+set_popularities = {
+	authoritarian_socialism = 70
+	totalitarian_socialism = 20
+	progressive = 10
+}

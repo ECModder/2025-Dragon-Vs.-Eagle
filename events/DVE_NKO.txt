@@ -1,0 +1,182 @@
+# North Korea events (immersion mode): plenums, 9th Party Congress, talks with the USA.
+
+add_namespace = dve_nko
+
+# Central Committee plenum, every six months
+country_event = {
+	id = dve_nko.1
+	title = dve_nko.1.t
+	desc = dve_nko.1.d
+	is_triggered_only = yes
+
+	# Construction campaign
+	option = {
+		name = dve_nko.1.a
+		ai_chance = { base = 60 }
+		add_timed_idea = { idea = DVE_NKO_construction_campaign days = 180 }
+		add_power_balance_value = { id = DVE_NKO_balance value = -0.15 tooltip_side = DVE_NKO_bop_civil }
+		add_stability = 0.02
+	}
+
+	# Missile and naval tests
+	option = {
+		name = dve_nko.1.b
+		ai_chance = { base = 40 }
+		add_power_balance_value = { id = DVE_NKO_balance value = 0.15 tooltip_side = DVE_NKO_bop_military }
+		army_experience = 20
+		navy_experience = 20
+		add_named_threat = { threat = 1 name = DVE_NKO_threat_tests }
+		hidden_effect = {
+			if = {
+				limit = { country_exists = USA }
+				USA = {
+					add_opinion_modifier = { target = NKO modifier = DVE_NKO_weapons_tests }
+					country_event = { id = dve_nko.2 hours = 6 }
+				}
+			}
+			if = {
+				limit = { country_exists = KOR }
+				KOR = {
+					add_opinion_modifier = { target = NKO modifier = DVE_NKO_weapons_tests }
+					country_event = { id = dve_nko.2 hours = 6 }
+				}
+			}
+			if = {
+				limit = { country_exists = JAP }
+				JAP = {
+					add_opinion_modifier = { target = NKO modifier = DVE_NKO_weapons_tests }
+					country_event = { id = dve_nko.2 hours = 6 }
+				}
+			}
+		}
+	}
+}
+
+# Seen by the USA, South Korea and Japan after a test
+country_event = {
+	id = dve_nko.2
+	title = dve_nko.2.t
+	desc = dve_nko.2.d
+	is_triggered_only = yes
+	option = {
+		name = dve_nko.2.a
+		add_war_support = 0.01
+	}
+}
+
+# 9th Congress: opening and report on the 8th Congress
+country_event = {
+	id = dve_nko.10
+	title = dve_nko.10.t
+	desc = dve_nko.10.d
+	is_triggered_only = yes
+
+	# Consolidation and the Three Revolutions (historical)
+	option = {
+		name = dve_nko.10.a
+		ai_chance = { base = 90 }
+		add_ideas = DVE_NKO_line_consolidation
+		add_timed_idea = { idea = DVE_NKO_cadre_rectification days = 180 }
+		add_power_balance_value = { id = DVE_NKO_balance value = -0.15 tooltip_side = DVE_NKO_bop_civil }
+		add_political_power = 75
+		country_event = { id = dve_nko.11 days = 3 }
+	}
+
+	# Absolute priority to defence
+	option = {
+		name = dve_nko.10.b
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_ideas = DVE_NKO_line_defence_first
+		add_power_balance_value = { id = DVE_NKO_balance value = 0.25 tooltip_side = DVE_NKO_bop_military }
+		army_experience = 25
+		add_tech_bonus = { bonus = 0.5 uses = 1 category = rocketry }
+		add_tech_bonus = { bonus = 0.5 uses = 1 category = cat_special_forces_generic }
+		country_event = { id = dve_nko.11 days = 3 }
+	}
+}
+
+# 9th Congress: election of the Central Committee and the Presidium
+country_event = {
+	id = dve_nko.11
+	title = dve_nko.11.t
+	desc = dve_nko.11.d
+	is_triggered_only = yes
+	option = {
+		name = dve_nko.11.a
+		add_ideas = DVE_NKO_ninth_central_committee
+		add_political_power = 50
+		set_country_flag = DVE_NKO_congress_done
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no NOT = { tag = NKO } }
+				news_event = { id = dve_nko.12 hours = 6 }
+			}
+		}
+	}
+}
+
+# World news: the Congress closes
+news_event = {
+	id = dve_nko.12
+	title = dve_nko.12.t
+	desc = dve_nko.12.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	option = {
+		name = dve_nko.12.a
+	}
+}
+
+# Washington receives the offer of talks
+country_event = {
+	id = dve_nko.20
+	title = dve_nko.20.t
+	desc = dve_nko.20.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nko.20.a
+		ai_chance = { base = 5 }
+		NKO = { country_event = { id = dve_nko.21 days = 2 } }
+	}
+
+	option = {
+		name = dve_nko.20.b
+		ai_chance = { base = 95 }
+		NKO = { country_event = { id = dve_nko.22 days = 2 } }
+	}
+}
+
+# Washington accepts
+country_event = {
+	id = dve_nko.21
+	title = dve_nko.21.t
+	desc = dve_nko.21.d
+	is_triggered_only = yes
+	option = {
+		name = dve_nko.21.a
+		set_country_flag = DVE_NKO_talks_accepted
+		set_country_flag = { flag = DVE_NKO_sanctions_suspended value = 1 days = 365 }
+		set_country_flag = DVE_NKO_suspension_running
+		DVE_NKO_refresh_sanctions_effect = yes
+		add_opinion_modifier = { target = USA modifier = DVE_NKO_direct_talks }
+		reverse_add_opinion_modifier = { target = USA modifier = DVE_NKO_direct_talks }
+		add_political_power = 75
+	}
+}
+
+# Washington refuses
+country_event = {
+	id = dve_nko.22
+	title = dve_nko.22.t
+	desc = dve_nko.22.d
+	is_triggered_only = yes
+	option = {
+		name = dve_nko.22.a
+		add_war_support = 0.05
+		add_power_balance_value = { id = DVE_NKO_balance value = 0.10 tooltip_side = DVE_NKO_bop_military }
+	}
+}

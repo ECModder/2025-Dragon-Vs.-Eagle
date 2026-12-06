@@ -1,0 +1,173 @@
+# Myanmar resistance: central government against local autonomy.
+
+add_namespace = dve_nug
+
+# ---------------- Centralisation against local autonomy ----------------
+
+# Chain of command (NUG)
+country_event = {
+	id = dve_nug.1
+	title = dve_nug.1.t
+	desc = dve_nug.1.d
+	is_triggered_only = yes
+	trigger = {
+		tag = NUG
+		country_exists = PDF
+		NOT = { has_war_with = PDF }
+	}
+
+	option = {
+		name = dve_nug.1.a
+		ai_chance = { base = 50 }
+		add_to_variable = { DVE_NUG_centralisation = 1 }
+		add_timed_idea = { idea = DVE_NUG_central_order days = 180 }
+		PDF = { add_timed_idea = { idea = DVE_PDF_command_friction days = 120 } }
+	}
+
+	option = {
+		name = dve_nug.1.b
+		ai_chance = { base = 50 }
+		add_to_variable = { DVE_NUG_centralisation = -1 }
+		add_timed_idea = { idea = DVE_NUG_dispersed_management days = 120 }
+		PDF = { add_timed_idea = { idea = DVE_PDF_tactical_flexibility days = 180 } }
+	}
+}
+
+# Township taxes (PDF)
+country_event = {
+	id = dve_nug.2
+	title = dve_nug.2.t
+	desc = dve_nug.2.d
+	is_triggered_only = yes
+	trigger = {
+		tag = PDF
+		country_exists = NUG
+		NOT = { has_war_with = NUG }
+	}
+
+	option = {
+		name = dve_nug.2.a
+		ai_chance = { base = 50 }
+		add_stability = -0.03
+		NUG = {
+			add_to_variable = { DVE_NUG_centralisation = 1 }
+			add_to_variable = { DVE_NUG_war_chest = 1 }
+		}
+	}
+
+	option = {
+		name = dve_nug.2.b
+		ai_chance = { base = 50 }
+		add_manpower = 3000
+		add_political_power = 25
+		NUG = {
+			add_to_variable = { DVE_NUG_centralisation = -1 }
+			add_political_power = -25
+		}
+	}
+}
+
+# Conditions of foreign aid (NUG)
+country_event = {
+	id = dve_nug.3
+	title = dve_nug.3.t
+	desc = dve_nug.3.d
+	is_triggered_only = yes
+	trigger = {
+		tag = NUG
+		country_exists = PDF
+		NOT = { has_war_with = PDF }
+	}
+
+	option = {
+		name = dve_nug.3.a
+		ai_chance = { base = 60 }
+		add_to_variable = { DVE_NUG_centralisation = 1 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_resistance_lobbying } }
+		}
+		PDF = { add_timed_idea = { idea = DVE_PDF_command_friction days = 90 } }
+	}
+
+	option = {
+		name = dve_nug.3.b
+		ai_chance = { base = 40 }
+		add_to_variable = { DVE_NUG_centralisation = -1 }
+		add_political_power = -25
+		PDF = { add_equipment_to_stockpile = { type = infantry_equipment amount = 600 } }
+	}
+}
+
+# Command of the drone units (PDF)
+country_event = {
+	id = dve_nug.4
+	title = dve_nug.4.t
+	desc = dve_nug.4.d
+	is_triggered_only = yes
+	trigger = {
+		tag = PDF
+		country_exists = NUG
+		NOT = { has_war_with = NUG }
+	}
+
+	option = {
+		name = dve_nug.4.a
+		ai_chance = { base = 50 }
+		add_tech_bonus = { bonus = 0.75 uses = 1 category = electronics }
+		add_timed_idea = { idea = DVE_PDF_command_friction days = 60 }
+		NUG = { add_to_variable = { DVE_NUG_centralisation = 1 } }
+	}
+
+	option = {
+		name = dve_nug.4.b
+		ai_chance = { base = 50 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 }
+		add_timed_idea = { idea = DVE_PDF_tactical_flexibility days = 120 }
+		NUG = { add_to_variable = { DVE_NUG_centralisation = -1 } }
+	}
+}
+
+# Council on the federal union: depends on the earlier choices (NUG)
+country_event = {
+	id = dve_nug.5
+	title = dve_nug.5.t
+	desc = dve_nug.5.d
+	is_triggered_only = yes
+	trigger = {
+		tag = NUG
+		country_exists = PDF
+		NOT = { has_war_with = PDF }
+	}
+
+	option = {
+		name = dve_nug.5.a
+		trigger = { check_variable = { DVE_NUG_centralisation > 0 } }
+		ai_chance = { base = 60 }
+		add_political_power = 100
+		add_stability = 0.05
+		add_timed_idea = { idea = DVE_NUG_central_order days = 365 }
+		PDF = { add_timed_idea = { idea = DVE_PDF_command_friction days = 120 } }
+	}
+
+	option = {
+		name = dve_nug.5.b
+		trigger = { check_variable = { DVE_NUG_centralisation < 0 } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		add_timed_idea = { idea = DVE_NUG_dispersed_management days = 180 }
+		PDF = {
+			add_manpower = 5000
+			add_timed_idea = { idea = DVE_PDF_tactical_flexibility days = 365 }
+		}
+	}
+
+	option = {
+		name = dve_nug.5.c
+		ai_chance = { base = 40 }
+		add_stability = 0.02
+		PDF = { add_stability = 0.02 }
+	}
+}

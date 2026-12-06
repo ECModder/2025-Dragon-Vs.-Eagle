@@ -1,0 +1,113 @@
+# Spirits of the ethnic armies, plus spirits given by Myanmar events.
+
+ideas = {
+	country = {
+
+		# ---------------- Three Brotherhood Alliance ----------------
+
+		DVE_TFA_operation_1027 = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_war_preparation
+			modifier = {
+				army_attack_factor = 0.08
+				planning_speed = 0.10
+				war_support_factor = 0.05
+				supply_consumption_factor = 0.05
+			}
+		}
+
+		# ---------------- United Wa State Army ----------------
+
+		DVE_UWS_armed_neutrality = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = neutrality_idea
+			modifier = {
+				army_core_defence_factor = 0.15
+				stability_factor = 0.10
+				justify_war_goal_time = 0.50
+			}
+		}
+
+		DVE_UWS_arms_broker = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = AST_lithgow_arms
+			modifier = {
+				industrial_capacity_factory = 0.10
+				local_resources_factor = 0.10
+				lend_lease_tension = -0.50
+			}
+		}
+
+		# ---------------- Kachin Independence Army ----------------
+
+		DVE_KIA_rare_earth_mines = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_exploit_mines
+			modifier = {
+				local_resources_factor = 0.20
+				political_power_factor = 0.10
+			}
+		}
+
+		# ---------------- Given by events and decisions ----------------
+
+		# Junta convoys ambushed (timed, on BRM)
+		DVE_MMR_ambushed_convoys = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_supply_lines
+			modifier = {
+				supply_consumption_factor = 0.10
+				army_speed_factor = -0.05
+			}
+		}
+
+		# After the ICJ judgment (timed, on BRM)
+		DVE_MMR_icj_pariah = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = trade_embargo
+			modifier = {
+				stability_factor = -0.10
+				trade_opinion_factor = -0.30
+				opinion_gain_monthly_factor = -0.50
+				political_power_factor = -0.10
+			}
+		}
+
+		# Security Council measures passed without a veto (on BRM)
+		DVE_MMR_un_arms_embargo = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = trade_embargo
+			modifier = {
+				industrial_capacity_factory = -0.10
+				production_lack_of_resource_penalty_factor = 0.10
+				fuel_gain_factor = -0.15
+			}
+		}
+
+		# New refugee arrivals (timed, on BAN)
+		DVE_MMR_refugee_camps = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_immigration
+			modifier = {
+				consumer_goods_factor = 0.02
+				stability_factor = -0.03
+			}
+		}
+	}
+}

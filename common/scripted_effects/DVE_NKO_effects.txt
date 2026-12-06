@@ -1,0 +1,101 @@
+# North Korea scripted effects (immersion mode). All run in NKO scope.
+
+# One-time setup: focus tree, spirits, Balance of Power, first plenum timer
+DVE_NKO_init_effect = {
+	if = {
+		limit = {
+			original_tag = NKO
+			NOT = { has_country_flag = DVE_NKO_immersion_active }
+		}
+		set_country_flag = DVE_NKO_immersion_active
+		load_focus_tree = { tree = DVE_NKO_focus keep_completed = no }
+		add_ideas = {
+			DVE_NKO_monolithic_guidance
+			DVE_NKO_regional_20x10
+			DVE_NKO_nuclear_deterrence
+			DVE_NKO_obsolete_equipment_1
+		}
+		set_variable = { DVE_NKO_sanction_level = 1 }
+		DVE_NKO_refresh_sanctions_effect = yes
+		set_country_flag = DVE_un_sanctioned
+		set_power_balance = {
+			id = DVE_NKO_balance
+			left_side = DVE_NKO_bop_civil
+			right_side = DVE_NKO_bop_military
+			set_value = 0.0
+		}
+		set_country_flag = { flag = DVE_NKO_plenum_lock value = 1 days = 182 }
+	}
+}
+
+# Daily checks: plenum every six months, Congress in February 2026, end of a sanctions suspension
+DVE_NKO_daily_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = DVE_NKO_plenum_lock } }
+		set_country_flag = { flag = DVE_NKO_plenum_lock value = 1 days = 182 }
+		country_event = { id = dve_nko.1 hours = 12 }
+	}
+	if = {
+		limit = {
+			date > 2026.2.18
+			NOT = { has_country_flag = DVE_NKO_congress_started }
+		}
+		DVE_NKO_start_congress_effect = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = DVE_NKO_suspension_running
+			NOT = { has_country_flag = DVE_NKO_sanctions_suspended }
+		}
+		clr_country_flag = DVE_NKO_suspension_running
+		DVE_NKO_refresh_sanctions_effect = yes
+	}
+}
+
+# Opens the 9th Party Congress once
+DVE_NKO_start_congress_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = DVE_NKO_congress_started } }
+		set_country_flag = DVE_NKO_congress_started
+		country_event = { id = dve_nko.10 days = 1 }
+	}
+}
+
+# Gives the sanctions spirit matching DVE_NKO_sanction_level, unless suspended
+DVE_NKO_refresh_sanctions_effect = {
+	if = {
+		limit = { has_idea = DVE_NKO_sanctions_1 }
+		remove_ideas = DVE_NKO_sanctions_1
+	}
+	if = {
+		limit = { has_idea = DVE_NKO_sanctions_2 }
+		remove_ideas = DVE_NKO_sanctions_2
+	}
+	if = {
+		limit = { has_idea = DVE_NKO_sanctions_3 }
+		remove_ideas = DVE_NKO_sanctions_3
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DVE_NKO_sanctions_suspended } }
+		if = {
+			limit = { check_variable = { DVE_NKO_sanction_level < 2 } }
+			add_ideas = DVE_NKO_sanctions_1
+		}
+		else_if = {
+			limit = { check_variable = { DVE_NKO_sanction_level < 3 } }
+			add_ideas = DVE_NKO_sanctions_2
+		}
+		else = {
+			add_ideas = DVE_NKO_sanctions_3
+		}
+	}
+}
+
+# Lightens the sanctions by one step
+DVE_NKO_ease_sanctions_effect = {
+	if = {
+		limit = { check_variable = { DVE_NKO_sanction_level < 3 } }
+		add_to_variable = { DVE_NKO_sanction_level = 1 }
+	}
+	DVE_NKO_refresh_sanctions_effect = yes
+}

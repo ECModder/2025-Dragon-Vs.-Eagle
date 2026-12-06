@@ -1,0 +1,176 @@
+# Myanmar junta: security law, staged elections, Moscow deals and the Four Cuts.
+
+add_namespace = dve_brm
+
+# World news: Private Security Services Law
+news_event = {
+	id = dve_brm.1
+	title = dve_brm.1.t
+	desc = dve_brm.1.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_brm.1.a }
+}
+
+# ---------------- Staged elections in three phases ----------------
+
+# Phase one
+country_event = {
+	id = dve_brm.10
+	title = dve_brm.10.t
+	desc = dve_brm.10.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_brm.10.a
+		ai_chance = {
+			base = 80
+			modifier = { add = 100 is_historical_focus_on = yes }
+		}
+		add_stability = 0.02
+		country_event = { id = dve_brm.11 days = 14 }
+	}
+	option = {
+		name = dve_brm.10.b
+		ai_chance = {
+			base = 20
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_manpower = -3000
+		add_political_power = 50
+		add_stability = -0.03
+		country_event = { id = dve_brm.11 days = 14 }
+	}
+}
+
+# Phase two
+country_event = {
+	id = dve_brm.11
+	title = dve_brm.11.t
+	desc = dve_brm.11.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_brm.11.a
+		ai_chance = {
+			base = 80
+			modifier = { add = 100 is_historical_focus_on = yes }
+		}
+		add_political_power = 40
+		add_stability = -0.02
+		country_event = { id = dve_brm.12 days = 14 }
+	}
+	option = {
+		name = dve_brm.11.b
+		ai_chance = {
+			base = 20
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_political_power = -25
+		add_stability = 0.03
+		country_event = { id = dve_brm.12 days = 14 }
+	}
+}
+
+# Phase three and the count
+country_event = {
+	id = dve_brm.12
+	title = dve_brm.12.t
+	desc = dve_brm.12.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_brm.12.a
+		set_global_flag = DVE_BRM_elections_held
+		add_popularity = { ideology = conservative popularity = 0.05 }
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_election_recognition } }
+		}
+		if = {
+			limit = { country_exists = RUS }
+			RUS = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_election_recognition } }
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_election_farce } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_election_farce } }
+		}
+		news_event = { id = dve_brm.13 days = 5 }
+	}
+}
+
+# World news: the USDP wins
+news_event = {
+	id = dve_brm.13
+	title = dve_brm.13.t
+	desc = dve_brm.13.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_brm.13.a }
+}
+
+# World news: Min Aung Hlaing becomes president
+news_event = {
+	id = dve_brm.14
+	title = dve_brm.14.t
+	desc = dve_brm.14.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_brm.14.a }
+}
+
+# ---------------- Moscow ----------------
+
+# World news: small nuclear plant agreement
+news_event = {
+	id = dve_brm.20
+	title = dve_brm.20.t
+	desc = dve_brm.20.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_brm.20.a }
+}
+
+# World news: five-year military agreement
+news_event = {
+	id = dve_brm.21
+	title = dve_brm.21.t
+	desc = dve_brm.21.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_brm.21.a }
+}
+
+# ---------------- Four Cuts ----------------
+
+# PDF: the army moves against the villages
+country_event = {
+	id = dve_brm.31
+	title = dve_brm.31.t
+	desc = dve_brm.31.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_brm.31.a
+		ai_chance = { base = 50 }
+		add_political_power = -30
+		if = {
+			limit = { has_idea = DVE_PDF_burned_villages }
+			remove_ideas = DVE_PDF_burned_villages
+		}
+	}
+	option = {
+		name = dve_brm.31.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.03
+	}
+}

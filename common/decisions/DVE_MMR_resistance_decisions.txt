@@ -1,0 +1,505 @@
+# Myanmar decisions: NUG bonds and supplies, PDF guerrilla, ethnic armies, Rohingya crisis.
+
+DVE_NUG_spring_revolution_category = {
+
+	# Sell a tranche of bonds: adds to the war chest
+	DVE_NUG_sell_spring_bonds = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = NUG }
+		visible = {
+			OR = {
+				has_idea = DVE_NUG_spring_revolution_bonds
+				has_country_flag = DVE_NUG_diaspora_network
+			}
+		}
+		cost = 35
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_NUG_sell_spring_bonds_tt
+			hidden_effect = {
+				add_to_variable = { DVE_NUG_war_chest = 1 }
+				if = {
+					limit = { has_country_flag = DVE_NUG_diaspora_network }
+					add_to_variable = { DVE_NUG_war_chest = 1 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 check_variable = { DVE_NUG_war_chest > 3 } }
+		}
+	}
+
+	DVE_NUG_rifles_for_the_pdf = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = NUG }
+		visible = { country_exists = PDF }
+		available = { NOT = { has_war_with = PDF } }
+		custom_cost_trigger = { check_variable = { DVE_NUG_war_chest > 0 } }
+		custom_cost_text = DVE_NUG_cost_one_bond
+		days_re_enable = 45
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { DVE_NUG_war_chest = -1 }
+			PDF = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 700 }
+			}
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	DVE_NUG_supplies_for_the_pdf = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = NUG }
+		visible = { country_exists = PDF }
+		available = { NOT = { has_war_with = PDF } }
+		custom_cost_trigger = { check_variable = { DVE_NUG_war_chest > 0 } }
+		custom_cost_text = DVE_NUG_cost_one_bond
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { DVE_NUG_war_chest = -1 }
+			PDF = {
+				add_equipment_to_stockpile = { type = support_equipment amount = 120 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 30 }
+				add_fuel = 400
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_NUG_supplies_for_the_kia = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = NUG }
+		visible = { country_exists = KIA }
+		available = { NOT = { has_war_with = KIA } }
+		custom_cost_trigger = { check_variable = { DVE_NUG_war_chest > 0 } }
+		custom_cost_text = DVE_NUG_cost_one_bond
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { DVE_NUG_war_chest = -1 }
+			KIA = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+				add_opinion_modifier = { target = ROOT modifier = DVE_MMR_federal_dialogue }
+			}
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	DVE_NUG_send_advisers = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = NUG }
+		visible = { country_exists = PDF }
+		available = { NOT = { has_war_with = PDF } }
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			PDF = { army_experience = 20 }
+		}
+		ai_will_do = { base = 2 }
+	}
+}
+
+DVE_PDF_guerrilla_category = {
+
+	DVE_PDF_raise_local_brigade = {
+		icon = GFX_decision_generic_guerilla_base
+		allowed = { original_tag = PDF }
+		available = {
+			has_manpower > 3999
+			has_equipment = { infantry_equipment > 299 }
+		}
+		cost = 25
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			add_manpower = -3000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -300 }
+			custom_effect_tooltip = DVE_PDF_one_brigade_tt
+			DVE_MMR_raise_pdf_brigade_effect = yes
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_PDF_ambush_supply_convoys = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PDF }
+		visible = { country_exists = BRM }
+		available = { has_war_with = BRM }
+		custom_cost_trigger = { command_power > 14 }
+		custom_cost_text = DVE_PDF_cost_command_power
+		days_remove = 30
+		days_re_enable = 60
+		fire_only_once = no
+		complete_effect = {
+			add_command_power = -15
+		}
+		remove_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 250 }
+			if = {
+				limit = { country_exists = BRM }
+				BRM = { add_timed_idea = { idea = DVE_MMR_ambushed_convoys days = 60 } }
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	# Unlocked by the ambush focus
+	DVE_PDF_ambush_armoured_column = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = PDF }
+		visible = {
+			country_exists = BRM
+			has_completed_focus = DVE_PDF_ambush_the_columns
+		}
+		available = { has_war_with = BRM }
+		custom_cost_trigger = { command_power > 24 }
+		custom_cost_text = DVE_PDF_cost_command_power_large
+		days_remove = 45
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			add_command_power = -25
+		}
+		remove_effect = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 30 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 40 }
+			if = {
+				limit = { country_exists = BRM }
+				BRM = {
+					add_equipment_to_stockpile = { type = infantry_equipment amount = -400 }
+					add_equipment_to_stockpile = { type = support_equipment amount = -60 }
+					add_manpower = -1500
+				}
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DVE_PDF_drone_batch = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = PDF }
+		visible = {
+			OR = {
+				has_idea = DVE_PDF_fpv_tinkerers
+				has_idea = DVE_PDF_fpv_workshops
+			}
+		}
+		cost = 35
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 80 }
+			add_timed_idea = { idea = DVE_PDF_tactical_flexibility days = 60 }
+		}
+		ai_will_do = { base = 2 }
+	}
+}
+
+DVE_TFA_alliance_category = {
+
+	DVE_TFA_buy_wa_weapons = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = TFA }
+		visible = { country_exists = UWS }
+		available = {
+			NOT = { has_war_with = UWS }
+			OR = {
+				NOT = { has_global_flag = DVE_MMRCN_wa_arms_halted }
+				has_global_flag = DVE_UWS_covert_sales
+			}
+			NOT = { has_global_flag = DVE_MMR_yunnan_closed }
+		}
+		cost = 40
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 40 }
+			UWS = { add_political_power = 25 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_TFA_tax_border_trade = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = TFA }
+		visible = { controls_state = 1238 }
+		available = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		cost = 15
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 50
+			add_fuel = 800
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_TFA_mobilise_in_rakhine = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = TFA }
+		visible = { controls_state = 997 }
+		cost = 50
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_manpower = 5000
+			add_stability = -0.02
+		}
+		ai_will_do = { base = 2 }
+	}
+}
+
+DVE_UWS_arms_category = {
+
+	DVE_UWS_sell_to_pdf = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = UWS }
+		visible = { country_exists = PDF }
+		available = {
+			NOT = { has_war_with = PDF }
+			OR = {
+				NOT = { has_global_flag = DVE_MMRCN_wa_arms_halted }
+				has_global_flag = DVE_UWS_covert_sales
+			}
+			NOT = { has_global_flag = DVE_MMR_yunnan_closed }
+		}
+		cost = 10
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 40
+			add_fuel = 300
+			PDF = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 600 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 40 }
+				add_opinion_modifier = { target = ROOT modifier = DVE_MMR_arms_supplier }
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_UWS_sell_to_tfa = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = UWS }
+		visible = { country_exists = TFA }
+		available = {
+			NOT = { has_war_with = TFA }
+			OR = {
+				NOT = { has_global_flag = DVE_MMRCN_wa_arms_halted }
+				has_global_flag = DVE_UWS_covert_sales
+			}
+			NOT = { has_global_flag = DVE_MMR_yunnan_closed }
+		}
+		cost = 10
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 40
+			add_fuel = 300
+			TFA = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 600 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 30 }
+				add_opinion_modifier = { target = ROOT modifier = DVE_MMR_arms_supplier }
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_UWS_sell_to_kia = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = UWS }
+		visible = { country_exists = KIA }
+		available = {
+			NOT = { has_war_with = KIA }
+			OR = {
+				NOT = { has_global_flag = DVE_MMRCN_wa_arms_halted }
+				has_global_flag = DVE_UWS_covert_sales
+			}
+			NOT = { has_global_flag = DVE_MMR_yunnan_closed }
+		}
+		cost = 10
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 40
+			add_fuel = 300
+			KIA = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 600 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 40 }
+				add_opinion_modifier = { target = ROOT modifier = DVE_MMR_arms_supplier }
+			}
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	# Reopen the sales after the announced halt
+	DVE_UWS_resume_covert_sales = {
+		icon = GFX_decision_generic_intelligence_operation
+		allowed = { original_tag = UWS }
+		visible = {
+			has_global_flag = DVE_MMRCN_wa_arms_halted
+			NOT = { has_global_flag = DVE_UWS_covert_sales }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_global_flag = DVE_UWS_covert_sales
+			if = {
+				limit = { country_exists = PRC }
+				PRC = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_covert_sales } }
+			}
+		}
+		ai_will_do = { base = 0.5 }
+	}
+
+	DVE_UWS_expand_mining = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = UWS }
+		visible = { controls_state = 1239 }
+		cost = 50
+		days_remove = 120
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { controls_state = 1239 }
+				add_resource = { type = tungsten amount = 4 state = 1239 }
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+}
+
+DVE_KIA_mines_category = {
+
+	DVE_KIA_buy_ammunition = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = KIA }
+		available = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		cost = 40
+		days_re_enable = 150
+		fire_only_once = no
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 600 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 30 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_KIA_open_new_pits = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = KIA }
+		visible = { controls_state = 1240 }
+		cost = 50
+		days_remove = 120
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { controls_state = 1240 }
+				add_resource = { type = tungsten amount = 4 state = 1240 }
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_KIA_train_pdf_recruits = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = KIA }
+		visible = { country_exists = PDF }
+		available = { NOT = { has_war_with = PDF } }
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			army_experience = 10
+			PDF = { army_experience = 20 }
+		}
+		ai_will_do = { base = 1 }
+	}
+}
+
+DVE_MMR_rohingya_category = {
+
+	DVE_MMR_relief_appeal = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = BAN }
+		cost = 40
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_stability = 0.02
+			if = {
+				limit = { has_idea = DVE_MMR_refugee_camps }
+				remove_ideas = DVE_MMR_refugee_camps
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_MMR_ask_beijing_to_mediate = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = BAN }
+		available = {
+			country_exists = PRC
+			NOT = { has_war_with = PRC }
+		}
+		cost = 50
+		days_re_enable = 360
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_MMR_mediation_request_tt
+			hidden_effect = {
+				PRC = { country_event = { id = dve_mmr.4 days = 3 } }
+			}
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	DVE_MMR_offer_verified_returns = {
+		icon = GFX_decision_generic_political_address
+		allowed = { original_tag = BRM }
+		available = {
+			country_exists = BAN
+			NOT = { has_war_with = BAN }
+		}
+		cost = 50
+		days_re_enable = 360
+		fire_only_once = no
+		complete_effect = {
+			BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	DVE_MMR_open_northern_rakhine = {
+		icon = GFX_decision_generic_protection
+		allowed = { original_tag = TFA }
+		visible = { controls_state = 997 }
+		available = { country_exists = BAN }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = -0.02
+			BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	DVE_MMR_aid_to_the_camps = {
+		icon = GFX_decision_generic_welfare
+		allowed = { original_tag = PRC }
+		available = { country_exists = BAN }
+		cost = 30
+		days_re_enable = 360
+		fire_only_once = no
+		complete_effect = {
+			BAN = { add_opinion_modifier = { target = ROOT modifier = DVE_MMR_rohingya_cooperation } }
+		}
+		ai_will_do = { base = 1 }
+	}
+}

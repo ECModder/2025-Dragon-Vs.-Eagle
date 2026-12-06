@@ -1,0 +1,46 @@
+# Decision categories of the Myanmar resistance, the ethnic armies and the Rohingya crisis.
+
+DVE_NUG_spring_revolution_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 91
+	visible_when_empty = yes
+	allowed = { original_tag = NUG }
+}
+
+DVE_PDF_guerrilla_category = {
+	icon = GFX_decision_category_border_war
+	priority = 91
+	allowed = { original_tag = PDF }
+}
+
+DVE_TFA_alliance_category = {
+	icon = GFX_decision_category_border_war
+	priority = 91
+	allowed = { original_tag = TFA }
+}
+
+DVE_UWS_arms_category = {
+	icon = GFX_decision_category_generic_arms_trade
+	priority = 91
+	allowed = { original_tag = UWS }
+}
+
+DVE_KIA_mines_category = {
+	icon = GFX_decision_category_generic_industry
+	priority = 91
+	allowed = { original_tag = KIA }
+}
+
+DVE_MMR_rohingya_category = {
+	icon = GFX_decision_category_generic_crisis
+	priority = 60
+	allowed = {
+		OR = {
+			original_tag = BAN
+			original_tag = TFA
+			original_tag = BRM
+			original_tag = PRC
+		}
+	}
+	visible = { has_global_flag = DVE_MMR_rohingya_crisis }
+}

@@ -1,0 +1,557 @@
+# North Korea focus tree, loaded in immersion mode by DVE_NKO_init_effect.
+
+focus_tree = {
+	id = DVE_NKO_focus
+	country = {
+		factor = 0
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 100 y = 1300 }
+
+	# ---------------- 2025: end of the 2021-2025 five-year plan ----------------
+
+	focus = {
+		id = NKO_close_the_five_year_plan
+		icon = GFX_focus_ROM_our_own_five_year_plans
+		x = 10
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = NKO_hwasong_housing
+		icon = GFX_focus_generic_low_cost_housing
+		x = 4
+		y = 1
+		cost = 5
+		prerequisite = { focus = NKO_close_the_five_year_plan }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			527 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_assault_brigades
+		icon = GFX_goal_generic_construct_civilian
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = NKO_close_the_five_year_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_country_flag = DVE_NKO_county_programme
+			custom_effect_tooltip = DVE_NKO_county_programme_tt
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = construction_tech }
+			add_timed_idea = { idea = DVE_NKO_brigade_construction days = 365 }
+			1028 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_partnership_with_moscow
+		icon = GFX_focus_generic_military_mission
+		x = 12
+		y = 1
+		cost = 5
+		prerequisite = { focus = NKO_close_the_five_year_plan }
+		available = {
+			country_exists = RUS
+			NOT = { has_war_with = RUS }
+		}
+		bypass = { NOT = { country_exists = RUS } }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			# Troops and shells for the war in Ukraine, only while it lasts
+			if = {
+				limit = { RUS = { has_war_with = UKR } }
+				add_manpower = -15000
+				send_equipment = { target = RUS type = infantry_equipment amount = 2000 }
+				send_equipment = { target = RUS type = artillery_equipment amount = 100 }
+				RUS = { add_manpower = 15000 }
+				add_timed_idea = { idea = DVE_NKO_troops_abroad days = 270 }
+				army_experience = 40
+			}
+			# Technology and fuel received in exchange
+			add_ideas = DVE_NKO_russia_partnership
+			add_tech_bonus = { bonus = 1.0 uses = 1 category = cat_anti_air }
+			add_tech_bonus = { bonus = 1.0 uses = 1 category = rocketry }
+			add_resource = { type = oil amount = 6 state = 527 }
+			add_fuel = 5000
+			add_stability = 0.03
+			diplomatic_relation = { country = RUS relation = non_aggression_pact active = yes }
+			add_opinion_modifier = { target = RUS modifier = DVE_NKO_strategic_partner }
+			reverse_add_opinion_modifier = { target = RUS modifier = DVE_NKO_strategic_partner }
+			DVE_NKO_ease_sanctions_effect = yes
+		}
+	}
+
+	focus = {
+		id = NKO_reconnaissance_satellites
+		icon = GFX_goal_generic_scientific_exchange
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = NKO_partnership_with_moscow }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.75 uses = 2 category = radar_tech }
+			add_tech_bonus = { bonus = 0.75 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = NKO_east_sea_fleet
+		icon = GFX_focus_generic_destroyer
+		x = 16
+		y = 1
+		cost = 5
+		prerequisite = { focus = NKO_close_the_five_year_plan }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			# Unlocks the hull and modules of the new destroyer class
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = {
+					advanced_ship_hull_light = 1
+					improved_light_battery = 1
+					antiair2 = 1
+					basic_fire_control_system = 1
+					cavity_magnatron = 1
+					advanced_ship_torpedo_launcher = 1
+					advanced_depth_charges = 1
+					popup = no
+				}
+			}
+			else = {
+				set_technology = { advanced_destroyer = 1 popup = no }
+			}
+			# Two new destroyers join the fleet
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				create_ship = { type = ship_hull_light_4 equipment_variant = "Choe Hyon Class" name = "Choe Hyon" amount = 1 }
+				create_ship = { type = ship_hull_light_4 equipment_variant = "Choe Hyon Class" name = "Kang Kon" amount = 1 }
+			}
+			else = {
+				create_ship = { type = destroyer_4 equipment_variant = "Choe Hyon Class" name = "Choe Hyon" amount = 1 }
+				create_ship = { type = destroyer_4 equipment_variant = "Choe Hyon Class" name = "Kang Kon" amount = 1 }
+			}
+			navy_experience = 50
+			add_tech_bonus = { bonus = 0.5 uses = 2 category = naval_equipment }
+			add_doctrine_cost_reduction = { name = NKO_east_sea_fleet cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			1028 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	# ---------------- 9th Party Congress ----------------
+
+	focus = {
+		id = NKO_convene_the_ninth_congress
+		icon = GFX_focus_PRC_the_central_committee
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = NKO_hwasong_housing }
+		prerequisite = { focus = NKO_assault_brigades }
+		prerequisite = { focus = NKO_partnership_with_moscow focus = NKO_east_sea_fleet }
+		bypass = { has_country_flag = DVE_NKO_congress_started }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 10
+			# The AI waits for the historical date
+			modifier = { factor = 0 is_historical_focus_on = yes date < 2026.1.1 }
+		}
+		completion_reward = {
+			custom_effect_tooltip = DVE_NKO_congress_opens_tt
+			hidden_effect = { DVE_NKO_start_congress_effect = yes }
+		}
+	}
+
+	focus = {
+		id = NKO_new_five_year_plan
+		icon = GFX_focus_generic_stalinist_industry
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = NKO_convene_the_ninth_congress }
+		available = { has_country_flag = DVE_NKO_congress_done }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_tech_bonus = { bonus = 0.5 uses = 2 category = industry }
+		}
+	}
+
+	# ---------------- 2026-2030: rural revolution and light industry ----------------
+
+	focus = {
+		id = NKO_rural_revolution
+		icon = GFX_focus_PRC_rural_region_development
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = NKO_new_five_year_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = DVE_NKO_rural_revolution
+			add_power_balance_value = { id = DVE_NKO_balance value = -0.10 tooltip_side = DVE_NKO_bop_civil }
+		}
+	}
+
+	focus = {
+		id = NKO_light_industry
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 6
+		cost = 5
+		prerequisite = { focus = NKO_rural_revolution }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			527 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			1028 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_farm_mechanisation
+		icon = GFX_focus_generic_modernizing_agriculture
+		x = 4
+		y = 6
+		cost = 5
+		prerequisite = { focus = NKO_rural_revolution }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = NKO_county_power_grid
+		icon = GFX_focus_generic_electrification
+		x = 2
+		y = 7
+		cost = 5
+		prerequisite = { focus = NKO_light_industry }
+		prerequisite = { focus = NKO_farm_mechanisation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			527 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1028 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = NKO_peoples_living_standards
+		icon = GFX_focus_PRC_rural_region_development_two
+		x = 2
+		y = 8
+		cost = 10
+		prerequisite = { focus = NKO_county_power_grid }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			swap_ideas = { remove_idea = DVE_NKO_rural_revolution add_idea = DVE_NKO_living_standards }
+		}
+	}
+
+	# ---------------- 2026-2030: high-tech armed forces ----------------
+
+	focus = {
+		id = NKO_high_tech_armed_forces
+		icon = GFX_focus_PRC_a_modern_army
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = NKO_new_five_year_plan }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 20
+			add_power_balance_value = { id = DVE_NKO_balance value = 0.10 tooltip_side = DVE_NKO_bop_military }
+		}
+	}
+
+	focus = {
+		id = NKO_attack_drones
+		icon = GFX_focus_DvE_ROM_army_drones
+		x = 8
+		y = 6
+		cost = 5
+		prerequisite = { focus = NKO_high_tech_armed_forces }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = DVE_NKO_drone_forces
+		}
+	}
+
+	focus = {
+		id = NKO_electronic_warfare
+		icon = GFX_goal_SOV_electronic_warfare
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = NKO_high_tech_armed_forces }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = DVE_NKO_electronic_warfare
+		}
+	}
+
+	focus = {
+		id = NKO_hwasong_arsenal
+		icon = GFX_focus_rocketry
+		x = 12
+		y = 6
+		cost = 10
+		prerequisite = { focus = NKO_high_tech_armed_forces }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.75 uses = 2 category = rocketry }
+			add_war_support = 0.05
+			add_named_threat = { threat = 2 name = DVE_NKO_threat_missiles }
+		}
+	}
+
+	focus = {
+		id = NKO_cheonma_tanks
+		icon = GFX_goal_generic_army_tanks
+		x = 8
+		y = 7
+		cost = 10
+		prerequisite = { focus = NKO_attack_drones }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.75 uses = 2 category = armor }
+			if = {
+				limit = { has_idea = DVE_NKO_obsolete_equipment_1 }
+				swap_ideas = { remove_idea = DVE_NKO_obsolete_equipment_1 add_idea = DVE_NKO_obsolete_equipment_2 }
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_air_defence_network
+		icon = GFX_focus_generic_air_defense
+		x = 10
+		y = 7
+		cost = 5
+		prerequisite = { focus = NKO_electronic_warfare }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = DVE_NKO_air_defence_network
+			add_tech_bonus = { bonus = 0.75 uses = 1 category = cat_anti_air }
+		}
+	}
+
+	focus = {
+		id = NKO_tactical_submarines
+		icon = GFX_goal_generic_navy_submarine
+		x = 12
+		y = 7
+		cost = 5
+		prerequisite = { focus = NKO_hwasong_arsenal }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_tech_bonus = { bonus = 0.75 uses = 2 category = ss_tech }
+			navy_experience = 25
+		}
+	}
+
+	focus = {
+		id = NKO_modernised_peoples_army
+		icon = GFX_goal_generic_special_forces
+		x = 10
+		y = 8
+		cost = 10
+		prerequisite = { focus = NKO_cheonma_tanks }
+		prerequisite = { focus = NKO_air_defence_network }
+		prerequisite = { focus = NKO_tactical_submarines }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = DVE_NKO_obsolete_equipment_1 }
+				remove_ideas = DVE_NKO_obsolete_equipment_1
+			}
+			if = {
+				limit = { has_idea = DVE_NKO_obsolete_equipment_2 }
+				remove_ideas = DVE_NKO_obsolete_equipment_2
+			}
+			army_experience = 40
+		}
+	}
+
+	# ---------------- 2026-2030: diplomacy ----------------
+
+	focus = {
+		id = NKO_diplomacy_of_deterrence
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 18
+		y = 5
+		cost = 5
+		prerequisite = { focus = NKO_new_five_year_plan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = NKO_axis_with_moscow_and_beijing
+		icon = GFX_goal_generic_major_alliance
+		x = 16
+		y = 6
+		cost = 5
+		prerequisite = { focus = NKO_diplomacy_of_deterrence }
+		mutually_exclusive = { focus = NKO_talks_with_washington }
+		available = {
+			country_exists = PRC
+			NOT = { has_war_with = PRC }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_ideas = DVE_NKO_northern_axis
+			diplomatic_relation = { country = PRC relation = non_aggression_pact active = yes }
+			add_opinion_modifier = { target = PRC modifier = DVE_NKO_strategic_partner }
+			reverse_add_opinion_modifier = { target = PRC modifier = DVE_NKO_strategic_partner }
+			PRC = { give_guarantee = NKO }
+			if = {
+				limit = { country_exists = RUS NOT = { has_war_with = RUS } }
+				diplomatic_relation = { country = RUS relation = non_aggression_pact active = yes }
+				add_opinion_modifier = { target = RUS modifier = DVE_NKO_strategic_partner }
+				reverse_add_opinion_modifier = { target = RUS modifier = DVE_NKO_strategic_partner }
+			}
+			DVE_NKO_ease_sanctions_effect = yes
+		}
+	}
+
+	focus = {
+		id = NKO_trade_with_china
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 16
+		y = 7
+		cost = 5
+		prerequisite = { focus = NKO_axis_with_moscow_and_beijing }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_resource = { type = oil amount = 4 state = 527 }
+			add_resource = { type = rubber amount = 3 state = 527 }
+			add_resource = { type = aluminium amount = 4 state = 527 }
+			if = {
+				limit = { country_exists = RUS NOT = { has_war_with = RUS } }
+				add_resource = { type = oil amount = 4 state = 1028 }
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_mutual_defence_pacts
+		icon = GFX_goal_generic_military_deal
+		x = 16
+		y = 8
+		cost = 5
+		prerequisite = { focus = NKO_trade_with_china }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_war_support = 0.05
+			PRC = { give_military_access = NKO }
+			give_guarantee = PRC
+			give_military_access = PRC
+			if = {
+				limit = { country_exists = RUS NOT = { has_war_with = RUS } }
+				RUS = { give_guarantee = NKO give_military_access = NKO }
+				give_guarantee = RUS
+				give_military_access = RUS
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_talks_with_washington
+		icon = GFX_focus_generic_befriend_usa
+		x = 20
+		y = 6
+		cost = 5
+		prerequisite = { focus = NKO_diplomacy_of_deterrence }
+		mutually_exclusive = { focus = NKO_axis_with_moscow_and_beijing }
+		available = {
+			country_exists = USA
+			NOT = { has_war_with = USA }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = DVE_NKO_talks_offer_tt
+			hidden_effect = {
+				USA = { country_event = { id = dve_nko.20 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = NKO_a_new_opening
+		icon = GFX_goal_generic_trade
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = NKO_talks_with_washington }
+		available = { has_country_flag = DVE_NKO_talks_accepted }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			527 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+}

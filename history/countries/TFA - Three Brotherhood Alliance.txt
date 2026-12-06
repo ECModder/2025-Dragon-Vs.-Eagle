@@ -1,0 +1,76 @@
+# ============================================================
+# Three Brotherhood Alliance (MNDAA, TNLA, Arakan Army): own war on BRM,
+# outside the federal faction.
+# ============================================================
+
+capital = 1238
+
+set_oob = "TFA_2025"
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	gw_artillery = 1
+}
+
+set_research_slots = 2
+set_stability = 0.55
+set_war_support = 0.70
+set_political_power = 50
+add_manpower = 12000
+
+add_ideas = {
+	service_by_requirement
+	DVE_TFA_operation_1027
+}
+
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3500 producer = TFA }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 350 producer = TFA }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = TFA }
+add_equipment_production = {
+	equipment = { type = infantry_equipment_1 creator = "TFA" }
+	requested_factories = 2
+	progress = 0.2
+	efficiency = 50
+}
+
+# === party names ===
+set_party_name = { ideology = totalitarian_socialism long_name = "Myanmar National Truth and Justice Party" name = "MNTJP" }
+set_party_name = { ideology = authoritarian_socialism long_name = "Three Brotherhood Alliance" name = "3BHA" }
+set_party_name = { ideology = vanguard_socialism long_name = "Internationalist Socialist Party" name = "ISP" }
+set_party_name = { ideology = revolutionary_socialism long_name = "Palaung State Liberation Front" name = "PSLF" }
+set_party_name = { ideology = progressive long_name = "United League of Arakan" name = "ULA" }
+set_party_name = { ideology = liberal long_name = "Arakan League for Democracy" name = "ALD" }
+set_party_name = { ideology = centrist long_name = "Shan Nationalities Democratic Party" name = "SNDP" }
+set_party_name = { ideology = conservative long_name = "Ta'ang National Party" name = "Ta'ang NP" }
+set_party_name = { ideology = reactionary long_name = "Council of Kokang Elders" name = "Kokang Elders" }
+set_party_name = { ideology = authoritarianism long_name = "Joint Brotherhood Command" name = "Joint Command" }
+set_party_name = { ideology = autocracy long_name = "Council of Field Commanders" name = "Field Commanders" }
+set_party_name = { ideology = absolutism long_name = "Mrauk-U Restoration Circle" name = "Mrauk-U Circle" }
+set_party_name = { ideology = ultranationalism long_name = "Arakan National Party" name = "ANP" }
+set_party_name = { ideology = fundamentalism long_name = "Arakan Sangha Union" name = "Sangha Union" }
+
+create_country_leader = { name = "Peng Daxun" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Peng_Daxun.png" expire = "2100.1.1" ideology = maoism }
+create_country_leader = { name = "MNTJP Military Administration" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_MNTJP.png" expire = "2100.1.1" ideology = socialist_military_junta }
+create_country_leader = { name = "People's Councils" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Peoples_Council.png" expire = "2100.1.1" ideology = marxism }
+
+set_politics = {
+	ruling_party = authoritarian_socialism
+	last_election = "2020.11.8"
+	election_frequency = 60
+	elections_allowed = no
+}
+
+set_popularities = {
+	totalitarian_socialism = 27
+	authoritarian_socialism = 55
+	revolutionary_socialism = 10
+	progressive = 8
+}
+
+declare_war_on = {
+	target = BRM
+	type = annex_everything
+}

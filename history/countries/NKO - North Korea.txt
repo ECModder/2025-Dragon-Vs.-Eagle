@@ -50,6 +50,12 @@ set_popularities = {
 recruit_character = NKO_Kim_Jung_Un
 recruit_character = NKO_no_kwang_chol
 recruit_character = NKO_kim_myong_sik
+recruit_character = NKO_pak_thae_song
+recruit_character = NKO_jo_yong_won
+recruit_character = NKO_ri_il_hwan
+recruit_character = NKO_kim_jae_ryong
+# Kim Jong Un leads the ruling party
+promote_character = NKO_Kim_Jung_Un
 
 
 
@@ -62,6 +68,176 @@ set_technology = {
 set_grand_doctrine = mass_assault
 
 set_convoys = 5
+
+# Mobilisation law
+add_ideas = {
+	service_by_requirement
+}
+
+# Land technology
+set_technology = {
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	paratroopers = 1
+	mechanised_infantry = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	rocket_artillery = 1
+}
+
+# Armour
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_medium_tank_chassis = 1
+		antitank1 = 1
+	}
+	create_equipment_variant = {
+		name = "Chonma-ho"
+		type = medium_tank_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_cast_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = sloped_armor
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
+	set_technology = {
+		gwtank = 1
+		basic_medium_tank = 1
+	}
+}
+
+# Army
+set_oob = "NKO_2025"
+
+# Navy
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		electronic_mechanical_engineering = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		basic_depth_charges = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		mtg_transport = 1
+	}
+	create_equipment_variant = {
+		name = "Najin Class"
+		type = ship_hull_light_2
+		name_group = NKO_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = empty
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Sariwon Class"
+		type = ship_hull_light_1
+		name_group = NKO_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = empty
+			mid_1_custom_slot = empty
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Romeo Class"
+		type = ship_hull_submarine_2
+		name_group = NKO_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = ship_torpedo_sub_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Sang-O Class"
+		type = ship_hull_submarine_1
+		name_group = NKO_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = empty
+		}
+	}
+	# New destroyer design, no ship of this class at the start
+	create_equipment_variant = {
+		name = "Choe Hyon Class"
+		type = ship_hull_light_4
+		name_group = NKO_DD_HISTORICAL
+		allow_without_tech = yes
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_3
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_3
+			front_1_custom_slot = ship_anti_air_3
+			mid_1_custom_slot = ship_torpedo_3
+			mid_2_custom_slot = ship_anti_air_3
+			rear_1_custom_slot = ship_depth_charge_3
+		}
+	}
+	set_naval_oob = "NKO_2025_naval_mtg"
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_destroyer = 1
+		basic_destroyer = 1
+		early_submarine = 1
+		basic_submarine = 1
+		transport = 1
+	}
+	# New destroyer design, no ship of this class at the start
+	create_equipment_variant = {
+		name = "Choe Hyon Class"
+		type = destroyer_4
+		name_group = NKO_DD_HISTORICAL
+		allow_without_tech = yes
+		upgrades = {
+			ship_torpedo_upgrade = 1
+			destroyer_engine_upgrade = 1
+			ship_ASW_upgrade = 1
+			ship_anti_air_upgrade = 1
+		}
+	}
+	set_naval_oob = "NKO_2025_naval_legacy"
+}
+
+# Old equipment held in depots
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 9000 producer = NKO }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 producer = NKO }
 
 # DvE: disabled - it overwrote the 2025 government.
 #set_politics = {

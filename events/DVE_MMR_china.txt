@@ -1,0 +1,527 @@
+# China and Myanmar: Kunming talks, the Wa, the rare earth triangle and the corridor.
+
+add_namespace = dve_mmrcn
+
+# ---------------- Kunming talks ----------------
+
+# BRM: Beijing offers to host talks
+country_event = {
+	id = dve_mmrcn.1
+	title = dve_mmrcn.1.t
+	desc = dve_mmrcn.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.1.a
+		ai_chance = { base = 90 }
+		add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_kunming_mediation }
+		if = {
+			limit = {
+				country_exists = TFA
+				TFA = { has_war_with = ROOT }
+			}
+			TFA = { country_event = { id = dve_mmrcn.2 hours = 24 } }
+		}
+	}
+	option = {
+		name = dve_mmrcn.1.b
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_war_support = 0.02
+		PRC = {
+			add_opinion_modifier = { target = BRM modifier = DVE_MMRCN_talks_snubbed }
+			country_event = { id = dve_mmrcn.11 hours = 12 }
+		}
+	}
+}
+
+# TFA: the answer to Beijing
+country_event = {
+	id = dve_mmrcn.2
+	title = dve_mmrcn.2.t
+	desc = dve_mmrcn.2.d
+	is_triggered_only = yes
+
+	# Northern ceasefire, the Arakan front keeps fighting (historical)
+	option = {
+		name = dve_mmrcn.2.a
+		trigger = { NOT = { has_country_flag = DVE_MMRCN_north_deal } }
+		ai_chance = {
+			base = 40
+			modifier = { add = 100 is_historical_focus_on = yes }
+		}
+		DVE_MMRCN_north_deal_effect = yes
+		PRC = { country_event = { id = dve_mmrcn.3 hours = 12 } }
+		news_event = { id = dve_mmrcn.6 hours = 12 }
+	}
+	# Full truce on the current front line
+	option = {
+		name = dve_mmrcn.2.b
+		trigger = {
+			has_war_with = BRM
+			is_in_faction = no
+			BRM = { is_in_faction = no }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { add = 30 has_idea = DVE_MMRCN_yunnan_blockade }
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		DVE_MMRCN_full_truce_effect = yes
+		PRC = { country_event = { id = dve_mmrcn.4 hours = 12 } }
+		news_event = { id = dve_mmrcn.6 hours = 12 }
+	}
+	# Refuse
+	option = {
+		name = dve_mmrcn.2.c
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 is_historical_focus_on = yes NOT = { has_country_flag = DVE_MMRCN_north_deal } }
+		}
+		add_war_support = 0.02
+		add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_talks_snubbed }
+		PRC = { country_event = { id = dve_mmrcn.5 hours = 12 } }
+	}
+}
+
+# PRC: northern ceasefire signed
+country_event = {
+	id = dve_mmrcn.3
+	title = dve_mmrcn.3.t
+	desc = dve_mmrcn.3.d
+	is_triggered_only = yes
+	option = {
+		name = dve_mmrcn.3.a
+		add_political_power = 30
+	}
+}
+
+# PRC: full truce signed
+country_event = {
+	id = dve_mmrcn.4
+	title = dve_mmrcn.4.t
+	desc = dve_mmrcn.4.d
+	is_triggered_only = yes
+	option = {
+		name = dve_mmrcn.4.a
+		add_political_power = 50
+	}
+}
+
+# PRC: the Alliance says no
+country_event = {
+	id = dve_mmrcn.5
+	title = dve_mmrcn.5.t
+	desc = dve_mmrcn.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.5.a
+		trigger = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		ai_chance = { base = 70 }
+		DVE_MMRCN_close_border_effect = yes
+		news_event = { id = dve_mmrcn.50 hours = 6 }
+	}
+	option = {
+		name = dve_mmrcn.5.b
+		ai_chance = { base = 30 }
+		add_political_power = -15
+	}
+}
+
+# World news: Kunming ceasefire
+news_event = {
+	id = dve_mmrcn.6
+	title = dve_mmrcn.6.t
+	desc = dve_mmrcn.6.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.6.a }
+}
+
+# TFA: withdrawal from Lashio
+country_event = {
+	id = dve_mmrcn.7
+	title = dve_mmrcn.7.t
+	desc = dve_mmrcn.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.7.a
+		trigger = { owns_state = 1238 }
+		ai_chance = {
+			base = 60
+			modifier = { add = 100 is_historical_focus_on = yes }
+		}
+		DVE_MMRCN_leave_lashio_effect = yes
+		news_event = { id = dve_mmrcn.8 hours = 12 }
+	}
+	option = {
+		name = dve_mmrcn.7.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_war_support = 0.03
+		add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_talks_snubbed }
+		hidden_effect = { DVE_MMRCN_close_border_effect = yes }
+		custom_effect_tooltip = DVE_MMRCN_gates_shut_tt
+		news_event = { id = dve_mmrcn.50 hours = 24 }
+	}
+}
+
+# World news: the MNDAA leaves Lashio
+news_event = {
+	id = dve_mmrcn.8
+	title = dve_mmrcn.8.t
+	desc = dve_mmrcn.8.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.8.a }
+}
+
+# TFA: the TNLA ceasefire and Mogok
+country_event = {
+	id = dve_mmrcn.9
+	title = dve_mmrcn.9.t
+	desc = dve_mmrcn.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.9.a
+		trigger = { owns_state = 1237 }
+		ai_chance = {
+			base = 60
+			modifier = { add = 100 is_historical_focus_on = yes }
+		}
+		DVE_MMRCN_leave_mogok_effect = yes
+		news_event = { id = dve_mmrcn.10 hours = 12 }
+	}
+	option = {
+		name = dve_mmrcn.9.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_war_support = 0.03
+		add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_talks_snubbed }
+		hidden_effect = { DVE_MMRCN_close_border_effect = yes }
+		custom_effect_tooltip = DVE_MMRCN_gates_shut_tt
+		news_event = { id = dve_mmrcn.50 hours = 24 }
+	}
+}
+
+# World news: the TNLA ceasefire
+news_event = {
+	id = dve_mmrcn.10
+	title = dve_mmrcn.10.t
+	desc = dve_mmrcn.10.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.10.a }
+}
+
+# PRC: Naypyidaw turns the talks down
+country_event = {
+	id = dve_mmrcn.11
+	title = dve_mmrcn.11.t
+	desc = dve_mmrcn.11.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.11.a
+		ai_chance = { base = 80 }
+		add_political_power = -10
+	}
+	option = {
+		name = dve_mmrcn.11.b
+		trigger = { has_global_flag = DVE_MMR_yunnan_closed }
+		ai_chance = { base = 20 }
+		DVE_MMRCN_open_border_effect = yes
+		news_event = { id = dve_mmrcn.51 hours = 6 }
+	}
+}
+
+# TFA: the full truce has run out
+country_event = {
+	id = dve_mmrcn.12
+	title = dve_mmrcn.12.t
+	desc = dve_mmrcn.12.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.12.a
+		trigger = { NOT = { has_truce_with = BRM } }
+		ai_chance = { base = 70 }
+		DVE_MMRCN_resume_war_effect = yes
+	}
+	option = {
+		name = dve_mmrcn.12.b
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+	}
+}
+
+# PRC: the junta asks for talks
+country_event = {
+	id = dve_mmrcn.13
+	title = dve_mmrcn.13.t
+	desc = dve_mmrcn.13.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.13.a
+		trigger = {
+			country_exists = TFA
+			TFA = { has_war_with = BRM }
+		}
+		ai_chance = { base = 85 }
+		add_political_power = -15
+		BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_kunming_mediation } }
+		TFA = { country_event = { id = dve_mmrcn.2 hours = 24 } }
+	}
+	option = {
+		name = dve_mmrcn.13.b
+		ai_chance = { base = 15 }
+		BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_talks_snubbed } }
+	}
+}
+
+# ---------------- The Wa ----------------
+
+# UWS: Beijing wants the weapon sales to stop
+country_event = {
+	id = dve_mmrcn.20
+	title = dve_mmrcn.20.t
+	desc = dve_mmrcn.20.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.20.a
+		ai_chance = {
+			base = 60
+			modifier = { add = 200 is_historical_focus_on = yes }
+		}
+		set_global_flag = DVE_MMRCN_wa_arms_halted
+		if = {
+			limit = { has_idea = DVE_UWS_arms_broker }
+			remove_ideas = DVE_UWS_arms_broker
+		}
+		add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_kunming_mediation }
+		PRC = { country_event = { id = dve_mmrcn.21 hours = 12 } }
+		news_event = { id = dve_mmrcn.23 hours = 12 }
+	}
+	option = {
+		name = dve_mmrcn.20.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		add_war_support = 0.02
+		PRC = { country_event = { id = dve_mmrcn.22 hours = 12 } }
+	}
+}
+
+# PRC: the Wa comply
+country_event = {
+	id = dve_mmrcn.21
+	title = dve_mmrcn.21.t
+	desc = dve_mmrcn.21.d
+	is_triggered_only = yes
+	option = {
+		name = dve_mmrcn.21.a
+		add_political_power = 30
+		if = {
+			limit = { country_exists = BRM }
+			BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_kunming_mediation } }
+		}
+	}
+}
+
+# PRC: the Wa refuse
+country_event = {
+	id = dve_mmrcn.22
+	title = dve_mmrcn.22.t
+	desc = dve_mmrcn.22.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.22.a
+		ai_chance = { base = 70 }
+		if = {
+			limit = { country_exists = UWS }
+			UWS = {
+				if = {
+					limit = { NOT = { has_idea = DVE_MMRCN_yunnan_blockade } }
+					add_timed_idea = { idea = DVE_MMRCN_yunnan_blockade days = 180 }
+				}
+			}
+		}
+	}
+	option = {
+		name = dve_mmrcn.22.b
+		ai_chance = { base = 30 }
+		add_political_power = -25
+	}
+}
+
+# World news: the Wa end weapon support
+news_event = {
+	id = dve_mmrcn.23
+	title = dve_mmrcn.23.t
+	desc = dve_mmrcn.23.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.23.a }
+}
+
+# ---------------- Heavy rare earths ----------------
+
+# PRC: the triangle is breaking
+country_event = {
+	id = dve_mmrcn.30
+	title = dve_mmrcn.30.t
+	desc = dve_mmrcn.30.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.30.a
+		ai_chance = { base = 70 }
+		add_political_power = -40
+		add_to_variable = { global.DVE_MMRCN_tension = -30 }
+		DVE_MMRCN_clamp_tension_effect = yes
+	}
+	option = {
+		name = dve_mmrcn.30.b
+		trigger = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		DVE_MMRCN_close_border_effect = yes
+		news_event = { id = dve_mmrcn.50 hours = 6 }
+	}
+	option = {
+		name = dve_mmrcn.30.c
+		ai_chance = { base = 10 }
+		add_to_variable = { global.DVE_MMRCN_tension = 10 }
+		DVE_MMRCN_clamp_tension_effect = yes
+	}
+}
+
+# PRC: a quarter without shipments
+country_event = {
+	id = dve_mmrcn.31
+	title = dve_mmrcn.31.t
+	desc = dve_mmrcn.31.d
+	is_triggered_only = yes
+	option = { name = dve_mmrcn.31.a }
+}
+
+# ---------------- Corridor ----------------
+
+# PRC: Kyaukphyu is no longer in the junta's hands
+country_event = {
+	id = dve_mmrcn.40
+	title = dve_mmrcn.40.t
+	desc = dve_mmrcn.40.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.40.a
+		trigger = { has_equipment = { infantry_equipment > 1999 } }
+		ai_chance = { base = 60 }
+		send_equipment = { target = BRM type = infantry_equipment amount = 2000 }
+	}
+	option = {
+		name = dve_mmrcn.40.b
+		trigger = { has_global_flag = DVE_MMR_yunnan_closed }
+		ai_chance = { base = 20 }
+		DVE_MMRCN_open_border_effect = yes
+		BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_talks_snubbed } }
+		news_event = { id = dve_mmrcn.51 hours = 6 }
+	}
+	option = {
+		name = dve_mmrcn.40.c
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		if = {
+			limit = {
+				country_exists = TFA
+				TFA = { controls_state = 1243 }
+			}
+			TFA = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_kunming_mediation } }
+		}
+	}
+}
+
+# ---------------- The border ----------------
+
+# World news: gates shut
+news_event = {
+	id = dve_mmrcn.50
+	title = dve_mmrcn.50.t
+	desc = dve_mmrcn.50.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.50.a }
+}
+
+# World news: gates reopened
+news_event = {
+	id = dve_mmrcn.51
+	title = dve_mmrcn.51.t
+	desc = dve_mmrcn.51.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.51.a }
+}
+
+# KIA: the levy at the reopened gates
+country_event = {
+	id = dve_mmrcn.52
+	title = dve_mmrcn.52.t
+	desc = dve_mmrcn.52.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_mmrcn.52.a
+		ai_chance = {
+			base = 70
+			modifier = { add = 100 is_historical_focus_on = yes }
+		}
+		add_political_power = 25
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 }
+		add_to_variable = { global.DVE_MMRCN_tension = 10 }
+		DVE_MMRCN_clamp_tension_effect = yes
+	}
+	option = {
+		name = dve_mmrcn.52.b
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		PRC = { add_opinion_modifier = { target = KIA modifier = DVE_MMRCN_royalty_settlement } }
+		add_to_variable = { global.DVE_MMRCN_tension = -10 }
+		DVE_MMRCN_clamp_tension_effect = yes
+	}
+}
+
+# World news: the corridor opens
+news_event = {
+	id = dve_mmrcn.60
+	title = dve_mmrcn.60.t
+	desc = dve_mmrcn.60.d
+	picture = GFX_news_event_DVE_generic
+	is_triggered_only = yes
+	major = yes
+	option = { name = dve_mmrcn.60.a }
+}
