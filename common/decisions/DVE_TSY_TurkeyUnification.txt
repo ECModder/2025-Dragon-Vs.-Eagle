@@ -1,0 +1,32 @@
+TSY_turkey_category = {
+	TSY_tur_unite = {
+		icon = GFX_decision_generic_diplomacy
+		allowed = { original_tag = TSY }
+		cost = 0
+		fire_only_once = yes
+		visible = {
+			ISS = { exists = no }
+			SYA = { exists = no }
+			SYR = { exists = no }
+			ROJ = { exists = no }
+			DRZ = { exists = no }
+		}
+		available = {
+			TUR = { exists = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = TSY_turkey_unification_tt
+			hidden_effect = {
+				TUR = {
+					annex_country = {
+						target = TSY
+					}
+				}
+				tag = TUR
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

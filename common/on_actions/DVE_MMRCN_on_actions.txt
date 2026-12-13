@@ -1,0 +1,19 @@
+# China policy towards Myanmar: set up on China's first day, then checked daily.
+
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = DVE_MMRCN_initialised }
+					country_exists = BRM
+				}
+				DVE_MMRCN_init_effect = yes
+			}
+			if = {
+				limit = { has_global_flag = DVE_MMRCN_initialised }
+				DVE_MMRCN_daily_effect = yes
+			}
+		}
+	}
+}

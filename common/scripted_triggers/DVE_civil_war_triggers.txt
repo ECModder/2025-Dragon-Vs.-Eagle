@@ -2,12 +2,12 @@
 # CHI is left out of the Chinese group on purpose: it isn't a party
 # to that civil war, and PRC vs CHI must stay a normal war.
 
-DVE_cw_italy = { OR = { tag = ITA tag = INT tag = SRI tag = RSI tag = LOM tag = TYR } }
+DVE_cw_italy = { OR = { tag = ITA tag = INT tag = SRI tag = RSI tag = LOM tag = TYR tag = IRC } }
 DVE_cw_france = { OR = { tag = FRA tag = FSR tag = CMU tag = FRS tag = MOF tag = BRY tag = VAF tag = ANF tag = FAC tag = COR tag = CTL } }
 DVE_cw_china = { OR = { tag = PRC tag = CCR tag = CSR tag = PXA tag = SIK tag = PTA tag = TIB } }
 DVE_cw_russia = { OR = { tag = RUS tag = SOV tag = RUR tag = NRE } }
 DVE_cw_yemen = { OR = { tag = YEM tag = HOU tag = YNR tag = YST } }
-DVE_cw_spain = { OR = { tag = SPR tag = SPA } }
+DVE_cw_spain = { OR = { tag = SPR tag = SPA tag = CAT tag = GLC tag = USR tag = FAT tag = ETA tag = SPF } }
 DVE_cw_germany = { OR = { tag = GER tag = GDR } }
 DVE_cw_britain = { OR = { tag = ENG tag = SRB } }
 DVE_cw_poland = { OR = { tag = POL tag = PPR } }
@@ -16,6 +16,8 @@ DVE_cw_portugal = { OR = { tag = POR tag = PRS } }
 DVE_cw_scandinavia = { OR = { tag = SWE tag = NOR tag = DEN tag = SSR } }
 DVE_cw_yugoslavia = { OR = { tag = SER tag = BOS tag = CRO tag = MAC tag = MNT tag = SLV tag = YUG } }
 DVE_cw_syria = { OR = { tag = SYR tag = SYA tag = TSY tag = DRZ tag = ISS } }
+DVE_cw_lebanon = { OR = { tag = LEB tag = HSC tag = HZB tag = BEZ tag = DUZ } }
+DVE_cw_myanmar = { OR = { tag = BRM tag = NUG tag = PDF tag = KIA tag = TFA tag = UWS } }
 
 # Peace conference only: use at the top of a peace action's enable
 # block, where FROM = taker and FROM.FROM = giver.
@@ -36,6 +38,8 @@ DVE_pc_taker_and_giver_same_civil_war = {
 		AND = { FROM = { DVE_cw_greece = yes } FROM.FROM = { DVE_cw_greece = yes } }
 		AND = { FROM = { DVE_cw_portugal = yes } FROM.FROM = { DVE_cw_portugal = yes } }
 		AND = { FROM = { DVE_cw_syria = yes } FROM.FROM = { DVE_cw_syria = yes } }
+		AND = { FROM = { DVE_cw_lebanon = yes } FROM.FROM = { DVE_cw_lebanon = yes } }
+		AND = { FROM = { DVE_cw_myanmar = yes } FROM.FROM = { DVE_cw_myanmar = yes } }
 		AND = {
 			FROM = { DVE_cw_scandinavia = yes }
 			FROM.FROM = { DVE_cw_scandinavia = yes }

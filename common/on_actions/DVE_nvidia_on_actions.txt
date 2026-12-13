@@ -1,0 +1,42 @@
+# DvE - schedules the Nvidia / Megaspeed chain (events/DVE_nvidia.txt). Checked every day from the USA;
+# each step has a date window and a one-time global flag, later steps need the earlier ones.
+on_actions = {
+	on_daily_USA = {
+		effect = {
+			# 2026.10.14: the Megaspeed inquiry (USA and China)
+			if = {
+				limit = {
+					date > 2026.10.13
+					date < 2026.12.15
+					NOT = { has_global_flag = dve_nvidia_1_fired }
+				}
+				set_global_flag = dve_nvidia_1_fired
+				country_event = { id = dve_nvidia.1 hours = 12 }
+				if = { limit = { country_exists = PRC } PRC = { country_event = { id = dve_nvidia.2 hours = 12 } } }
+			}
+			# 2026.11.12: Huang resigns
+			if = {
+				limit = {
+					date > 2026.11.11
+					date < 2027.1.15
+					has_global_flag = dve_nvidia_1_fired
+					NOT = { has_global_flag = dve_nvidia_3_fired }
+				}
+				set_global_flag = dve_nvidia_3_fired
+				country_event = { id = dve_nvidia.3 hours = 12 }
+			}
+			# 2026.11.26: Washington reacts, China's supply network is cut
+			if = {
+				limit = {
+					date > 2026.11.25
+					date < 2027.2.1
+					has_global_flag = dve_nvidia_3_fired
+					NOT = { has_global_flag = dve_nvidia_4_fired }
+				}
+				set_global_flag = dve_nvidia_4_fired
+				country_event = { id = dve_nvidia.4 hours = 12 }
+				if = { limit = { country_exists = PRC } PRC = { country_event = { id = dve_nvidia.5 hours = 12 } } }
+			}
+		}
+	}
+}

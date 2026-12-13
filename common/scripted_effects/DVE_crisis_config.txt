@@ -1,0 +1,172 @@
+# ============================================================
+#   DvE - EUROPEAN CRISIS: THE ONLY FILE WITH KNOBS
+#
+#   Dates, thresholds, pacing and the country table all live here.
+#   The weekly director re-runs this effect every week, so an edit
+#   shows up in a running game after reloading the mod files.
+#   Engine: DVE_crisis_effects.txt. Notes: Claude Temp/europe_crisis.
+#
+#   Dates: set cfg_y / cfg_m / cfg_d, call DVE_crisis_set_date_effect,
+#   copy global.DVE_crisis_d_tmp (days since 2025.1.1). Offsets are days
+#   after Phase 0.
+#
+#   PHASES
+#     0  Hormuz oil shock, news to everyone
+#     1  every table country gets the instability meter
+#     2  EU declares the state of siege
+#     3  first wave: fringe groups revolt, DMZs
+#     4  second wave: radicals take power, civil war
+#     5  cascade: big countries first, small ones later
+#   The three feeds (oil, migration, ReArm) raise the meter weekly.
+# ============================================================
+
+DVE_crisis_config_effect = {
+
+	# ----------------------------------------------------------
+	#   1) DATES
+	# ----------------------------------------------------------
+	# Phase 0 starts on this date...
+	set_temp_variable = { cfg_y = 2026 } set_temp_variable = { cfg_m = 3 } set_temp_variable = { cfg_d = 1 }
+	DVE_crisis_set_date_effect = yes
+	set_variable = { global.DVE_crisis_d_p0 = global.DVE_crisis_d_tmp }
+	# ...but only after the Ukraine war is over plus this delay (days).
+	# 1 = wait for the Ukraine war, 0 = fixed date only.
+	set_variable = { global.DVE_crisis_c_ukr_wait = 1 }
+	set_variable = { global.DVE_crisis_c_ukr_delay = 150 }
+	# If the Ukraine war never ends, Phase 0 starts anyway on this date.
+	set_temp_variable = { cfg_y = 2026 } set_temp_variable = { cfg_m = 9 } set_temp_variable = { cfg_d = 1 }
+	DVE_crisis_set_date_effect = yes
+	set_variable = { global.DVE_crisis_d_p0_late = global.DVE_crisis_d_tmp }
+
+	# Phase 1 (meter on) starts this many days after Phase 0.
+	set_variable = { global.DVE_crisis_c_p1_after = 45 }
+
+	# Hormuz oil crisis: level 1 at Phase 0, then
+	set_variable = { global.DVE_crisis_c_oil2_after = 100 }    # blackouts
+	set_variable = { global.DVE_crisis_c_oil3_after = 230 }    # peak, rationing
+	# Migration crisis levels 1..3
+	set_variable = { global.DVE_crisis_c_mig1_after = 60 }
+	set_variable = { global.DVE_crisis_c_mig2_after = 170 }
+	set_variable = { global.DVE_crisis_c_mig3_after = 290 }
+	# ReArm Europe levels 1..3 (announced, funded, war economy)
+	set_variable = { global.DVE_crisis_c_rearm1_after = 30 }
+	set_variable = { global.DVE_crisis_c_rearm2_after = 130 }
+	set_variable = { global.DVE_crisis_c_rearm3_after = 250 }
+
+	# ----------------------------------------------------------
+	#   2) INSTABILITY METER (0-100) AND ITS LEVELS
+	# ----------------------------------------------------------
+	set_variable = { global.DVE_crisis_c_t1 = 15 }   # level 1: unrest
+	set_variable = { global.DVE_crisis_c_t2 = 35 }   # level 2: radicalisation
+	set_variable = { global.DVE_crisis_c_t3 = 60 }   # level 3: first wave
+	set_variable = { global.DVE_crisis_c_t4 = 85 }   # level 4: second wave
+	set_variable = { global.DVE_crisis_c_start = 10 }       # meter at Phase 1
+
+	# Weekly growth: base + oil + migration + ReArm + siege + low stability
+	set_variable = { global.DVE_crisis_c_base = 0.60 }
+	set_variable = { global.DVE_crisis_c_oil_k = 0.15 }     # x oil level x exposure
+	set_variable = { global.DVE_crisis_c_mig_k = 0.10 }     # x migration level x exposure
+	set_variable = { global.DVE_crisis_c_rearm_k = 0.08 }   # x ReArm level x exposure (members that joined)
+	set_variable = { global.DVE_crisis_c_siege_k = 0.80 }   # siege fatigue, stage 3 (half in stage 2)
+	set_variable = { global.DVE_crisis_c_lowstab = 0.30 }   # stability under 50%
+	set_variable = { global.DVE_crisis_c_relief_neg = -0.60 }       # per active relief decision, weekly (negative)
+	set_variable = { global.DVE_crisis_c_rearm_relief_neg = -0.25 } # army on the streets, ReArm members (negative)
+	set_variable = { global.DVE_crisis_c_fallen_k = 0.05 }          # weekly, per country already fallen
+
+	# ----------------------------------------------------------
+	#   3) STATE OF SIEGE
+	# ----------------------------------------------------------
+	# Declared when this many countries reach level 2...
+	set_variable = { global.DVE_crisis_c_siege_min = 4 }
+	# ...or this many days after Phase 1, whichever comes first.
+	set_variable = { global.DVE_crisis_c_siege_latest = 130 }
+	# Weeks of the bonus stage, then the neutral stage; stage 3 never ends.
+	set_variable = { global.DVE_crisis_c_siege2_weeks = 8 }
+	set_variable = { global.DVE_crisis_c_siege3_weeks = 18 }
+
+	# ----------------------------------------------------------
+	#   4) FIRST WAVE (extremists, DMZs)
+	# ----------------------------------------------------------
+	set_variable = { global.DVE_crisis_c_w1_gap = 14 }      # days between the three events
+	set_variable = { global.DVE_crisis_c_w1_hit = 6 }       # meter added by each event
+	set_variable = { global.DVE_crisis_c_w1_contain = 25 }  # meter below T3 minus this = contained
+	set_variable = { global.DVE_crisis_c_w2_wait = 7 }     # days from the wave-1 end to the second wave
+
+	# ----------------------------------------------------------
+	#   5) CASCADE: big first, small later
+	# ----------------------------------------------------------
+	# Tier 1 can fall as soon as it is ready. Tier 2 waits until this many
+	# tier-1 countries have fallen, or this many days after the first fall.
+	set_variable = { global.DVE_crisis_c_gate2_count = 2 }
+	set_variable = { global.DVE_crisis_c_gate2_days = 75 }
+	# Tier 3 waits for this many falls in all, or these days after the first.
+	set_variable = { global.DVE_crisis_c_gate3_count = 7 }
+	set_variable = { global.DVE_crisis_c_gate3_days = 150 }
+	# Minimum days between two collapses; the weekly step makes it 2 weeks
+	# at 13 (they never pile up on one day).
+	set_variable = { global.DVE_crisis_c_spacing = 13 }
+	# Meter added to every country still standing when one falls.
+	set_variable = { global.DVE_crisis_c_cont_t1 = 8 }
+	set_variable = { global.DVE_crisis_c_cont_t2 = 4 }
+	set_variable = { global.DVE_crisis_c_cont_t3 = 2 }
+	# Extra for the neighbours of the fallen country.
+	set_variable = { global.DVE_crisis_c_cont_nb = 6 }
+
+	# ----------------------------------------------------------
+	#   6) COUNTRY TABLE
+	#   One line per country, written out (no parameters):
+	#   DVE_crisis_tier       1 big, 2 medium, 3 small, 0 world (oil shock only)
+	#   DVE_crisis_exp_oil / _mig / _rearm   exposure 0..3
+	#   DVE_crisis_flavor     0 left radicals, 1 right radicals, 2 both
+	#   Second-wave method per tag: DVE_crisis_collapse_effect.
+	# ----------------------------------------------------------
+	# --- tier 1 ---
+	if = { limit = { country_exists = GER } GER = { set_variable = { DVE_crisis_tier = 1 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = FRA } FRA = { set_variable = { DVE_crisis_tier = 1 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = ITA } ITA = { set_variable = { DVE_crisis_tier = 1 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 3 } set_variable = { DVE_crisis_exp_rearm = 3 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = SPR } SPR = { set_variable = { DVE_crisis_tier = 1 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 3 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = ENG } ENG = { set_variable = { DVE_crisis_tier = 1 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 3 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = POL } POL = { set_variable = { DVE_crisis_tier = 1 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	# --- tier 2 ---
+	if = { limit = { country_exists = ROM } ROM = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = GRE } GRE = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 3 } set_variable = { DVE_crisis_exp_rearm = 3 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = POR } POR = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = HOL } HOL = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = BEL } BEL = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = CZE } CZE = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = HUN } HUN = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = AUS } AUS = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = BUL } BUL = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 2 } } }
+	# Scandinavia falls as one block (SWE, NOR, DEN), the Balkans as another.
+	if = { limit = { country_exists = SWE } SWE = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = NOR } NOR = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 0 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = DEN } DEN = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = SER } SER = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = CRO } CRO = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = BOS } BOS = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = SLV } SLV = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = MAC } MAC = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 2 } set_variable = { DVE_crisis_exp_rearm = 3 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = MNT } MNT = { set_variable = { DVE_crisis_tier = 2 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 0 } } }
+	# --- tier 3 ---
+	if = { limit = { country_exists = FIN } FIN = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = SLO } SLO = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = IRE } IRE = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 1 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = LIT } LIT = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = LAT } LAT = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = EST } EST = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = SWI } SWI = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 1 } } }
+	if = { limit = { country_exists = ICE } ICE = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = CYP } CYP = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 3 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = MLT } MLT = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 3 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = LUX } LUX = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } } }
+	if = { limit = { country_exists = ALB } ALB = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 3 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 0 } } }
+	if = { limit = { country_exists = KOS } KOS = { set_variable = { DVE_crisis_tier = 3 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 1 } set_variable = { DVE_crisis_exp_rearm = 2 } set_variable = { DVE_crisis_flavor = 1 } } }
+	# --- world: oil shock only, no instability chain ---
+	if = { limit = { country_exists = JAP } JAP = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+	if = { limit = { country_exists = KOR } KOR = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+	if = { limit = { country_exists = CAN } CAN = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 1 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+	if = { limit = { country_exists = AST } AST = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+	if = { limit = { country_exists = TUR } TUR = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+	if = { limit = { country_exists = BRA } BRA = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 2 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+	if = { limit = { country_exists = SAF } SAF = { set_variable = { DVE_crisis_tier = 0 } set_variable = { DVE_crisis_exp_oil = 3 } set_variable = { DVE_crisis_exp_mig = 0 } set_variable = { DVE_crisis_exp_rearm = 0 } set_variable = { DVE_crisis_flavor = 2 } set_country_flag = DVE_crisis_world } }
+}

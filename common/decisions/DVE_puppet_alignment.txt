@@ -1,23 +1,21 @@
 # ============================================================
-#   DvE - allineamento dei satelliti
+#   DvE - satellite alignment
 #
-#   Quando l'Italia o l'Unione Sovietica governano con una delle
-#   quattro ideologie socialiste, impongono ai propri satelliti lo
-#   STESSO partito e lo stesso organo dirigente che hanno in patria.
+#   When Italy or the Soviet Union rule under one of the
+#   four socialist ideologies, they impose on their own satellites the
+#   SAME party and the same governing body they have at home.
 #
-#   PERCHE' QUATTRO E NON DUE
-#   La prima versione copriva solo vanguard_socialism e
-#   revolutionary_socialism. Ma l'albero italiano puo' portare al
-#   potere anche totalitarian_socialism e authoritarian_socialism,
-#   e in quei due casi non compariva nessuna decisione: il menu
-#   c'era ed era vuoto. Ora c'e' una decisione per ciascuna delle
-#   quattro, per entrambi i padroni.
+#   WHY FOUR AND NOT TWO
+#   The first version covered only vanguard_socialism and
+#   revolutionary_socialism. But the Italian tree can lead to
+#   power also totalitarian_socialism and authoritarian_socialism,
+#   and in those two cases no decision appeared: the menu
+#   was there and was empty. Now there is a decision for each of the
+#   four, for both masters.
 #
-#   NOTA SUL TARGETING
-#   Nessun target_array: la decisione agisce su TUTTI i satelliti
-#   in un colpo solo, puppet formali e membri di fazione insieme.
-#   Con il targeting la lista restava vuota nei casi misti e
-#   spariva l'intera categoria.
+#   NOTE ON TARGETING !!!!!!!
+#   No target_array: the decision acts on ALL satellites
+#   at once, formal puppets and faction members together.
 # ============================================================
 
 DVE_puppet_alignment_category = {
@@ -57,6 +55,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = totalitarian_socialism }
 				}
 				set_party_name = { ideology = totalitarian_socialism name = "PdRC, PCI" long_name = "Partito della Rifondazione Comunista, nPCI" }
+				set_variable = { DVE_pnv_totalitarian_socialism = 1 } # panel name
 				create_country_leader = {
 					name = "Central Committee"
 					desc = "POLITICS_LEADER_DESC"
@@ -111,6 +110,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = authoritarian_socialism }
 				}
 				set_party_name = { ideology = authoritarian_socialism name = "CR OSA, PaP" long_name = "Potere al Popolo, Cambiare Rotta OSA" }
+				set_variable = { DVE_pnv_authoritarian_socialism = 2 } # panel name
 				create_country_leader = {
 					name = "Council of People's Commissars"
 					desc = "POLITICS_LEADER_DESC"
@@ -165,6 +165,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = vanguard_socialism }
 				}
 				set_party_name = { ideology = vanguard_socialism name = "Lotta Comunista" long_name = "Lotta Comunista (Internationalism)" }
+				set_variable = { DVE_pnv_vanguard_socialism = 3 } # panel name
 				create_country_leader = {
 					name = "Workers' Councils"
 					desc = "POLITICS_LEADER_DESC"
@@ -219,6 +220,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = revolutionary_socialism }
 				}
 				set_party_name = { ideology = revolutionary_socialism name = "PCR" long_name = "Partito Comunista Rivoluzionario" }
+				set_variable = { DVE_pnv_revolutionary_socialism = 4 } # panel name
 				create_country_leader = {
 					name = "Central Councils"
 					desc = "POLITICS_LEADER_DESC"
@@ -274,6 +276,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = totalitarian_socialism }
 				}
 				set_party_name = { ideology = totalitarian_socialism name = "KPSU" long_name = "Communist Party of the Soviet Union" }
+				set_variable = { DVE_pnv_totalitarian_socialism = 5 } # panel name
 				create_country_leader = {
 					name = "Central Committee"
 					desc = "POLITICS_LEADER_DESC"
@@ -328,6 +331,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = authoritarian_socialism }
 				}
 				set_party_name = { ideology = authoritarian_socialism name = "Politburo" long_name = "Council of People's Commissars" }
+				set_variable = { DVE_pnv_authoritarian_socialism = 6 } # panel name
 				create_country_leader = {
 					name = "Council of People's Commissars"
 					desc = "POLITICS_LEADER_DESC"
@@ -382,6 +386,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = vanguard_socialism }
 				}
 				set_party_name = { ideology = vanguard_socialism name = "IPKB(b)" long_name = "Internatsionalistskaya partiya Kommunisticheskaya bor'ba (b)" }
+				set_variable = { DVE_pnv_vanguard_socialism = 7 } # panel name
 				create_country_leader = {
 					name = "Workers' Councils"
 					desc = "POLITICS_LEADER_DESC"
@@ -436,6 +441,7 @@ DVE_puppet_alignment_category = {
 					NOT = { has_government = revolutionary_socialism }
 				}
 				set_party_name = { ideology = revolutionary_socialism name = "RCP" long_name = "Revolutionary Communist Party" }
+				set_variable = { DVE_pnv_revolutionary_socialism = 8 } # panel name
 				create_country_leader = {
 					name = "Central Councils"
 					desc = "POLITICS_LEADER_DESC"

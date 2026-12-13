@@ -1,0 +1,260 @@
+add_namespace = dve_engel
+
+# ============================================================
+#   DvE - ENGLISH REPUBLIC: THE CONSTITUENT ELECTIONS
+#   A week of events started by the focus ENG_rep_constituent_elections
+#   (like the SOV political congress): three rounds in which the
+#   player backs one of four parties (CPB, CWO, RCP, SPB), then the
+#   count (dve_engel.4). If the RCP wins, its congress (dve_engel.5)
+#   can give the party to Internationalism or to Labour Left, only if
+#   the player backed the RCP in at least two rounds (ENG_rcp_influence).
+#   ROOT = ENG.
+# ============================================================
+
+country_event = {
+	id = dve_engel.1
+	title = dve_engel.1.t
+	desc = dve_engel.1.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	option = {
+		name = dve_engel.1.opt_a
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.06 }
+		country_event = { id = dve_engel.2 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.1.opt_b
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.06 }
+		country_event = { id = dve_engel.2 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.1.opt_c
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.06 }
+		add_to_variable = { ENG_rcp_influence = 1 }
+		country_event = { id = dve_engel.2 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.1.opt_d
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = progressive popularity = 0.06 }
+		country_event = { id = dve_engel.2 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.1.opt_e
+		ai_chance = { factor = 10 }
+		country_event = { id = dve_engel.2 days = 2 }
+	}
+}
+
+country_event = {
+	id = dve_engel.2
+	title = dve_engel.2.t
+	desc = dve_engel.2.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	# The other parties campaign too: one of them gains a little.
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				22 = { add_popularity = { ideology = totalitarian_socialism popularity = 0.03 } }
+				22 = { add_popularity = { ideology = authoritarian_socialism popularity = 0.03 } }
+				22 = { add_popularity = { ideology = revolutionary_socialism popularity = 0.03 } }
+				22 = { add_popularity = { ideology = progressive popularity = 0.03 } }
+				12 = { }
+			}
+		}
+	}
+
+	option = {
+		name = dve_engel.2.opt_a
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.05 }
+		country_event = { id = dve_engel.3 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.2.opt_b
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.05 }
+		country_event = { id = dve_engel.3 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.2.opt_c
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.05 }
+		add_to_variable = { ENG_rcp_influence = 1 }
+		country_event = { id = dve_engel.3 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.2.opt_d
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = progressive popularity = 0.05 }
+		country_event = { id = dve_engel.3 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.2.opt_e
+		ai_chance = { factor = 10 }
+		country_event = { id = dve_engel.3 days = 2 }
+	}
+}
+
+country_event = {
+	id = dve_engel.3
+	title = dve_engel.3.t
+	desc = dve_engel.3.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	# The other parties campaign too: one of them gains a little.
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				22 = { add_popularity = { ideology = totalitarian_socialism popularity = 0.03 } }
+				22 = { add_popularity = { ideology = authoritarian_socialism popularity = 0.03 } }
+				22 = { add_popularity = { ideology = revolutionary_socialism popularity = 0.03 } }
+				22 = { add_popularity = { ideology = progressive popularity = 0.03 } }
+				12 = { }
+			}
+		}
+	}
+
+	option = {
+		name = dve_engel.3.opt_a
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.04 }
+		country_event = { id = dve_engel.4 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.3.opt_b
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.04 }
+		country_event = { id = dve_engel.4 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.3.opt_c
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.04 }
+		add_to_variable = { ENG_rcp_influence = 1 }
+		country_event = { id = dve_engel.4 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.3.opt_d
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = progressive popularity = 0.04 }
+		country_event = { id = dve_engel.4 days = 2 }
+	}
+
+	option = {
+		name = dve_engel.3.opt_e
+		ai_chance = { factor = 10 }
+		country_event = { id = dve_engel.4 days = 2 }
+	}
+}
+
+country_event = {
+	id = dve_engel.4
+	title = dve_engel.4.t
+	desc = {
+		text = dve_engel.4.d_cpb
+		trigger = { has_country_flag = ENG_won_cpb }
+	}
+	desc = {
+		text = dve_engel.4.d_cwo
+		trigger = { has_country_flag = ENG_won_cwo }
+	}
+	desc = {
+		text = dve_engel.4.d_rcp
+		trigger = { has_country_flag = ENG_won_rcp }
+	}
+	desc = {
+		text = dve_engel.4.d_spb
+		trigger = { has_country_flag = ENG_won_spb }
+	}
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			ENG_election_tally_effect = yes
+			ENG_election_apply_winner_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_engel.4.opt_a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { has_country_flag = ENG_won_cpb }
+			complete_national_focus = ENG_rep_gov_cpb
+		}
+		if = {
+			limit = { has_country_flag = ENG_won_cwo }
+			complete_national_focus = ENG_rep_gov_cwo
+		}
+		if = {
+			limit = { has_country_flag = ENG_won_spb }
+			complete_national_focus = ENG_rep_gov_spb
+		}
+		# The RCP won: its congress follows.
+		if = {
+			limit = { has_country_flag = ENG_won_rcp }
+			country_event = { id = dve_engel.5 days = 3 }
+		}
+	}
+}
+
+# The RCP won: who really leads it?
+country_event = {
+	id = dve_engel.5
+	title = dve_engel.5.t
+	desc = dve_engel.5.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	option = {
+		name = dve_engel.5.opt_a
+		ai_chance = { factor = 60 }
+		ENG_election_apply_rcp_effect = yes
+		complete_national_focus = ENG_rep_gov_rcp
+	}
+
+	option = {
+		name = dve_engel.5.opt_b
+		trigger = { check_variable = { ENG_rcp_influence > 1 } }
+		ai_chance = { factor = 20 }
+		clr_country_flag = ENG_won_rcp
+		set_country_flag = ENG_won_internationalism
+		ENG_election_apply_internationalism_effect = yes
+		complete_national_focus = ENG_rep_gov_internationalism
+	}
+
+	option = {
+		name = dve_engel.5.opt_c
+		trigger = { check_variable = { ENG_rcp_influence > 1 } }
+		ai_chance = { factor = 20 }
+		clr_country_flag = ENG_won_rcp
+		set_country_flag = ENG_won_labour_left
+		ENG_election_apply_labour_left_effect = yes
+		complete_national_focus = ENG_rep_gov_labour_left
+	}
+}

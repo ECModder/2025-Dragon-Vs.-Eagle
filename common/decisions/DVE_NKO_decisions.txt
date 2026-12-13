@@ -1,0 +1,124 @@
+# North Korea Central Committee decisions: balance shifts, county development, Russian fuel.
+
+DVE_NKO_central_committee_category = {
+
+	DVE_NKO_mobilise_construction = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = NKO }
+		cost = 25
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			add_power_balance_value = { id = DVE_NKO_balance value = -0.10 tooltip_side = DVE_NKO_bop_civil }
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 power_balance_value = { id = DVE_NKO_balance value < -0.3 } }
+		}
+	}
+
+	DVE_NKO_prioritise_the_army = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = NKO }
+		cost = 25
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			add_power_balance_value = { id = DVE_NKO_balance value = 0.10 tooltip_side = DVE_NKO_bop_military }
+			army_experience = 5
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 power_balance_value = { id = DVE_NKO_balance value > 0.3 } }
+		}
+	}
+
+	# County programme: unlocked by the assault brigades focus
+	DVE_NKO_county_pyongan = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = NKO }
+		visible = { has_country_flag = DVE_NKO_county_programme controls_state = 527 }
+		available = { 527 = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } }
+		cost = 50
+		days_remove = 180
+		fire_only_once = yes
+		remove_effect = {
+			527 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_NKO_county_hamgyong = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = NKO }
+		visible = { has_country_flag = DVE_NKO_county_programme controls_state = 1028 }
+		cost = 50
+		days_remove = 180
+		fire_only_once = yes
+		remove_effect = {
+			1028 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_NKO_county_kumgang = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = NKO }
+		visible = { has_country_flag = DVE_NKO_county_programme controls_state = 1048 }
+		cost = 35
+		days_remove = 120
+		fire_only_once = yes
+		remove_effect = {
+			add_stability = 0.03
+			1048 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_NKO_renew_talks_offer = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = NKO }
+		visible = {
+			has_completed_focus = NKO_talks_with_washington
+			NOT = { has_country_flag = DVE_NKO_talks_accepted }
+		}
+		available = { country_exists = USA NOT = { has_war_with = USA } }
+		cost = 50
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = DVE_NKO_talks_offer_tt
+			hidden_effect = {
+				USA = { country_event = { id = dve_nko.20 days = 3 } }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_NKO_russian_fuel = {
+		icon = GFX_decision_oil
+		allowed = { original_tag = NKO }
+		visible = { has_idea = DVE_NKO_russia_partnership }
+		available = {
+			country_exists = RUS
+			NOT = { has_war_with = RUS }
+		}
+		cost = 20
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_fuel = 3000
+			add_resource = { type = oil amount = 4 state = 527 days = 180 }
+		}
+		ai_will_do = { base = 2 }
+	}
+}

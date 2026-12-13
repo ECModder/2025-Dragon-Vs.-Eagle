@@ -1,0 +1,38 @@
+# Schedules the Myanmar resistance and world events from the 2025.01.01 start.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = DVE_MMR_resistance_scheduled } }
+				set_global_flag = DVE_MMR_resistance_scheduled
+
+				if = {
+					limit = { country_exists = NUG }
+					NUG = {
+						set_variable = { DVE_NUG_war_chest = 1 }
+						set_variable = { DVE_NUG_centralisation = 0 }
+						country_event = { id = dve_nug.1 days = 45 }
+						country_event = { id = dve_nug.3 days = 270 }
+						country_event = { id = dve_nug.5 days = 560 }
+					}
+					DVE_MMR_initial_diplomacy_effect = yes
+				}
+
+				PDF = {
+					country_event = { id = dve_nug.2 days = 150 }
+					country_event = { id = dve_nug.4 days = 420 }
+				}
+
+				BAN = {
+					country_event = { id = dve_mmr.1 days = 75 }
+					country_event = { id = dve_mmr.3 days = 250 }
+				}
+				TFA = { country_event = { id = dve_mmr.2 days = 160 } }
+
+				# ICJ judgment: 19 November 2026
+				every_country = { country_event = { id = dve_mmr.100 days = 687 } }
+			}
+		}
+	}
+}

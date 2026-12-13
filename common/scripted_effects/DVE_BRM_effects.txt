@@ -1,0 +1,49 @@
+# Counter-insurgency effects of the Myanmar junta. Both run in BRM scope.
+
+# Western condemnation of attacks on villages
+DVE_BRM_outrage_effect = {
+	if = {
+		limit = { country_exists = USA }
+		USA = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_four_cuts_outrage } }
+	}
+	if = {
+		limit = { country_exists = ENG }
+		ENG = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_four_cuts_outrage } }
+	}
+	if = {
+		limit = { country_exists = FRA }
+		FRA = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_four_cuts_outrage } }
+	}
+	if = {
+		limit = { country_exists = GER }
+		GER = { add_opinion_modifier = { target = BRM modifier = DVE_BRM_four_cuts_outrage } }
+	}
+}
+
+# Cut food, funds, information and recruits to the People's Defence Force
+DVE_BRM_four_cuts_effect = {
+	if = {
+		limit = { country_exists = PDF }
+		PDF = {
+			if = {
+				limit = { NOT = { has_idea = DVE_PDF_four_cuts } }
+				add_timed_idea = { idea = DVE_PDF_four_cuts days = 180 }
+			}
+			if = {
+				limit = { NOT = { has_idea = DVE_PDF_burned_villages } }
+				add_timed_idea = { idea = DVE_PDF_burned_villages days = 90 }
+			}
+			country_event = { id = dve_brm.31 hours = 12 }
+		}
+	}
+	# Damage only where the resistance holds the ground
+	if = {
+		limit = { PDF = { controls_state = 1235 } }
+		1235 = { damage_building = { type = infrastructure damage = 1 } }
+	}
+	if = {
+		limit = { PDF = { controls_state = 1236 } }
+		1236 = { damage_building = { type = infrastructure damage = 1 } }
+	}
+	DVE_BRM_outrage_effect = yes
+}

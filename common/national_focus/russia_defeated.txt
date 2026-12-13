@@ -1,24 +1,24 @@
 # ============================================================
 #   RUSSIAN FEDERATION (RUS) - Post Defeat / White Peace
 #
-#   Secondo albero della Russia, dal concept "Post Defeated Focus".
-#   Si carica al posto di quello iniziale quando la guerra in Ucraina
-#   finisce male: sconfitta o pace bianca. Putin viene assassinato e
-#   si apre la finestra del colpo di stato.
+#   Second tree of Russia, from the "Post Defeated Focus" concept.
+#   It loads in place of the initial one when the war in Ukraine
+#   ends badly: defeat or white peace. Putin is assassinated and
+#   the window for the coup opens.
 #
-#   NON e' l'albero di partenza: va caricato con
+#   This is NOT the starting tree: it is loaded with
 #       load_focus_tree = { tree = russian_defeated_focus keep_completed = no }
-#   dall'evento che chiude la guerra.
+#   by the event that ends the war.
 #
-#   I quattro rami finali sono le quattro fazioni della lore:
-#     A Big Red Tent          -> socialisti      (SOV)
-#     finally, Democracy!     -> democratici     (RUR)
-#     Medvedev, seriously?    -> governo di Mosca(RUS)
-#     Liberty, Patriotism...  -> bianchi/nazbol  (NRE)
-#   Sono mutuamente esclusivi: completarne uno e' il "colpo di stato
-#   pulito" che EVITA la guerra civile. Se il tempo scade senza che
-#   nessuno arrivi in fondo, la guerra civile scoppia - quella parte
-#   va gestita con decisioni ed eventi, non e' in questo file.
+#   The four final branches are the four factions of the lore:
+#     A Big Red Tent          -> socialists      (SOV)
+#     finally, Democracy!     -> democrats       (RUR)
+#     Medvedev, seriously?    -> Moscow government(RUS)
+#     Liberty, Patriotism...  -> whites/nazbol   (NRE)
+#   They are mutually exclusive: completing one is the "clean
+#   coup" that AVOIDS the civil war. If time runs out without
+#   anyone getting to the end, the civil war breaks out - that part
+#   is handled with decisions and events, not in this file.
 # ============================================================
 
 focus_tree = {
@@ -34,7 +34,7 @@ focus_tree = {
 	continuous_focus_position = { x = 600 y = 2500 }
 
 	# ========================================================
-	#   IL VUOTO DOPO LA SCONFITTA
+	#   THE VOID AFTER THE DEFEAT
 	# ========================================================
 	focus = {
 		id = RUS_pd_and_now_what
@@ -67,7 +67,7 @@ focus_tree = {
 		}
 	}
 
-	# --- tenere buoni tutti e tre i pezzi del sistema ----------
+	# --- keep all three pieces of the system in good shape ----------
 	focus = {
 		id = RUS_pd_keep_the_left_quiet
 		icon = GFX_goal_RUS_pd_keep_the_left_quiet
@@ -111,7 +111,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_pd_on_tiptoes }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# qualcuno deve pagare per la disfatta, e non sara' il Cremlino
+			# someone has to pay for the defeat, and it will not be the Kremlin
 			add_political_power = 60
 			add_stability = 0.05
 			army_experience = -20
@@ -169,7 +169,7 @@ focus_tree = {
 		}
 	}
 
-	# --- l'attentato -------------------------------------------
+	# --- the assassination -------------------------------------------
 	focus = {
 		id = RUS_pd_did_they_shoot_him
 		icon = GFX_goal_RUS_pd_did_they_shoot_him
@@ -185,8 +185,8 @@ focus_tree = {
 			add_stability = -0.15
 			add_political_power = 100
 			set_country_flag = RUS_pd_putin_is_dead
-			# Putin non c'e' piu': il potere passa dal cerchio personale
-			# all'apparato, e Medvedev si ritrova presidente.
+			# Putin is no longer there: power passes from the personal circle
+			# to the apparatus, and Medvedev finds himself president.
 			set_politics = {
 				ruling_party = reactionary
 				elections_allowed = no
@@ -214,7 +214,7 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   RAMO 1 - A BIG RED TENT   (socialisti, SOV)
+	#   BRANCH 1 - A BIG RED TENT   (socialists, SOV)
 	# ========================================================
 	focus = {
 		id = RUS_pd_big_red_tent
@@ -309,20 +309,20 @@ focus_tree = {
 		prerequisite = { focus = RUS_pd_a_new_october }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# colpo di stato pulito: la guerra civile e' evitata
+			# clean coup: the civil war is avoided
 			set_politics = { ruling_party = authoritarian_socialism elections_allowed = no }
 			add_popularity = { ideology = authoritarian_socialism popularity = 0.10 }
 			add_stability = 0.10
 			set_country_flag = RUS_pd_clean_coup_done
 			set_country_flag = RUS_pd_coup_de_main_done
-			# Non e' solo un cambio di governo: il paese diventa un altro.
+			# It is not just a change of government: the country becomes another one.
 			custom_effect_tooltip = RUS_pd_become_SOV_tt
 			RUS_pd_become_SOV_effect = yes
 		}
 	}
 
 	# ========================================================
-	#   RAMO 2 - FINALLY, DEMOCRACY!   (democratici, RUR)
+	#   BRANCH 2 - FINALLY, DEMOCRACY!   (democrats, RUR)
 	# ========================================================
 	focus = {
 		id = RUS_pd_finally_democracy
@@ -422,14 +422,14 @@ focus_tree = {
 			add_stability = 0.05
 			set_country_flag = RUS_pd_clean_coup_done
 			set_country_flag = RUS_pd_ours_shall_be_heard_done
-			# Non e' solo un cambio di governo: il paese diventa un altro.
+			# It is not just a change of government: the country becomes another one.
 			custom_effect_tooltip = RUS_pd_become_RUR_tt
 			RUS_pd_become_RUR_effect = yes
 		}
 	}
 
 	# ========================================================
-	#   RAMO 3 - MEDVEDEV, SERIOUSLY?   (governo di Mosca, RUS)
+	#   BRANCH 3 - MEDVEDEV, SERIOUSLY?   (Moscow government, RUS)
 	# ========================================================
 	focus = {
 		id = RUS_pd_medvedev_seriously
@@ -537,7 +537,7 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   RAMO 4 - LIBERTY, PATRIOTISM, JUSTICE  (bianchi, NRE)
+	#   BRANCH 4 - LIBERTY, PATRIOTISM, JUSTICE  (whites, NRE)
 	# ========================================================
 	focus = {
 		id = RUS_pd_liberty_patriotism_justice
@@ -640,7 +640,7 @@ focus_tree = {
 			add_war_support = 0.10
 			set_country_flag = RUS_pd_clean_coup_done
 			set_country_flag = RUS_pd_coup_detat_done
-			# Non e' solo un cambio di governo: il paese diventa un altro.
+			# It is not just a change of government: the country becomes another one.
 			custom_effect_tooltip = RUS_pd_become_NRE_tt
 			RUS_pd_become_NRE_effect = yes
 		}

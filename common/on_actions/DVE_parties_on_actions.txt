@@ -1,0 +1,24 @@
+# DvE - political parties: keep the panel numbers fresh (every country every 6 months).
+on_actions = {
+
+	# on_startup has no scope: every_country provides the one the effect needs.
+	on_startup = {
+		effect = {
+			every_country = {
+				DVE_pt_refresh_effect = yes
+			}
+		}
+	}
+
+	# Every country, human included: every 6 months. Party actions and elections refresh at once.
+	on_monthly = {
+		effect = {
+			add_to_variable = { DVE_pt_refresh_months = 1 }
+			if = {
+				limit = { check_variable = { DVE_pt_refresh_months > 5 } }
+				set_variable = { DVE_pt_refresh_months = 0 }
+				DVE_pt_refresh_effect = yes
+			}
+		}
+	}
+}

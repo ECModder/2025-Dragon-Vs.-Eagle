@@ -1,0 +1,1104 @@
+focus_tree = {
+    id = hamas_tree
+
+country = {
+factor = 0
+
+modifier = {
+add = 2000
+tag = HAM
+
+}
+}
+
+default = no
+
+continuous_focus_position = { x = 0 y = 0 }
+	focus = {
+		id = HAM_the_state_of_the_organization
+		icon = GFX_idea_HAM
+		cost = 0.72
+		x = 0
+		y = 0
+		completion_reward = { news_event = { id = dve_ham.3 days = 3 } }
+	}
+	####after the war###
+	focus = {
+		id = HAM_the_economics_of_the_organization
+		icon = GFX_idea_the_economics_of_the_organization
+		cost = 0.72
+		relative_position_id = HAM_the_state_of_the_organization
+		x = 0
+		y = 2
+		prerequisite = { focus = HAM_a_fight_for_survival_right
+		focus = HAM_a_fight_for_survival_left }
+		available = {
+    date > 2026.10.8
+}
+	}
+	focus = {
+		id = HAM_islamic_and_regional_endowments
+		icon = GFX_idea_islamic_and_regional_endowments
+		cost = 5
+		relative_position_id = HAM_the_economics_of_the_organization
+		x = -4
+		y = 1
+		prerequisite = { focus = HAM_the_economics_of_the_organization }
+
+	}
+	focus = {
+		id = HAM_reopen_the_border_gateways
+		icon = GFX_idea_reopen_the_border_gateways
+		cost = 5
+		relative_position_id = HAM_the_economics_of_the_organization
+		x = 4
+		y = 1
+		prerequisite = { focus = HAM_the_economics_of_the_organization }
+
+	}
+	focus = {
+		id = HAM_reengage_regional_charities
+		icon = GFX_idea_reengage_regional_charities
+		cost = 5
+		relative_position_id = HAM_islamic_and_regional_endowments
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_islamic_and_regional_endowments }
+	}
+	focus = {
+		id = HAM_the_waquf_rehabilitation
+		icon = GFX_the_waqurf_rehabilitation
+		cost = 5
+		relative_position_id = HAM_reengage_regional_charities
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_reengage_regional_charities }
+	}
+	focus = {
+		id = HAM_subsidize_local_cooperatives
+		icon = GFX_idea_subsidize_local_cooperatives
+		cost = 2
+		relative_position_id = HAM_the_waquf_rehabilitation
+		prerequisite = { focus = HAM_the_waquf_rehabilitation }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_reconstruct_the_mosques
+		icon = GFX_idea_reconstruct_the_mosques
+		cost = 2
+		relative_position_id = HAM_reengage_regional_charities
+		x = 2
+		y = 1
+		prerequisite = { focus = HAM_reengage_regional_charities }
+	}
+	focus = {
+		id = HAM_regulate_the_informal_trade
+		icon = GFX_idea_regulate_the_informal_trade
+		cost = 5
+		relative_position_id = HAM_reopen_the_border_gateways
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_reopen_the_border_gateways }
+	}
+	focus = {
+		id = HAM_license_private_importers
+		icon = GFX_idea_license_private_importers
+		cost = 2
+		relative_position_id = HAM_regulate_the_informal_trade
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_regulate_the_informal_trade }
+	}
+	focus = {
+		id = HAM_subsidize_the_fishing_fleets
+		icon = GFX_idea_subsidize_the_fishing_fleets
+		cost = 2
+		relative_position_id = HAM_license_private_importers
+		prerequisite = { focus = HAM_license_private_importers }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_the_merchant_coalition
+		icon = GFX_idea_the_merchant_coalition
+		cost = 5
+		relative_position_id = HAM_regulate_the_informal_trade
+		x = -2
+		y = 1
+		prerequisite = { focus = HAM_regulate_the_informal_trade }
+	}
+
+	focus = {
+		id = HAM_open_dialogue_with_international_donors
+		icon = GFX_idea_open_dialogue_with_international_donors
+		cost = 5
+		relative_position_id = HAM_the_economics_of_the_organization
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_the_economics_of_the_organization }
+	}
+	focus = {
+		id = HAM_formal_banking_corridors
+		icon = GFX_idea_formal_banking_corridors
+		cost = 5
+		relative_position_id = HAM_open_dialogue_with_international_donors
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_open_dialogue_with_international_donors }
+	}
+	focus = {
+		id = HAM_the_reconstruction_masterplan
+		icon = GFX_idea_the_reconstruction_masterplan
+		cost = 5
+		relative_position_id = HAM_formal_banking_corridors
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_formal_banking_corridors }
+	}
+	focus = {
+		id = HAM_local_self_suffiency
+		icon = GFX_idea_local_self_sufficiency
+		relative_position_id = HAM_the_reconstruction_masterplan
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_the_reconstruction_masterplan }
+		prerequisite = { focus = HAM_the_merchant_coalition }
+		prerequisite = { focus = HAM_reconstruct_the_mosques }
+		cost = 5
+	}
+	focus = {
+		id = HAM_a_recovering_economy
+		icon = GFX_idea_a_recovering_economy
+		relative_position_id = HAM_local_self_suffiency
+		x = 0
+		y = 1
+		prerequisite = { focus = HAM_subsidize_the_fishing_fleets }
+		prerequisite = { focus = HAM_subsidize_local_cooperatives }
+		prerequisite = { focus = HAM_local_self_suffiency }
+		cost = 5
+		 completion_reward = {
+			mark_focus_tree_layout_dirty = yes
+		 }
+	}
+	#####END CONFLICT
+	focus = {
+		id = HAM_vow_to_end_the_conflict
+		icon = GFX_idea_HAM_vow_to_end_the_conflict
+		prerequisite = {
+			focus = HAM_the_state_of_the_organization
+		}
+		mutually_exclusive = {
+			focus = HAM_we_shall_fight_to_the_end }
+		
+		
+		
+		relative_position_id = HAM_the_state_of_the_organization
+		cost = 2
+		x = -30
+		y = 1
+		completion_reward = { 
+			news_event = { id = dve_ham.2 days = 3 }
+		}
+	}
+	focus = {
+		id = HAM_the_london_peace_conference
+		icon = GFX_idea_the_london_peace_conference
+		prerequisite = { focus = HAM_vow_to_end_the_conflict }
+		relative_position_id = HAM_vow_to_end_the_conflict
+		cost = 1
+		completion_reward = { }
+		x = 0
+		y = 4	
+		bypass = {
+			has_country_flag = HAM_peace_conference
+		}
+	}
+	focus = {
+		id = HAM_set_a_foreign_policy
+		icon = GFX_idea_set_a_foreign_policy
+		prerequisite = { focus = HAM_the_london_peace_conference }
+		relative_position_id = HAM_the_london_peace_conference
+		cost = 2
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	
+	focus = {
+		id = HAM_the_envoy_to_new_york
+		icon = GFX_idea_the_envoy_to_ny
+		prerequisite = { focus = HAM_set_a_foreign_policy }
+		relative_position_id = HAM_set_a_foreign_policy
+		cost = 10
+		completion_reward = { }
+		x = -2
+		y = 1
+	}
+	focus = {
+		id = HAM_the_envoy_to_telaviv
+		icon = GFX_idea_the_envoy_to_telaviv
+		prerequisite = { focus = HAM_set_a_foreign_policy }
+		relative_position_id = HAM_set_a_foreign_policy
+		cost = 10
+		completion_reward = { }
+		x = 2
+		y = 1
+	}
+	focus = {
+		id = HAM_full_normalization_with_the_west_bank_government
+		icon = GFX_idea_full_normalization_with_the_west_bank_government
+		prerequisite = { focus = HAM_set_a_foreign_policy }
+		relative_position_id = HAM_set_a_foreign_policy
+		cost = 10
+		completion_reward = { }
+		x = 4
+		y = 1
+	}
+	focus = {
+		id = HAM_survival_but_at_what_cost
+		icon = GFX_idea_survival_but_at_what_cost
+		prerequisite = { focus = HAM_the_envoy_to_telaviv }
+		prerequisite = { focus = HAM_the_envoy_to_new_york }
+		relative_position_id = HAM_set_a_foreign_policy
+		cost = 10
+		x = 0
+		y = 2
+		completion_reward = {
+			news_event = { id = dve_ham.4 days = 3 }
+		}
+	}
+	focus = {
+		id = HAM_disband_hamas_in_gaza
+		icon = GFX_idea_disband_hamas_in_gaza
+		prerequisite = { focus = HAM_survival_but_at_what_cost
+		focus = HAM_an_economy_of_reconstruction
+	focus = HAM_attenuate_the_gazan_situation }
+	prerequisite = { focus = HAM_full_normalization_with_the_west_bank_government }
+		
+		relative_position_id = HAM_survival_but_at_what_cost
+		cost = 2
+		x = 0
+		y = 2
+		completion_reward = {
+			news_event = { id = dve_ham.5 days = 1 }
+		}
+	}
+	focus = {
+		id = HAM_a_fight_for_survival_left
+		icon = GFX_idea_a_fight_for_survival
+		prerequisite = {
+			focus = HAM_vow_to_end_the_conflict
+			
+		}
+			
+		relative_position_id = HAM_vow_to_end_the_conflict
+		cost = 2
+		x = 10
+		y = 1
+		completion_reward = {  
+		
+			}
+		}
+	focus = {
+		id = HAM_muzzle_the_hardliners
+		icon = GFX_idea_muzzle_the_hardliners
+		prerequisite = { focus = HAM_a_fight_for_survival_left }
+		relative_position_id = HAM_a_fight_for_survival_left
+		cost = 2
+		completion_reward = { }
+		x = -3
+		y = 1
+	}
+	focus = {
+		id = HAM_de-escalate_the_rethoric
+		icon = GFX_idea_de-escalate_the_rethoric
+		prerequisite = { focus = HAM_muzzle_the_hardliners }
+		relative_position_id = HAM_muzzle_the_hardliners
+		cost = 5
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_the_internal_accord
+		icon = GFX_idea_the_internal_accord
+		prerequisite = { focus = HAM_de-escalate_the_rethoric }
+		relative_position_id = HAM_de-escalate_the_rethoric
+		cost = 5
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_ratify_the_new_charter
+		icon = GFX_idea_ratify_the_new_charter
+		prerequisite = { focus = HAM_the_internal_accord }
+		relative_position_id = HAM_the_internal_accord
+		cost = 5
+		completion_reward = { }
+		x = 0
+		y = 2
+	}
+	focus = {
+		id = HAM_normalization_with_the_gulf
+		icon = GFX_idea_normalization_with_the_gulf
+		prerequisite = { focus = HAM_a_fight_for_survival_left }
+		relative_position_id = HAM_a_fight_for_survival_left
+		cost = 2
+		completion_reward = { }
+		x = 3
+		y = 1
+	}
+	focus = {
+		id = HAM_a_deal_with_tehran
+		icon = GFX_idea_a_deal_with_tehran
+		prerequisite = { focus = HAM_normalization_with_the_gulf }
+		relative_position_id = HAM_normalization_with_the_gulf
+		cost = 2
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_the_question_of_western_normalization
+		icon = GFX_idea_the_question_of_western_normalization
+		prerequisite = { focus = HAM_a_deal_with_tehran }
+		relative_position_id = HAM_a_deal_with_tehran
+		cost = 5
+		x = 0
+		y = 3
+		completion_reward = {
+			news_event = { id = dve_ham.6 days = 1 }
+		
+		}
+	}
+	focus = {
+		id = HAM_negotiate_for_a_ceasefire
+		icon = GFX_idea_negotiate_for_a_ceasefire
+		prerequisite = { focus = HAM_a_fight_for_survival_left }
+		relative_position_id = HAM_a_fight_for_survival_left
+		cost = 5
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_the_telaviv_conference
+		icon = GFX_idea_the_telaviv_conference
+		prerequisite = { focus = HAM_negotiate_for_a_ceasefire }
+		prerequisite = { focus = HAM_the_internal_accord }
+		relative_position_id = HAM_negotiate_for_a_ceasefire
+		cost = 2
+		x = 0
+		y = 2
+		completion_reward = {
+			news_event = { id = dve_ham.7 days = 1 }
+		}
+	}
+	focus = {
+		id = HAM_the_instanbul_conference
+		icon = GFX_idea_the_instanbul_conference
+		prerequisite = { focus = HAM_the_telaviv_conference }
+		
+		relative_position_id = HAM_the_telaviv_conference
+		cost = 2
+		x = 0
+		y = 2
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HAM_attenuate_the_gazan_situation
+		icon = GFX_idea_attenuate_the_gazan_situation
+		prerequisite = { focus = HAM_the_instanbul_conference }
+		prerequisite = { focus = HAM_ratify_the_new_charter }
+		prerequisite = { focus = HAM_the_question_of_western_normalization }
+		relative_position_id = HAM_the_instanbul_conference
+
+		cost = 2
+		x = 0
+		y = 1
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HAM_organize_the_militias_left
+		icon = GFX_idea_organize_the_militias
+		prerequisite = {
+			focus = HAM_vow_to_end_the_conflict
+			
+		}
+		
+		
+		relative_position_id = HAM_vow_to_end_the_conflict
+		cost = 2
+		x = -10
+		y = 1
+		completion_reward = {  
+			
+			}
+		}
+		focus = {
+			id = HAM_economic_planification
+			icon = GFX_idea_economic_planification
+			prerequisite = { focus = HAM_organize_the_militias_left }
+			relative_position_id = HAM_organize_the_militias_left
+			cost = 2
+			completion_reward = { }
+			x = 3
+			y = 1
+		}
+		focus = {
+			id = HAM_tax_the_border_trade
+			icon = GFX_idea_tax_the_border_trade
+			prerequisite = { focus = HAM_economic_planification }
+			relative_position_id = HAM_economic_planification
+			cost = 5
+			completion_reward = { }
+			x = 0
+			y = 1
+		}
+		focus = {
+			id = HAM_regulate_local_markets
+			icon = GFX_idea_regulate_local_markets
+			prerequisite = { focus = HAM_tax_the_border_trade }
+			relative_position_id = HAM_tax_the_border_trade
+			cost = 2
+			completion_reward = { }
+			x = 0
+			y = 1
+		}
+		focus = {
+			id = HAM_audit_the_ministries
+			icon = GFX_idea_audit_the_ministries
+			prerequisite = { focus = HAM_regulate_local_markets }
+			relative_position_id = HAM_regulate_local_markets
+			cost = 5
+			completion_reward = { }
+			x = 0
+			y = 1
+		}
+		focus = {
+			id = HAM_an_economy_of_reconstruction
+			icon = GFX_idea_an_economy_of_recontruction
+			prerequisite = { 
+			focus = HAM_professionalize_the_resistance
+			focus = HAM_defensive_doctrine_shift }
+			prerequisite = { focus = HAM_audit_the_ministries }
+			relative_position_id = HAM_professionalize_the_resistance
+			cost = 2
+			completion_reward = { }
+			x = 0
+			y = 2
+		}
+		focus = {
+			id = HAM_military_planification
+			icon = GFX_idea_military_planification
+			prerequisite = { focus = HAM_organize_the_militias_left }
+			relative_position_id = HAM_organize_the_militias_left
+			cost = 5
+			completion_reward = { }
+			x = -3
+			y = 1
+		}
+		focus = {
+			id = HAM_standardize_brigades
+			icon = GFX_idea_standardize_brigades
+			prerequisite = { focus = HAM_military_planification }
+			relative_position_id = HAM_military_planification
+			cost = 5
+			completion_reward = { }
+			x = 0
+			y = 1
+		}
+		focus = {
+			id = HAM_an_army_of_civilians
+			icon = GFX_idea_an_army_of_civilians
+			prerequisite = { focus = HAM_military_planification }
+			relative_position_id = HAM_military_planification
+			cost = 5
+			completion_reward = { }
+			x = 3
+			y = 1
+		}
+		focus = {
+			id = HAM_professionalize_the_resistance
+			icon = GFX_idea_proffesionalize_the_resistance
+			prerequisite = { focus = HAM_an_army_of_civilians }
+			relative_position_id = HAM_an_army_of_civilians
+			cost = 5
+			completion_reward = { }
+			x = 0
+			y = 2
+		}
+		focus = {
+			id = HAM_centralize_the_armories
+			icon = GFX_idea_centralize_the_armories
+			prerequisite = { focus = HAM_standardize_brigades }
+			relative_position_id = HAM_standardize_brigades
+			cost = 5
+			completion_reward = { }
+			x = 0
+			y = 1
+		}
+		focus = {
+			id = HAM_defensive_doctrine_shift
+			icon = GFX_idea_defensive_doctrine_shift
+			prerequisite = { focus = HAM_centralize_the_armories }
+			relative_position_id = HAM_centralize_the_armories
+			cost = 5
+			completion_reward = { }
+			x = 0
+			y = 1
+		}
+	#######FIGHT TO THE END
+	focus = {
+		id = HAM_we_shall_fight_to_the_end
+		icon = GFX_idea_HAM_fight_to_the_end
+		prerequisite = {
+			focus = HAM_the_state_of_the_organization
+		}
+		mutually_exclusive = { focus = HAM_vow_to_end_the_conflict }
+	
+		
+		relative_position_id = HAM_the_state_of_the_organization
+		cost = 2
+		x = 30
+		y = 1
+		completion_reward = { 
+			
+		}
+	}
+	
+	focus = {
+		id = HAM_organize_the_militias_right
+		icon = GFX_idea_organize_the_militias
+		prerequisite = {
+			focus = HAM_we_shall_fight_to_the_end
+			
+		}
+		
+		
+	
+		relative_position_id = HAM_we_shall_fight_to_the_end
+		cost = 2
+		x = 7
+		y = 1
+		completion_reward = {  
+			
+			}
+		}
+	
+	focus = {
+		id = HAM_total_assymetric_resilience
+		icon = GFX_idea_total_assymetric_resilience
+		prerequisite = { 
+			focus = HAM_organize_the_militias_right
+		 }
+		 relative_position_id = HAM_organize_the_militias_right
+		 cost = 2
+		 completion_reward = { }
+		 x = 2
+		 y = 1
+	}	
+
+	focus = {
+		id = HAM_fedayeen_shock_batallions
+		icon = GFX_idea_fedayeen_shock_batallions
+		prerequisite = { 
+			focus = HAM_organize_the_militias_right
+		 }
+		 relative_position_id = HAM_organize_the_militias_right
+		 cost = 2
+		 completion_reward = { }
+		 x = -2
+		 y = 1
+	}	
+	
+	focus = {
+		id = HAM_assembling_the_fajr_rockets
+		icon = GFX_idea_assembling_the_fajr_rockets
+		prerequisite = { focus = HAM_organize_the_militias_right
+		 }
+		 prerequisite = { focus = HAM_fedayeen_shock_batallions }
+		 relative_position_id = HAM_organize_the_militias_right
+		 cost = 5
+		 completion_reward = { }
+		 x = 0
+		 y = 2
+
+	}
+	focus = {
+		id = HAM_conscript_the_youth_vanguard
+		icon = GFX_idea_conscript_the_youth_vanguard
+		prerequisite = { focus = HAM_assembling_the_fajr_rockets
+		 }
+		 relative_position_id = HAM_assembling_the_fajr_rockets
+		 cost = 2
+		 completion_reward = { }
+		 x = 0
+		 y = 2
+
+	}
+	focus = {
+		id = HAM_spirit_of_the_freedom_fighter
+		icon = GFX_idea_spirit_of_the_freedom_fighter
+		prerequisite = { focus = HAM_conscript_the_youth_vanguard }
+		prerequisite = { focus = HAM_anti_merkava_specialization }
+		prerequisite = { focus = HAM_ideological_resilience 
+		}
+		relative_position_id = HAM_conscript_the_youth_vanguard
+		cost = 5
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_iranian_equipment
+		icon = GFX_idea_iranian_equipment
+		prerequisite = { 
+			focus = HAM_fedayeen_shock_batallions
+		 }
+		 relative_position_id = HAM_fedayeen_shock_batallions
+		 cost = 5
+		 completion_reward = { }
+		 x = 0
+		 y = 1
+	}
+	focus = {
+		id = HAM_the_corridors_of_the_red_sea
+		icon = GFX_idea_the_corridors_of_the_red_sea
+		prerequisite = { focus = HAM_iranian_equipment }
+		prerequisite = { focus = HAM_a_desperate_call_for_help }
+		relative_position_id = HAM_iranian_equipment
+		cost = 5
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_anti_merkava_specialization
+		icon = GFX_idea_anti_merkava_specialization
+		prerequisite = { focus = HAM_the_corridors_of_the_red_sea }
+		relative_position_id = HAM_the_corridors_of_the_red_sea
+		cost = 2
+		completion_reward = { }
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = HAM_information_warfare
+		icon = GFX_idea_information_warfare
+		prerequisite = { focus = HAM_total_assymetric_resilience
+		 }
+		 relative_position_id = HAM_total_assymetric_resilience
+		 cost = 2
+		 completion_reward = { }
+		 x = 0
+		 y = 1
+	}
+	focus = {
+		id = HAM_fortified_civil_shelters
+		icon = GFX_idea_fortified_civil_shelters
+		prerequisite = {
+			focus = HAM_information_warfare
+		 }
+		 relative_position_id = HAM_information_warfare
+		 cost = 2
+		 completion_reward = { }
+		 x = 0
+		 y = 1
+		}
+	focus = {
+		id = HAM_ideological_resilience
+		icon = GFX_idea_ideological_resilience
+		prerequisite = { focus = HAM_fortified_civil_shelters
+		 }
+		 relative_position_id = HAM_fortified_civil_shelters
+		 cost = 2
+		 completion_reward = { }
+		 x = 0
+		 y = 1
+		}
+	
+	focus = {
+		id = HAM_a_fight_for_survival_right
+		icon = GFX_idea_a_fight_for_survival
+		prerequisite = {
+			focus = HAM_we_shall_fight_to_the_end
+			
+		}
+		
+	
+		relative_position_id = HAM_we_shall_fight_to_the_end
+		cost = 2
+		x = -7
+		y = 1
+		completion_reward = {  
+		
+			}
+		}
+	focus = {
+		id = HAM_a_doctrine_of_terror
+		icon = GFX_idea_a_doctrine_of_terror
+		prerequisite = { focus = HAM_a_fight_for_survival_right
+		 }
+		 relative_position_id = HAM_a_fight_for_survival_right
+		 cost = 2
+		 x = 0
+		 y = 1
+		 completion_reward = {
+			
+		 }
+		 }
+	focus = {
+		id = HAM_plan_on_an_attack_on_the_israeli_people
+		icon = GFX_idea_plan_on_an_attack_on_the_israeli_people
+		prerequisite = { focus = HAM_a_doctrine_of_terror
+		 }
+		 relative_position_id = HAM_a_doctrine_of_terror
+		 cost = 2
+		 x = 0
+		 y = 3
+		 completion_reward = {
+			
+		 }
+
+
+		 }
+	focus  = {
+		id = HAM_a_doctrine_of_martyrdom
+		icon = GFX_a_doctrine_of_martyrdom
+		prerequisite = { focus = HAM_plan_on_an_attack_on_the_israeli_people 
+		}
+		relative_position_id = HAM_plan_on_an_attack_on_the_israeli_people
+		cost = 2
+		x = 1
+		y = 1
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HAM_attack_the_serpents_head
+		icon = GFX_idea_HAM_attack_the_serpents_head
+		prerequisite = { focus = HAM_plan_on_an_attack_on_the_israeli_people 
+		}
+		relative_position_id = HAM_plan_on_an_attack_on_the_israeli_people
+		cost = 5
+		x = 0
+		y = 2
+		completion_reward = {
+			news_event = { id = dve_ham.1 days = 1 }
+			ISR = {news_event = { id = dve_isr.1 days = 1 } }
+			ISR = {news_event = { id = dve_isr.2 days = 1 } }
+		}
+
+	}
+	focus = {
+		id = HAM_purge_moderates
+		icon = GFX_idea_purge_moderates
+		prerequisite = {
+			focus = HAM_a_fight_for_survival_right
+			
+		}
+		relative_position_id = HAM_a_fight_for_survival_right
+		cost = 2
+		x = 3
+		y = 1
+		completion_reward = {  
+		
+			}
+		}
+	focus = {
+		id = HAM_decentralized_command
+		icon = GFX_idea_decentralized_command
+		prerequisite = { 
+			focus = HAM_purge_moderates 
+		}
+		relative_position_id = HAM_purge_moderates
+		cost = 2
+		x = 0
+		y = 1
+		completion_reward = {
+
+	}
+}
+	focus = {
+		id = HAM_weaponize_the_rubble
+		icon = GFX_idea_weaponize_the_rubble
+		prerequisite = { focus = HAM_decentralized_command
+		}
+		 relative_position_id = HAM_decentralized_command
+		 cost = 2
+		 x = 0
+		 y = 5
+		 completion_reward = {
+			
+		 }
+	}
+	focus = {
+		id = HAM_improve_subterranean_grids
+		icon = GFX_idea_improve_subterranean_grids
+		prerequisite = { focus = HAM_a_fight_for_survival_right
+		 }
+		 relative_position_id = HAM_a_fight_for_survival_right
+		 cost = 2
+		 x = -3
+		 y = 1
+		 completion_reward = {
+			
+		 }
+	}
+	focus = {
+		id = HAM_total_rationing_mandate
+		icon = GFX_idea_total_rationing_mandate
+		prerequisite = { focus = HAM_improve_subterranean_grids
+		
+		 }
+		 relative_position_id = HAM_improve_subterranean_grids
+		 cost = 2
+		 x = 0
+		 y = 1
+		 completion_reward = {
+			
+		 }
+	}
+	focus = {
+		id = HAM_assymetric_defense_network
+		icon = GFX_idea_assymetric_defense_network
+		prerequisite = { focus = HAM_total_rationing_mandate
+		 }
+		 relative_position_id = HAM_total_rationing_mandate
+		 cost = 2
+		 x = 0
+		 y = 1
+		 completion_reward = {
+			
+		 }
+	}
+	focus = {
+		id = HAM_the_dhakaa_doctrine
+		icon = GFX_idea_the_dhakaa_doctrine
+		prerequisite = { focus = HAM_assymetric_defense_network 
+		}
+		relative_position_id = HAM_assymetric_defense_network
+		cost = 2
+		x = 0
+		y = 4
+		completion_reward = {	
+
+	}
+	}
+	focus = {
+		id = HAM_an_economy_of_war
+		icon = GFX_idea_an_economy_of_war
+		prerequisite = { 
+			focus = HAM_attack_the_serpents_head
+			focus = HAM_the_dhakaa_doctrine
+			
+		 }
+		 prerequisite = { 
+			focus = HAM_a_doctrine_of_martyrdom }
+		 prerequisite = { 
+			focus = HAM_weaponize_the_rubble }
+		 relative_position_id = HAM_attack_the_serpents_head
+		 cost = 5
+		 x = 1
+		 y = 2
+		 completion_reward = {
+			
+		 }
+	}
+	focus = {
+		id = HAM_a_desperate_call_for_help
+		icon = GFX_idea_a_desperate_call_for_help
+		prerequisite = { focus = HAM_we_shall_fight_to_the_end }
+		relative_position_id = HAM_we_shall_fight_to_the_end
+		cost = 0.72
+		x = 0
+		y = 3
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HAM_the_united_nations
+		icon = GFX_idea_the_united_nations
+		prerequisite = { focus = HAM_a_desperate_call_for_help }
+		relative_position_id = HAM_a_desperate_call_for_help
+		cost = 2
+		x = -3
+		y = 1
+		completion_reward = {
+			
+		}
+	
+	}
+	focus = {
+		id = HAM_the_plane_to_tehran
+		icon = GFX_idea_the_plane_to_tehran
+		prerequisite = { focus = HAM_a_desperate_call_for_help }
+		relative_position_id = HAM_a_desperate_call_for_help
+		cost = 2
+		x = 3
+		y = 1
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HAM_the_bulwark_of_foreign_relations
+		icon = GFX_idea_the_bulwark_of_foreign_relations
+		prerequisite = { focus = HAM_a_desperate_call_for_help }
+		relative_position_id = HAM_a_desperate_call_for_help
+		cost = 2
+		x = 0
+		y = 1
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HAM_a_great_media_campaign
+		icon = GFX_idea_a_great_media_campaign
+		prerequisite = { focus = HAM_the_bulwark_of_foreign_relations }
+		relative_position_id = HAM_the_bulwark_of_foreign_relations
+		prerequisite = { focus = HAM_the_bulwark_of_foreign_relations }
+		cost = 5
+		x = 0
+		y = 2
+	}
+	focus = {
+		id = HAM_cut_the_serpents_head
+		icon = GFX_idea_cut_the_serpent_head
+		relative_position_id = HAM_a_great_media_campaign
+		x = 0
+		y = 5
+		prerequisite = { 
+			focus = HAM_iranian_aid
+			focus = HAM_spirit_of_the_freedom_fighter
+			focus = HAM_an_economy_of_war
+			focus = HAM_the_riyadh_summit
+			
+		 }
+		 prerequisite = {
+    focus = HAM_we_shall_fight_to_the_end
+}
+
+available = {
+    always = no
+}
+		 completion_reward = {
+			
+			
+		 }
+		 }
+	
+	focus = {
+		id = HAM_the_arab_world
+		icon = GFX_idea_the_arab_world
+		prerequisite = { focus = HAM_the_bulwark_of_foreign_relations }
+		relative_position_id = HAM_the_bulwark_of_foreign_relations
+		prerequisite = { focus = HAM_the_bulwark_of_foreign_relations }
+		cost = 2
+		x = -2
+		y = 1
+	}
+	focus = {
+		id = HAM_the_riyadh_summit
+		icon = GFX_the_riyadh_summit
+		prerequisite = { focus = HAM_the_arab_world }
+		prerequisite = { focus = HAM_a_call_for_humanitarian_aid }
+		relative_position_id = HAM_the_arab_world
+		cost = 2
+		x = 0
+		y = 2
+	}
+	focus = {
+		id = HAM_the_axis_of_resistance
+		icon = GFX_idea_the_axis_of_resistance
+		prerequisite = { focus = HAM_the_bulwark_of_foreign_relations }
+		prerequisite = { focus = HAM_the_plane_to_tehran }
+		relative_position_id = HAM_the_bulwark_of_foreign_relations
+		prerequisite = { focus = HAM_the_bulwark_of_foreign_relations }
+		cost = 2
+		x = 2
+		y = 1
+	}
+	focus = {
+		id = HAM_iranian_aid
+		icon = GFX_idea_iranian_aid
+		prerequisite = { focus = HAM_the_axis_of_resistance }
+		relative_position_id = HAM_the_axis_of_resistance
+		cost = 5
+		x = 0
+		y = 2
+	}
+	focus = {
+		id = HAM_a_call_for_humanitarian_aid
+		icon = GFX_idea_a_call_for_humanitarian_aid
+		prerequisite = { focus = HAM_the_united_nations }
+		relative_position_id = HAM_the_united_nations
+		cost = 5
+		x = 0
+		y = 2
+	}
+	focus = {
+		id = HAM_a_new_era
+		icon = GFX_idea_a_new_era
+		allow_branch = {
+    has_completed_focus = HAM_a_recovering_economy
+    has_completed_focus = HAM_cut_the_serpents_head
+		}
+		relative_position_id = HAM_a_recovering_economy
+		cost = 2
+		x = 0
+		y = 3
+}
+	focus = {
+		id = HAM_entice_the_population_to_come_back
+		icon = GFX_idea_entice_the_population
+		prerequisite = { focus = HAM_a_new_era }
+		relative_position_id = HAM_a_new_era
+		cost = 5
+		x = -2
+		y = 1
+	}
+	focus = {
+		id = HAM_organize_our_ranks
+		icon = GFX_organize_our_ranks
+		prerequisite = { focus = HAM_a_new_era }
+		relative_position_id = HAM_a_new_era
+		cost = 5
+		x = 2
+		y = 1
+	}
+	focus = {
+		id = HAM_consolidate_our_power
+		icon = GFX_consolidate_our_power
+		prerequisite = { focus = HAM_a_new_era }
+		prerequisite = { focus = HAM_organize_our_ranks }
+		prerequisite = { focus = HAM_entice_the_population_to_come_back }
+		relative_position_id = HAM_a_new_era
+		cost = 5
+		x = 0
+		y = 2
+	}
+	focus = {
+		id = HAM_the_future_of_the_organization
+		icon = GFX_the_future_of_the_organization
+		prerequisite = { focus = HAM_consolidate_our_power }
+		
+		relative_position_id = HAM_consolidate_our_power
+		cost = 5
+		x = 0
+		y = 2
+		completion_reward = {
+			news_event = { id = dve_ham.8 days = 1 }
+		}
+	}
+}

@@ -1,0 +1,143 @@
+# DvE - Nvidia / Megaspeed scandal (autumn 2026): USA, China and Southeast Asia. Text-only events.
+# Scheduled by common/on_actions/DVE_nvidia_on_actions.txt (date windows + global flags).
+
+add_namespace = dve_nvidia
+
+country_event = {
+	id = dve_nvidia.1
+	title = dve_nvidia.1.t
+	desc = dve_nvidia.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.1.a
+		ai_chance = { base = 1 }
+		set_country_flag = DVE_nvidia_inquiry
+	}
+}
+
+country_event = {
+	id = dve_nvidia.2
+	title = dve_nvidia.2.t
+	desc = dve_nvidia.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.2.a
+		ai_chance = { base = 1 }
+		set_country_flag = DVE_nvidia_inquiry
+	}
+}
+
+country_event = {
+	id = dve_nvidia.3
+	title = dve_nvidia.3.t
+	desc = dve_nvidia.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.3.a
+		ai_chance = { base = 1 }
+		add_political_power = -50
+		add_timed_idea = { idea = DVE_nvidia_governance_crisis days = 120 }
+	}
+}
+
+country_event = {
+	id = dve_nvidia.4
+	title = dve_nvidia.4.t
+	desc = dve_nvidia.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.4.a
+		ai_chance = { base = 2 }
+		add_stability = 0.03
+		PRC = { add_timed_idea = { idea = DVE_nvidia_export_squeeze days = 90 } }
+		if = { limit = { country_exists = MAL } MAL = { country_event = { id = dve_nvidia.8 days = 2 } } }
+		if = { limit = { country_exists = SNG } SNG = { country_event = { id = dve_nvidia.8 days = 2 } } }
+	}
+
+	option = {
+		name = dve_nvidia.4.b
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		add_stability = 0.02
+		add_timed_idea = { idea = DVE_nvidia_federal_oversight days = 180 }
+	}
+}
+
+country_event = {
+	id = dve_nvidia.5
+	title = dve_nvidia.5.t
+	desc = dve_nvidia.5.d
+	is_triggered_only = yes
+
+	immediate = {
+		add_timed_idea = { idea = DVE_nvidia_supply_compromised days = 120 }
+	}
+
+	option = {
+		name = dve_nvidia.5.a
+		ai_chance = { base = 3 }
+		add_political_power = -40
+		country_event = { id = dve_nvidia.6 days = 120 }
+	}
+
+	option = {
+		name = dve_nvidia.5.b
+		ai_chance = { base = 1 }
+		add_timed_idea = { idea = DVE_nvidia_parallel_cloud days = 60 }
+		add_named_threat = { threat = 1 name = DVE_nvidia_threat }
+		country_event = { id = dve_nvidia.7 days = 25 }
+	}
+}
+
+country_event = {
+	id = dve_nvidia.6
+	title = dve_nvidia.6.t
+	desc = dve_nvidia.6.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.6.a
+		ai_chance = { base = 1 }
+		add_timed_idea = { idea = DVE_nvidia_domestic_chips days = 365 }
+	}
+}
+
+country_event = {
+	id = dve_nvidia.7
+	title = dve_nvidia.7.t
+	desc = dve_nvidia.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.7.a
+		ai_chance = { base = 1 }
+		add_timed_idea = { idea = DVE_nvidia_new_sanctions days = 90 }
+		if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = PRC modifier = DVE_nvidia_sanctions_usa } } }
+	}
+}
+
+country_event = {
+	id = dve_nvidia.8
+	title = dve_nvidia.8.t
+	desc = dve_nvidia.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = dve_nvidia.8.a
+		ai_chance = { base = 2 }
+		if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = DVE_nvidia_aligned_usa } } }
+		if = { limit = { country_exists = PRC } PRC = { add_opinion_modifier = { target = ROOT modifier = DVE_nvidia_aligned_prc } } }
+	}
+
+	option = {
+		name = dve_nvidia.8.b
+		ai_chance = { base = 1 }
+		if = { limit = { country_exists = PRC } PRC = { add_opinion_modifier = { target = ROOT modifier = DVE_nvidia_ambiguous_prc } } }
+		if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = DVE_nvidia_ambiguous_usa } } }
+		add_political_power = 15
+	}
+}

@@ -1,51 +1,51 @@
 # ============================================================
-#   DvE - GUERRA CIVILE CINESE
+#   DvE - CHINESE CIVIL WAR
 #
-#   Confini dati dai dev. Tutti e 76 gli stati che la Cina possiede
-#   a inizio partita sono assegnati, nessuno escluso:
+#   Borders given by the devs. All 76 states that China owns
+#   at game start are assigned, none excluded:
 #
-#     PRC  11  Manciuria non occupata + Pechino, Suiyuan,
+#     PRC  11  Unoccupied Manchuria + Beijing, Suiyuan,
 #              Hebei, East Hebei, Jinan
-#     CCR  19  tutto il centro-nord      (capitale Yan'an)
-#     CSR  15  tutto il centro-sud       (capitale Wuhan)
+#     CCR  19  all of the center-north      (capital Yan'an)
+#     CSR  15  all of the center-south       (capital Wuhan)
 #     PXA   5  Taklamakan, Urumqi, Dabancheng, Kunlun Shan, Khotan
 #     SIK   2  Dzungaria, Yarkand
 #     PTA   5  Nagqu, Chamdo, Qinghai, Golog, Haixi
 #     TIB   2  Shigatse, Ngari
 #
-#   OCCUPANTI - prendono il territorio ma NON i cores, cosi' resta
-#   terra irredenta e non diventa loro a tutti gli effetti:
+#   OCCUPIERS - take the territory but NOT the cores, so it stays
+#   irredentist land and does not become fully theirs:
 #     RUS  Sungkiang
 #     MON  Xilingol
-#     KOR  Liaoning + tutta la Corea del Nord
-#     CHI  tutta la costa sud-orientale, da Shandong a Hainan
+#     KOR  Liaoning + all of North Korea
+#     CHI  the whole south-eastern coast, from Shandong to Hainan
 #
-#   SCELTE MIE, da correggere se sbagliate:
-#     - Golog e Haixi sono prefetture del Qinghai: sono andate a
-#       PTA insieme a Qinghai. Se volevi solo lo stato 604, si
-#       spostano in CCR.
-#     - Qingdao e Guangzhouwan sono enclavi dentro Shandong e
-#       Guangdong: seguono la provincia che le contiene, quindi CHI.
-#     - Nanjing e Anhui non erano in nessuna lista: messi in CCR.
-#     - Ganzi e' Sichuan occidentale, tibetana ma dentro il Sichuan:
-#       messa in CSR.
-#     - "huanghan" l'ho letto come Huangshan (749).
-#     - "TPA" l'ho letto come PTA, il tag creato prima.
+#   MY CHOICES, to correct if wrong:
+#     - Golog and Haixi are prefectures of Qinghai: they went to
+#       PTA together with Qinghai. If you wanted only state 604, they
+#       move to CCR.
+#     - Qingdao and Guangzhouwan are enclaves inside Shandong and
+#       Guangdong: they follow the province that contains them, so CHI.
+#     - Nanjing and Anhui were in no list: put in CCR.
+#     - Ganzi is western Sichuan, Tibetan but inside Sichuan:
+#       put in CSR.
+#     - "huanghan" I read as Huangshan (749).
+#     - "TPA" I read as PTA, the tag created earlier.
 #
-#   Come per la guerra civile russa non si usa start_civil_war, che
-#   creerebbe tag dinamici invece di quelli veri. Il trasferimento
-#   passa da every_owned_state con un limit, cosi' si spostano solo
-#   gli stati posseduti davvero quando scatta l'effetto.
+#   As with the Russian civil war, start_civil_war is not used, as it
+#   would create dynamic tags instead of the real ones. The transfer
+#   goes through every_owned_state with a limit, so only
+#   the states really owned when the effect fires are moved.
 #
-#   Governo, popolarita' e stabilita' NON vengono forzati qui:
-#   restano quelli dei file in history/countries/.
+#   Government, popularity and stability are NOT forced here:
+#   they stay as in the files in history/countries/.
 # ============================================================
 
 
 # ============================================================
-#   CCR - i maoisti - tutto il centro-nord.
-#   Capitale Yan'an, la citta' santa del maoismo.
-#   19 stati.
+#   CCR - the Maoists - the whole center-north.
+#   Capital Yan'an, the holy city of Maoism.
+#   19 states.
 # ============================================================
 CHN_spawn_CCR_effect = {
 
@@ -90,9 +90,9 @@ CHN_spawn_CCR_effect = {
 }
 
 # ============================================================
-#   CSR - i leninisti - tutto il centro-sud.
-#   Capitale Wuhan.
-#   15 stati.
+#   CSR - the Leninists - the whole center-south.
+#   Capital Wuhan.
+#   15 states.
 # ============================================================
 CHN_spawn_CSR_effect = {
 
@@ -133,8 +133,8 @@ CHN_spawn_CSR_effect = {
 }
 
 # ============================================================
-#   PXA - amministrazione militare dell'EPL nello Xinjiang.
-#   5 stati.
+#   PXA - PLA military administration in Xinjiang.
+#   5 states.
 # ============================================================
 CHN_spawn_PXA_effect = {
 
@@ -165,8 +165,8 @@ CHN_spawn_PXA_effect = {
 }
 
 # ============================================================
-#   SIK - la rivolta dello Xinjiang, separatista.
-#   2 stati.
+#   SIK - the Xinjiang revolt, separatist.
+#   2 states.
 # ============================================================
 CHN_spawn_SIK_effect = {
 
@@ -194,9 +194,9 @@ CHN_spawn_SIK_effect = {
 }
 
 # ============================================================
-#   PTA - amministrazione militare dell'EPL in Tibet.
-#   Nagqu, Chamdo e tutto l'altopiano del Qinghai.
-#   5 stati.
+#   PTA - PLA military administration in Tibet.
+#   Nagqu, Chamdo and the whole Qinghai plateau.
+#   5 states.
 # ============================================================
 CHN_spawn_PTA_effect = {
 
@@ -227,8 +227,8 @@ CHN_spawn_PTA_effect = {
 }
 
 # ============================================================
-#   TIB - il Tibet libero.
-#   2 stati.
+#   TIB - free Tibet.
+#   2 states.
 # ============================================================
 CHN_spawn_TIB_effect = {
 
@@ -256,8 +256,8 @@ CHN_spawn_TIB_effect = {
 }
 
 # ============================================================
-#   RUS - la Russia si prende la Sungkiang.
-#   Territorio senza cores: resta irredento.
+#   RUS - Russia takes Sungkiang.
+#   Territory without cores: stays irredentist.
 # ============================================================
 CHN_occupy_RUS_effect = {
 
@@ -272,8 +272,8 @@ CHN_occupy_RUS_effect = {
 }
 
 # ============================================================
-#   MON - la Mongolia si prende lo Xilingol.
-#   Territorio senza cores: resta irredento.
+#   MON - Mongolia takes Xilingol.
+#   Territory without cores: stays irredentist.
 # ============================================================
 CHN_occupy_MON_effect = {
 
@@ -288,9 +288,9 @@ CHN_occupy_MON_effect = {
 }
 
 # ============================================================
-#   KOR - la Corea si prende il Liaoning e tutta la Corea del Nord.
-#   527/1028/1048 sono della NKO, non della Cina: il blocco sta a parte.
-#   Territorio senza cores: resta irredento.
+#   KOR - Korea takes Liaoning and all of North Korea.
+#   527/1028/1048 belong to NKO, not China: the block is separate.
+#   Territory without cores: stays irredentist.
 # ============================================================
 CHN_occupy_KOR_effect = {
 
@@ -303,17 +303,17 @@ CHN_occupy_KOR_effect = {
 		KOR = { transfer_state = PREV }
 	}
 
-	# la Corea del Nord non e' territorio cinese: blocco separato,
-	# togli questo 'if' se NKO deve restare in piedi
+	# North Korea is not Chinese territory: separate block,
+	# remove this 'if' if NKO must stay standing
 	if = {
 		limit = { country_exists = NKO }
 		NKO = {
 			every_owned_state = {
 				limit = {
 					OR = {
-						state = 527  # stato coreano
-						state = 1028 # stato coreano
-						state = 1048 # stato coreano
+						state = 527  # Korean state
+						state = 1028 # Korean state
+						state = 1048 # Korean state
 					}
 				}
 				KOR = { transfer_state = PREV }
@@ -323,8 +323,8 @@ CHN_occupy_KOR_effect = {
 }
 
 # ============================================================
-#   CHI - la Repubblica Cinese si prende tutta la costa sud-orientale.
-#   Territorio senza cores: resta irredento.
+#   CHI - the Chinese Republic takes the whole south-eastern coast.
+#   Territory without cores: stays irredentist.
 # ============================================================
 CHN_occupy_CHI_effect = {
 
@@ -352,7 +352,7 @@ CHN_occupy_CHI_effect = {
 }
 
 # ============================================================
-#   LA GUERRA CIVILE COMPLETA
+#   THE COMPLETE CIVIL WAR
 # ============================================================
 CHN_civil_war_effect = {
 
@@ -362,7 +362,7 @@ CHN_civil_war_effect = {
 	add_stability = -0.30
 	add_war_support = 0.10
 
-	# --- le sei fazioni prendono territorio e cores ---
+	# --- the six factions take territory and cores ---
 	CHN_spawn_CCR_effect = yes
 	CHN_spawn_CSR_effect = yes
 	CHN_spawn_PXA_effect = yes
@@ -370,17 +370,17 @@ CHN_civil_war_effect = {
 	CHN_spawn_PTA_effect = yes
 	CHN_spawn_TIB_effect = yes
 
-	# --- i vicini si servono ---
+	# --- the neighbors help themselves ---
 	CHN_occupy_RUS_effect = yes
 	CHN_occupy_MON_effect = yes
 	CHN_occupy_KOR_effect = yes
 	CHN_occupy_CHI_effect = yes
 
-	# Non esistono file OOB cinesi in history/units/, quindi ogni tag
-	# crea il proprio template al volo e schiera sulla capitale.
+	# There are no Chinese OOB files in history/units/, so each tag
+	# creates its own template on the fly and deploys on the capital.
 	CHN_civil_war_army_effect = yes
 
-	# --- le guerre: Pechino contro tutte le fazioni ---
+	# --- the wars: Beijing against all factions ---
 	if = { limit = { country_exists = CCR } declare_war_on = { target = CCR type = annex_everything } }
 	if = { limit = { country_exists = CSR } declare_war_on = { target = CSR type = annex_everything } }
 	if = { limit = { country_exists = PXA } declare_war_on = { target = PXA type = annex_everything } }
@@ -388,13 +388,13 @@ CHN_civil_war_effect = {
 	if = { limit = { country_exists = PTA } declare_war_on = { target = PTA type = annex_everything } }
 	if = { limit = { country_exists = TIB } declare_war_on = { target = TIB type = annex_everything } }
 
-	# i due partiti rivali si combattono anche fra loro
+	# the two rival parties also fight each other
 	if = {
 		limit = { country_exists = CCR country_exists = CSR }
 		CCR = { declare_war_on = { target = CSR type = annex_everything } }
 	}
 
-	# le due amministrazioni militari contro i rispettivi separatisti
+	# the two military administrations against their respective separatists
 	if = {
 		limit = { country_exists = PXA country_exists = SIK }
 		PXA = { declare_war_on = { target = SIK type = annex_everything } }
@@ -407,9 +407,9 @@ CHN_civil_war_effect = {
 
 
 # ============================================================
-#   GLI ESERCITI
-#   Separato cosi' si puo' richiamare da solo dal debug, dopo gli
-#   spawn singoli che il territorio lo danno ma le truppe no.
+#   THE ARMIES
+#   Separate so it can be called on its own from debug, after the
+#   single spawns that give the territory but not the troops.
 # ============================================================
 CHN_civil_war_army_effect = {
 
@@ -574,14 +574,14 @@ CHN_civil_war_army_effect = {
 
 
 # ============================================================
-#   ANNULLA TUTTO
-#   La Cina si riprende i sei tag e i territori occupati. Serve
-#   solo al debug, per rifare la prova da capo.
+#   UNDO EVERYTHING
+#   China takes back the six tags and the occupied territories. Only
+#   needed for debug, to redo the test from scratch.
 #
-#   ROOT = la Cina (chi lancia l'effetto), PREV = lo stato in
-#   corso. Non si puo' usare PREV al posto di ROOT: dentro
-#   CCR = { ... } PREV punta a CCR stessa e gli stati tornerebbero
-#   a chi li ha appena persi.
+#   ROOT = China (who launches the effect), PREV = the state
+#   in progress. PREV cannot be used instead of ROOT: inside
+#   CCR = { ... } PREV points to CCR itself and the states would go back
+#   to whoever just lost them.
 # ============================================================
 CHN_civil_war_reset_effect = {
 

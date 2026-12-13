@@ -1,0 +1,80 @@
+# Effects of the Myanmar resistance content.
+
+# Scope PDF: raise one township brigade in a held state
+DVE_MMR_raise_pdf_brigade_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "PDF Township Brigade" } }
+			division_template = {
+				name = "PDF Township Brigade"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			prioritize = { 1235 1236 }
+			create_unit = {
+				division = "name = \"PDF Township Brigade\" division_template = \"PDF Township Brigade\" start_experience_factor = 0.2 start_equipment_factor = 0.7"
+				owner = PREV
+			}
+		}
+	}
+}
+
+# Scope NUG: opinion of the democracies at game start
+DVE_MMR_initial_diplomacy_effect = {
+	every_country = {
+		limit = {
+			OR = {
+				original_tag = USA original_tag = CAN original_tag = ENG original_tag = FRA
+				original_tag = GER original_tag = ITA original_tag = JAP original_tag = AST
+				original_tag = NZL original_tag = HOL original_tag = BEL original_tag = SWE
+				original_tag = NOR original_tag = DEN
+			}
+			OR = {
+				has_government = progressive
+				has_government = liberal
+				has_government = centrist
+				has_government = conservative
+			}
+		}
+		add_opinion_modifier = { target = NUG modifier = DVE_MMR_democratic_sympathy }
+		if = {
+			limit = { country_exists = BRM }
+			add_opinion_modifier = { target = BRM modifier = DVE_MMR_register_notice }
+		}
+	}
+}
+
+# Western democracies punish BRM after the ICJ judgment
+DVE_MMR_western_embargo_effect = {
+	every_country = {
+		limit = {
+			NOT = { original_tag = BRM }
+			NOT = { original_tag = PRC }
+			NOT = { original_tag = RUS }
+			OR = {
+				original_tag = USA original_tag = CAN original_tag = ENG original_tag = FRA
+				original_tag = GER original_tag = ITA original_tag = JAP original_tag = AST
+				original_tag = NZL original_tag = HOL original_tag = BEL original_tag = SWE
+				original_tag = NOR original_tag = DEN
+			}
+			OR = {
+				has_government = progressive
+				has_government = liberal
+				has_government = centrist
+				has_government = conservative
+			}
+		}
+		add_opinion_modifier = { target = BRM modifier = DVE_MMR_icj_condemnation }
+		add_opinion_modifier = { target = BRM modifier = DVE_MMR_icj_trade_ban }
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			send_embargo = BRM
+		}
+	}
+}

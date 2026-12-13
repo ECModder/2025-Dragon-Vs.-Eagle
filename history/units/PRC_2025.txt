@@ -1,0 +1,233 @@
+# ============================================================
+#   CHINA (PRC) - order of battle, 1.1.2025
+#
+#   32 combined arms divisions: 3 combined arms regiments (tank + 2 mechanized
+#   battalions each) + 2 firepower regiments (guns, rockets, anti-tank, air
+#   defence), with engineer, recon, signal and logistics support.
+#   78 mixed brigades in 13 group armies (71st-83rd): 2 heavy, 2 medium, 1 light
+#   and 1 specialised (amphibious / mountain / air assault) per group army.
+#   Provinces are taken from the states each unit is stationed in
+#   (see the comment after every unit: the theatre command).
+#   Generated once by Claude Temp/prc_oob/gen_oob.py; edit by hand from now on.
+# ============================================================
+
+division_template = {
+	name = "Combined Arms Division"
+	regiments = {
+		modern_armor = { x = 0 y = 0 }  mechanized = { x = 0 y = 1 }  mechanized = { x = 0 y = 2 }
+		modern_armor = { x = 1 y = 0 }  mechanized = { x = 1 y = 1 }  mechanized = { x = 1 y = 2 }
+		modern_armor = { x = 2 y = 0 }  mechanized = { x = 2 y = 1 }  mechanized = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }  artillery_brigade = { x = 3 y = 1 }  mot_artillery_brigade = { x = 3 y = 2 }
+		rocket_artillery_brigade = { x = 4 y = 0 }  anti_tank_brigade = { x = 4 y = 1 }  anti_air_brigade = { x = 4 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  signal_company = { x = 0 y = 2 }  logistics_company = { x = 0 y = 3 }  maintenance_company = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "Heavy Combined Arms Brigade"
+	regiments = {
+		modern_armor = { x = 0 y = 0 }  modern_armor = { x = 0 y = 1 }  modern_armor = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }  mechanized = { x = 1 y = 1 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  signal_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Medium Combined Arms Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }  motorized = { x = 0 y = 2 }
+		armored_car = { x = 1 y = 0 }  mot_artillery_brigade = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Light Combined Arms Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }  motorized = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Amphibious Combined Arms Brigade"
+	regiments = {
+		marine = { x = 0 y = 0 }  marine = { x = 0 y = 1 }  marine = { x = 0 y = 2 }
+		amphibious_mechanized = { x = 1 y = 0 }  amphibious_mechanized = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Mountain Combined Arms Brigade"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }  mountaineers = { x = 0 y = 1 }  mountaineers = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }  infantry = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  logistics_company = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Air Assault Brigade"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }  paratrooper = { x = 0 y = 1 }  paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }  motorized = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	# --- 71st Group Army (Eastern Theater) ---
+	division = { name = "1st Heavy Brigade, 71st Group Army" location = 1001 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "2nd Heavy Brigade, 71st Group Army" location = 1083 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "3rd Medium Brigade, 71st Group Army" location = 1104 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "4th Medium Brigade, 71st Group Army" location = 1029 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "5th Light Brigade, 71st Group Army" location = 4079 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "6th Air Assault Brigade, 71st Group Army" location = 1154 division_template = "Air Assault Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+
+	# --- 72nd Group Army (Eastern Theater) ---
+	division = { name = "1st Heavy Brigade, 72nd Group Army" location = 1055 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "2nd Heavy Brigade, 72nd Group Army" location = 7014 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "3rd Medium Brigade, 72nd Group Army" location = 1099 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "4th Medium Brigade, 72nd Group Army" location = 1096 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "5th Light Brigade, 72nd Group Army" location = 10034 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "6th Amphibious Brigade, 72nd Group Army" location = 1146 division_template = "Amphibious Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+
+	# --- 73rd Group Army (Eastern Theater) ---
+	division = { name = "1st Heavy Brigade, 73rd Group Army" location = 1006 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "2nd Heavy Brigade, 73rd Group Army" location = 1036 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "3rd Medium Brigade, 73rd Group Army" location = 1168 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "4th Medium Brigade, 73rd Group Army" location = 1094 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "5th Light Brigade, 73rd Group Army" location = 1053 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+	division = { name = "6th Amphibious Brigade, 73rd Group Army" location = 1195 division_template = "Amphibious Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Eastern Theater
+
+	# --- 74th Group Army (Southern Theater) ---
+	division = { name = "1st Heavy Brigade, 74th Group Army" location = 1078 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "2nd Heavy Brigade, 74th Group Army" location = 1047 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "3rd Medium Brigade, 74th Group Army" location = 994 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+	division = { name = "4th Medium Brigade, 74th Group Army" location = 1120 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+	division = { name = "5th Light Brigade, 74th Group Army" location = 1087 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+	division = { name = "6th Amphibious Brigade, 74th Group Army" location = 1038 division_template = "Amphibious Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+
+	# --- 75th Group Army (Southern Theater) ---
+	division = { name = "1st Heavy Brigade, 75th Group Army" location = 1114 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "2nd Heavy Brigade, 75th Group Army" location = 1023 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "3rd Medium Brigade, 75th Group Army" location = 1469 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+	division = { name = "4th Medium Brigade, 75th Group Army" location = 1172 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+	division = { name = "5th Light Brigade, 75th Group Army" location = 1597 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+	division = { name = "6th Mountain Brigade, 75th Group Army" location = 1625 division_template = "Mountain Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Southern Theater
+
+	# --- 76th Group Army (Western Theater) ---
+	division = { name = "1st Heavy Brigade, 76th Group Army" location = 531 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "2nd Heavy Brigade, 76th Group Army" location = 1630 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "3rd Medium Brigade, 76th Group Army" location = 1976 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+	division = { name = "4th Medium Brigade, 76th Group Army" location = 556 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+	division = { name = "5th Light Brigade, 76th Group Army" location = 5057 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+	division = { name = "6th Mountain Brigade, 76th Group Army" location = 2006 division_template = "Mountain Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+
+	# --- 77th Group Army (Western Theater) ---
+	division = { name = "1st Heavy Brigade, 77th Group Army" location = 1893 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "2nd Heavy Brigade, 77th Group Army" location = 1367 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "3rd Medium Brigade, 77th Group Army" location = 4431 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+	division = { name = "4th Medium Brigade, 77th Group Army" location = 2030 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+	division = { name = "5th Light Brigade, 77th Group Army" location = 1395 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+	division = { name = "6th Mountain Brigade, 77th Group Army" location = 6999 division_template = "Mountain Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Western Theater
+
+	# --- 78th Group Army (Northern Theater) ---
+	division = { name = "1st Heavy Brigade, 78th Group Army" location = 1502 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "2nd Heavy Brigade, 78th Group Army" location = 783 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "3rd Medium Brigade, 78th Group Army" location = 1776 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "4th Medium Brigade, 78th Group Army" location = 1545 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "5th Light Brigade, 78th Group Army" location = 944 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "6th Air Assault Brigade, 78th Group Army" location = 4745 division_template = "Air Assault Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+
+	# --- 79th Group Army (Northern Theater) ---
+	division = { name = "1st Heavy Brigade, 79th Group Army" location = 836 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "2nd Heavy Brigade, 79th Group Army" location = 916 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "3rd Medium Brigade, 79th Group Army" location = 800 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "4th Medium Brigade, 79th Group Army" location = 846 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "5th Light Brigade, 79th Group Army" location = 930 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "6th Amphibious Brigade, 79th Group Army" location = 861 division_template = "Amphibious Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+
+	# --- 80th Group Army (Northern Theater) ---
+	division = { name = "1st Heavy Brigade, 80th Group Army" location = 1184 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "2nd Heavy Brigade, 80th Group Army" location = 10000 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "3rd Medium Brigade, 80th Group Army" location = 1069 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "4th Medium Brigade, 80th Group Army" location = 1200 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "5th Light Brigade, 80th Group Army" location = 10000 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+	division = { name = "6th Air Assault Brigade, 80th Group Army" location = 1084 division_template = "Air Assault Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Northern Theater
+
+	# --- 81st Group Army (Central Theater) ---
+	division = { name = "1st Heavy Brigade, 81st Group Army" location = 1169 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "2nd Heavy Brigade, 81st Group Army" location = 1137 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "3rd Medium Brigade, 81st Group Army" location = 828 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "4th Medium Brigade, 81st Group Army" location = 1188 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "5th Light Brigade, 81st Group Army" location = 1590 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "6th Air Assault Brigade, 81st Group Army" location = 952 division_template = "Air Assault Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+
+	# --- 82nd Group Army (Central Theater) ---
+	division = { name = "1st Heavy Brigade, 82nd Group Army" location = 1134 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "2nd Heavy Brigade, 82nd Group Army" location = 900 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "3rd Medium Brigade, 82nd Group Army" location = 1027 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "4th Medium Brigade, 82nd Group Army" location = 4137 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "5th Light Brigade, 82nd Group Army" location = 1052 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "6th Light Brigade, 82nd Group Army" location = 1034 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+
+	# --- 83rd Group Army (Central Theater) ---
+	division = { name = "1st Heavy Brigade, 83rd Group Army" location = 1004 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "2nd Heavy Brigade, 83rd Group Army" location = 4619 division_template = "Heavy Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "3rd Medium Brigade, 83rd Group Army" location = 1612 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "4th Medium Brigade, 83rd Group Army" location = 1139 division_template = "Medium Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "5th Light Brigade, 83rd Group Army" location = 7167 division_template = "Light Combined Arms Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+	division = { name = "6th Air Assault Brigade, 83rd Group Army" location = 4009 division_template = "Air Assault Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.84 }   # Central Theater
+
+	# --- 32 combined arms divisions (3 combined arms regiments + 2 firepower regiments) ---
+	division = { name = "1st Combined Arms Division" location = 4140 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "2nd Combined Arms Division" location = 4032 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "3rd Combined Arms Division" location = 1180 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "4th Combined Arms Division" location = 1603 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "5th Combined Arms Division" location = 4167 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "6th Combined Arms Division" location = 3830 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Central Theater
+	division = { name = "7th Combined Arms Division" location = 1076 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "8th Combined Arms Division" location = 4013 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "9th Combined Arms Division" location = 1138 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "10th Combined Arms Division" location = 4158 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "11th Combined Arms Division" location = 4148 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "12th Combined Arms Division" location = 12052 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Eastern Theater
+	division = { name = "13th Combined Arms Division" location = 1162 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "14th Combined Arms Division" location = 1131 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "15th Combined Arms Division" location = 4134 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "16th Combined Arms Division" location = 1196 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "17th Combined Arms Division" location = 1070 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Southern Theater
+	division = { name = "18th Combined Arms Division" location = 2091 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "19th Combined Arms Division" location = 7240 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "20th Combined Arms Division" location = 1647 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "21st Combined Arms Division" location = 4925 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "22nd Combined Arms Division" location = 12467 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "23rd Combined Arms Division" location = 4130 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Western Theater
+	division = { name = "24th Combined Arms Division" location = 1588 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "25th Combined Arms Division" location = 892 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "26th Combined Arms Division" location = 1499 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "27th Combined Arms Division" location = 973 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "28th Combined Arms Division" location = 814 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "29th Combined Arms Division" location = 4089 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Northern Theater
+	division = { name = "30th Combined Arms Division" location = 1703 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Border commands
+	division = { name = "31st Combined Arms Division" location = 2010 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Border commands
+	division = { name = "32nd Combined Arms Division" location = 1991 division_template = "Combined Arms Division" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Border commands
+}

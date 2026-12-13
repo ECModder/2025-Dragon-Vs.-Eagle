@@ -1,18 +1,18 @@
 # ============================================================
 #   SOVIET UNION (SOV) - "Civilwar Communist Path"
 #
-#   Questo e' l'albero DI PARTENZA del tag SOV: quello che il
-#   giocatore ha davanti mentre combatte la Seconda Guerra Civile
-#   Russa contro RUS, RUR e NRE.
+#   This is the STARTING tree of tag SOV: the one the
+#   player faces while fighting the Second Civil
+#   War in Russia against RUS, RUR and NRE.
 #
-#   L'ultimo focus, "If Lenin could see us...", si sblocca solo a
-#   guerra civile vinta (Mosca in mano e nessuna guerra aperta con
-#   gli altri tre tag) e sostituisce questo albero con quello
-#   principale:
+#   The last focus, "If Lenin could see us...", unlocks only when the
+#   civil war is won (Moscow held and no open war with
+#   the other three tags) and replaces this tree with the
+#   main one:
 #       load_focus_tree = { tree = soviet_focus keep_completed = no }
 #
-#   L'albero principale (soviet_focus, in soviet_tree.txt) NON si
-#   carica piu' da solo: viene caricato solo da qui.
+#   The main tree (soviet_focus, in soviet_tree.txt) is NOT
+#   loaded by itself anymore: it is loaded only from here.
 # ============================================================
 
 focus_tree = {
@@ -32,7 +32,7 @@ focus_tree = {
 	continuous_focus_position = { x = 200 y = 1400 }
 
 	# ========================================================
-	#   IL FRONTE UNITO
+	#   THE UNITED FRONT
 	# ========================================================
 	focus = {
 		id = SOV_cw_strange_united_front
@@ -43,8 +43,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			# stalinisti, leninisti, trotskisti e consiliaristi nella
-			# stessa trincea: dura finche' dura
+			# Stalinists, Leninists, Trotskyists and councilists in the
+			# same trench: it lasts as long as it lasts
 			add_political_power = 120
 			add_stability = 0.15
 			add_war_support = 0.10
@@ -52,8 +52,8 @@ focus_tree = {
 			add_popularity = { ideology = authoritarian_socialism popularity = 0.02 }
 			add_popularity = { ideology = vanguard_socialism popularity = 0.02 }
 			add_popularity = { ideology = revolutionary_socialism popularity = 0.02 }
-			# create_unit vuole uno scope di STATO: chiamato in scope paese
-			# il gioco lo rifiuta con 'invalid scope state', a ripetizione.
+			# create_unit wants a STATE scope: called in country scope
+			# the game rejects it with 'invalid scope state', repeatedly.
 			217 = {   # Volgograd - Stalingrado
 				create_unit = {
 					division = "name = \"Internatsionalnaya Brigada\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.45 start_equipment_factor = 0.90"
@@ -130,7 +130,7 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   RAMO SINISTRO - IL COMANDO
+	#   LEFT BRANCH - THE COMMAND
 	# ========================================================
 	focus = {
 		id = SOV_cw_centralized_command_center
@@ -170,8 +170,8 @@ focus_tree = {
 		prerequisite = { focus = SOV_cw_centralized_command_center }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# il commissario tiene in linea il reparto, ma qualcuno
-			# finisce al muro per l'esempio
+			# the commissar keeps the unit in line, but someone
+			# ends up against the wall as an example
 			add_war_support = 0.08
 			add_stability = -0.05
 			army_experience = 40
@@ -208,9 +208,9 @@ focus_tree = {
 					value = 1000
 				}
 			}
-			# create_unit vuole uno scope di STATO: chiamato in scope paese
-			# il gioco lo rifiuta con 'invalid scope state', a ripetizione.
-			195 = {   # St. Petersburg - Leningrado; il 79 era la MOLDAVIA, che SOV non possiede nemmeno
+			# create_unit wants a STATE scope: called in country scope
+			# the game rejects it with 'invalid scope state', repeatedly.
+			195 = {   # St. Petersburg - Leningrado; 79 was MOLDAVIA, which SOV does not even own
 				create_unit = {
 					division = "name = \"Internatsionalnaya Brigada\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.45 start_equipment_factor = 0.90"
 					owner = ROOT
@@ -218,8 +218,8 @@ focus_tree = {
 					allow_spawning_on_enemy_provs = no
 				}
 			}
-			# create_unit vuole uno scope di STATO: chiamato in scope paese
-			# il gioco lo rifiuta con 'invalid scope state', a ripetizione.
+			# create_unit wants a STATE scope: called in country scope
+			# the game rejects it with 'invalid scope state', repeatedly.
 			217 = {   # Volgograd - Stalingrado
 				create_unit = {
 					division = "name = \"Internatsionalnaya Brigada\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.45 start_equipment_factor = 0.90"
@@ -233,7 +233,7 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   RAMO CENTRALE - LA PRODUZIONE
+	#   CENTRAL BRANCH - PRODUCTION
 	# ========================================================
 	focus = {
 		id = SOV_cw_new_putilov_workshops
@@ -292,7 +292,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_cw_new_putilov_workshops }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# si spara con quello che c'e', anche col fucile del nonno
+			# they fire with what there is, even grandpa's rifle
 			add_equipment_to_stockpile = { 
 				type = infantry_equipment_1 
 				amount = 8000 
@@ -318,7 +318,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_cw_every_weapon_must_be_used }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# requisizioni, razionamento e fucilazioni: 1918 di nuovo
+			# requisitions, rationing and executions: 1918 all over again
 			add_ideas = war_economy
 			add_stability = -0.10
 			add_war_support = 0.10
@@ -348,7 +348,7 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   RAMO DESTRO - GLI UOMINI
+	#   RIGHT BRANCH - THE MEN
 	# ========================================================
 	focus = {
 		id = SOV_cw_red_guards
@@ -409,8 +409,8 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   LA SPINTA FINALE
-	#   Entrambi chiedono tutti e tre i rami.
+	#   THE FINAL PUSH
+	#   Both require all three branches.
 	# ========================================================
 	focus = {
 		id = SOV_cw_revolutionary_fervor
@@ -469,11 +469,11 @@ focus_tree = {
 	}
 
 	# ========================================================
-	#   LA CHIUSURA - si passa all'albero principale
+	#   THE CLOSURE - switch to the main tree
 	#
 	#   "prerequisites: Civil War Won by SOV. Unlock the Main
-	#   Focustree": disponibile solo con Mosca in mano e nessuna
-	#   guerra aperta con gli altri tre tag russi.
+	#   Focustree": available only with Moscow held and no
+	#   open war with the other three Russian tags.
 	# ========================================================
 	focus = {
 		id = SOV_cw_if_lenin_could_see_us
@@ -486,7 +486,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_cw_revolutionary_vanguard_army }
 
 		available = {
-			owns_state = 219   # Mosca
+			owns_state = 219   # Moscow
 			NOT = { has_war_with = RUS }
 			NOT = { has_war_with = RUR }
 			NOT = { has_war_with = NRE }

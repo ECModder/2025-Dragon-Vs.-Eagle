@@ -1,0 +1,48 @@
+# Spanish civil war spirits (common/scripted_effects/DVE_SPR_civil_war_effects.txt).
+# Pictures are placeholders.
+
+ideas = {
+	country = {
+
+		# Spanish State under siege (SPR)
+		SPR_cw_regime_under_siege = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.10
+				stability_factor = -0.05
+				war_support_factor = 0.10
+			}
+		}
+
+		# Far-right militias of the south (SPF): a zone, not a state
+		SPR_cw_militia_zone = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.25
+				production_speed_buildings_factor = -0.25
+			}
+		}
+
+		# Every breakaway faction (CAT, USR, FAT, GLC, ETA, SPF)
+		SPR_cw_breakaway_state = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+				army_core_defence_factor = 0.15
+				conscription_factor = 0.15
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+	}
+}

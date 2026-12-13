@@ -1,0 +1,208 @@
+add_namespace = dve_engr
+
+# ============================================================
+#   DvE - UK dissolution, English Republic, civil war, elections
+#   Scheduled from common/scripted_effects/DVE_ENG_republic_effects.txt
+#   (ENG_wave1_flavor_effect, ENG_dissolution_start_effect).
+#   All events are news_events fired to ENG (ROOT = ENG), so the
+#   effects run once. Pictures are the crisis panels (placeholders).
+# ============================================================
+
+# ---------- Wave 1 flavour ----------
+news_event = {
+	id = dve_engr.1
+	title = dve_engr.1.t
+	desc = dve_engr.1.d
+	picture = GFX_news_event_DVE_engr_holyrood
+	is_triggered_only = yes
+	option = {
+		name = dve_engr.1.a
+		add_ideas = ENG_energy_blockade
+	}
+}
+
+news_event = {
+	id = dve_engr.2
+	title = dve_engr.2.t
+	desc = dve_engr.2.d
+	picture = GFX_news_event_DVE_engr_belfast
+	is_triggered_only = yes
+	option = {
+		name = dve_engr.2.a
+		add_ideas = ENG_ulster_unrest
+	}
+}
+
+# ---------- Phase 4: the Union breaks up ----------
+news_event = {
+	id = dve_engr.3
+	title = dve_engr.3.t
+	desc = dve_engr.3.d
+	picture = GFX_news_event_DVE_engr_scotland
+	is_triggered_only = yes
+	immediate = { hidden_effect = { ENG_secede_SCO_effect = yes } }
+	option = { name = dve_engr.3.a }
+}
+
+news_event = {
+	id = dve_engr.4
+	title = dve_engr.4.t
+	desc = dve_engr.4.d
+	picture = GFX_news_event_DVE_engr_wales
+	is_triggered_only = yes
+	immediate = { hidden_effect = { ENG_secede_WLS_effect = yes } }
+	option = { name = dve_engr.4.a }
+}
+
+news_event = {
+	id = dve_engr.5
+	title = dve_engr.5.t
+	desc = dve_engr.5.d
+	picture = GFX_news_event_DVE_engr_nir
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			ENG_secede_NIR_effect = yes
+			if = { limit = { has_idea = ENG_ulster_unrest } remove_ideas = ENG_ulster_unrest }
+		}
+	}
+	option = { name = dve_engr.5.a }
+}
+
+news_event = {
+	id = dve_engr.6
+	title = dve_engr.6.t
+	desc = dve_engr.6.d
+	picture = GFX_news_event_DVE_engr_dissolved
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			ENG_dissolution_final_effect = yes
+			if = { limit = { has_idea = ENG_energy_blockade } remove_ideas = ENG_energy_blockade }
+			every_other_country = { news_event = { id = dve_engr.30 } }
+		}
+	}
+	option = { name = dve_engr.6.a }
+}
+
+# ---------- The Crown falls (16-29 April) ----------
+news_event = {
+	id = dve_engr.7
+	title = dve_engr.7.t
+	desc = dve_engr.7.d
+	picture = GFX_news_event_DVE_engr_crown_crisis
+	is_triggered_only = yes
+	option = {
+		name = dve_engr.7.a
+		add_stability = -0.05
+	}
+}
+
+news_event = {
+	id = dve_engr.8
+	title = dve_engr.8.t
+	desc = dve_engr.8.d
+	picture = GFX_news_event_DVE_engr_flight
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			ENG_flight_effect = yes
+			if = { limit = { country_exists = CAN } CAN = { news_event = { id = dve_engr.31 } } }
+		}
+	}
+	option = { name = dve_engr.8.a }
+}
+
+news_event = {
+	id = dve_engr.9
+	title = dve_engr.9.t
+	desc = dve_engr.9.d
+	picture = GFX_news_event_DVE_engr_republic_declared
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			ENG_republic_effect = yes
+			every_other_country = { news_event = { id = dve_engr.32 } }
+		}
+	}
+	option = { name = dve_engr.9.a }
+}
+
+# ---------- The monarchist coup fails, the civil war starts ----------
+news_event = {
+	id = dve_engr.10
+	title = dve_engr.10.t
+	desc = dve_engr.10.d
+	picture = GFX_news_event_DVE_engr_coup
+	is_triggered_only = yes
+	option = {
+		name = dve_engr.10.a
+		ai_chance = { factor = 100 }
+		ENG_civil_war_effect = yes
+	}
+}
+
+# The Republic has won the war.
+news_event = {
+	id = dve_engr.11
+	title = dve_engr.11.t
+	desc = dve_engr.11.d
+	picture = GFX_news_event_DVE_engr_republic_holds
+	is_triggered_only = yes
+	option = {
+		name = dve_engr.11.a
+		add_stability = 0.10
+		add_war_support = 0.10
+		# The focus "The Constituent Elections" is now open.
+		set_country_flag = ENG_election_open
+	}
+}
+
+# The European road: the Internationale has won on the continent.
+news_event = {
+	id = dve_engr.15
+	title = dve_engr.15.t
+	desc = dve_engr.15.d
+	picture = GFX_news_event_DVE_engr_internationale
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = ENG_vanguard_in_power } }
+	option = {
+		name = dve_engr.15.a
+		ai_chance = { factor = 50 }
+		set_global_flag = ENG_vanguard_in_power
+		INT_uprising_seize_power_effect = yes
+	}
+	option = {
+		name = dve_engr.15.b
+		ai_chance = { factor = 50 }
+	}
+}
+
+# ---------- News for the rest of the world ----------
+news_event = {
+	id = dve_engr.30
+	title = dve_engr.30.t
+	desc = dve_engr.30.d
+	picture = GFX_news_event_DVE_engr_no_more
+	is_triggered_only = yes
+	option = { name = dve_engr.30.a }
+}
+
+# Canada hosts the Royal Family.
+news_event = {
+	id = dve_engr.31
+	title = dve_engr.31.t
+	desc = dve_engr.31.d
+	picture = GFX_news_event_DVE_engr_ottawa
+	is_triggered_only = yes
+	option = { name = dve_engr.31.a }
+}
+
+news_event = {
+	id = dve_engr.32
+	title = dve_engr.32.t
+	desc = dve_engr.32.d
+	picture = GFX_news_event_DVE_engr_republic
+	is_triggered_only = yes
+	option = { name = dve_engr.32.a }
+}

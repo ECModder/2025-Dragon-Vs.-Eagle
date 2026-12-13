@@ -1,0 +1,213 @@
+# ============================================================
+#   DvE - European crisis: national spirits
+#   Added and removed by common/scripted_effects/DVE_crisis_effects.txt
+#   and by the decisions in common/decisions/DVE_crisis_decisions.txt.
+#   Icons are vanilla.
+# ============================================================
+
+ideas = {
+	country = {
+
+		# ---------- Hormuz oil shock (one at a time) ----------
+		DVE_crisis_oil_1 = {
+			picture = generic_energy_concern
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.02
+				industrial_capacity_factory = -0.02
+			}
+		}
+		DVE_crisis_oil_2 = {
+			picture = generic_energy_concern
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.04
+				industrial_capacity_factory = -0.05
+				production_factory_max_efficiency_factor = -0.03
+				stability_factor = -0.03
+			}
+		}
+		DVE_crisis_oil_3 = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.06
+				industrial_capacity_factory = -0.08
+				production_factory_max_efficiency_factor = -0.05
+				fuel_gain_factor = -0.15
+				stability_factor = -0.05
+				war_support_factor = -0.02
+			}
+		}
+
+		# ---------- Migration crisis ----------
+		DVE_crisis_mig_1 = {
+			picture = generic_immigration
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.01
+				political_power_factor = -0.03
+			}
+		}
+		DVE_crisis_mig_2 = {
+			picture = generic_immigration
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				consumer_goods_factor = 0.02
+				political_power_factor = -0.05
+			}
+		}
+		DVE_crisis_mig_3 = {
+			picture = generic_immigration
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.03
+				political_power_factor = -0.08
+				war_support_factor = -0.03
+			}
+		}
+
+		# ---------- ReArm Europe (members that joined) ----------
+		DVE_crisis_rearm_1 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.05
+				army_org_factor = 0.03
+				consumer_goods_factor = 0.02
+			}
+		}
+		DVE_crisis_rearm_2 = {
+			picture = partial_economic_mobilisation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.08
+				army_org_factor = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				consumer_goods_factor = 0.04
+			}
+		}
+		DVE_crisis_rearm_3 = {
+			picture = tot_economic_mobilisation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.12
+				army_org_factor = 0.06
+				production_factory_max_efficiency_factor = 0.08
+				consumer_goods_factor = 0.07
+				war_support_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		# ---------- State of siege: bonus, neutral, fatigue ----------
+		DVE_crisis_siege_1 = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.05
+				war_support_factor = -0.02
+				consumer_goods_factor = 0.02
+			}
+		}
+		DVE_crisis_siege_2 = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = -0.06
+				industrial_capacity_factory = -0.02
+				consumer_goods_factor = 0.03
+			}
+		}
+		DVE_crisis_siege_3 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.07
+				war_support_factor = -0.12
+				political_power_factor = -0.10
+				industrial_capacity_factory = -0.05
+				consumer_goods_factor = 0.04
+			}
+		}
+
+		# ---------- Emergency measures (decisions, timed) ----------
+		DVE_crisis_energy_subsidies = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = -0.02
+				political_power_factor = -0.05
+			}
+		}
+		DVE_crisis_deradicalisation = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+				political_power_factor = -0.05
+				research_speed_factor = -0.03
+			}
+		}
+		DVE_crisis_martial_law = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				war_support_factor = -0.05
+				political_power_factor = -0.15
+				consumer_goods_factor = 0.02
+			}
+		}
+		DVE_crisis_emergency_powers = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.02
+				war_support_factor = -0.02
+			}
+		}
+		DVE_crisis_rationing = {
+			picture = generic_stockpile_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = -0.03
+				stability_factor = 0.02
+			}
+		}
+		DVE_crisis_border_controls = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+				consumer_goods_factor = 0.01
+				political_power_factor = -0.03
+			}
+		}
+	}
+}

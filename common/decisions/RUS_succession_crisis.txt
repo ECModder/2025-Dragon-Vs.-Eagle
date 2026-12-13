@@ -1,30 +1,30 @@
 # ============================================================
-#   RUS - La crisi di successione
+#   RUS - The succession crisis
 #
-#   Meccanica del concept "Post Defeated Focus":
-#     "per completare tutti i focus devi prendere una serie di
-#      decisioni per guadagnare tempo e consenso; se non completi
-#      il focus tree di una delle parti prima che il tempo scada,
-#      scoppia la guerra civile."
+#   Mechanic of the concept "Post Defeated Focus":
+#     "to complete all the focuses you must take a series of
+#      decisions to gain time and consensus; if you do not complete
+#      the focus tree of one of the sides before time runs out,
+#      civil war breaks out."
 #
-#   STRUTTURA
-#   1) RUS_succession_countdown - la missione col conto alla
-#      rovescia. E' selectable_mission = yes cosi' la barra del
-#      tempo residuo resta sempre visibile in cima alla categoria.
-#   2) Due decisioni che comprano giorni.
-#   3) Dodici decisioni di consenso, tre per ciascuna delle quattro
-#      fazioni: qui il giocatore sceglie con chi stare.
+#   STRUCTURE
+#   1) RUS_succession_countdown - the mission with the count-
+#      down. It is selectable_mission = yes so the bar of the
+#      remaining time is always visible at the top of the category.
+#   2) Two decisions that buy days.
+#   3) Twelve consensus decisions, three for each of the four
+#      factions: here the player chooses whom to side with.
 #
-#   Completare il ramo di una fazione nell'albero post-sconfitta
-#   imposta RUS_pd_clean_coup_done e chiude la crisi. Se il tempo
-#   scade prima, parte RUS_second_civil_war_effect (definito in
+#   Completing a faction's branch in the post-defeat tree
+#   sets RUS_pd_clean_coup_done and closes the crisis. If time
+#   runs out first, RUS_second_civil_war_effect starts (defined in
 #   common/scripted_effects/DVE_RUS_effects.txt).
 # ============================================================
 
 RUS_succession_crisis_category = {
 
 	# ==========================================================
-	#   IL CONTO ALLA ROVESCIA
+	#   THE COUNTDOWN
 	# ==========================================================
 	RUS_succession_countdown = {
 
@@ -32,7 +32,7 @@ RUS_succession_crisis_category = {
 		allowed = { original_tag = RUS }
 		priority = 1000
 
-		# si chiude completando il ramo di una fazione
+		# closes by completing a faction's branch
 		available = {
 			has_country_flag = RUS_pd_clean_coup_done
 		}
@@ -66,7 +66,7 @@ RUS_succession_crisis_category = {
 	}
 
 	# ==========================================================
-	#   COMPRARE TEMPO
+	#   BUYING TIME
 	# ==========================================================
 	RUS_delay_the_congress = {
 
@@ -124,18 +124,18 @@ RUS_succession_crisis_category = {
 	}
 
 	# ==========================================================
-	#   LE QUATTRO FAZIONI
+	#   THE FOUR FACTIONS
 	#
-	#   Una decisione per fazione. Ognuna alza i tre gruppi
-	#   ideologici che compongono quel blocco, secondo la
-	#   ripartizione delle dodici ideologie della mod:
+	#   One decision per faction. Each raises the three ideological
+	#   groups that make up that bloc, according to the
+	#   split of the mod's twelve ideologies:
 	#     SOV  totalitarian + authoritarian + vanguard + revolutionary
 	#     RUR  progressive  + centrist + conservative
 	#     RUS  reactionary  + authoritarianism + autocracy
 	#     NRE  absolutism   + ultranationalism + fundamentalism
 	# ==========================================================
 
-	# --- SOV - i socialisti -----------------------------------
+	# --- SOV - the socialists ---------------------------------
 	RUS_back_the_socialists = {
 		icon = GFX_decision_generic_civil_support
 		allowed = { original_tag = RUS }
@@ -159,7 +159,7 @@ RUS_succession_crisis_category = {
 		ai_will_do = { base = 10 }
 	}
 
-	# --- RUR - i democratici ----------------------------------
+	# --- RUR - the democrats ----------------------------------
 	RUS_back_the_democrats = {
 		icon = GFX_decision_generic_form_nation
 		allowed = { original_tag = RUS }
@@ -182,7 +182,7 @@ RUS_succession_crisis_category = {
 		ai_will_do = { base = 10 }
 	}
 
-	# --- RUS - il governo di Mosca ----------------------------
+	# --- RUS - the Moscow government --------------------------
 	RUS_back_the_government = {
 		icon = GFX_decision_generic_political_address
 		allowed = { original_tag = RUS }
@@ -205,7 +205,7 @@ RUS_succession_crisis_category = {
 		ai_will_do = { base = 15 }
 	}
 
-	# --- NRE - i bianchi e i nazbol ---------------------------
+	# --- NRE - the whites and the nazbols ---------------------------
 	RUS_back_the_nationalists = {
 		icon = GFX_decision_generic_arrest
 		allowed = { original_tag = RUS }

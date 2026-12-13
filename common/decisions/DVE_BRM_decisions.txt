@@ -1,0 +1,147 @@
+# Myanmar junta: war in the countryside, conscription, jade money and Russian fuel.
+
+DVE_BRM_war_category = {
+
+	DVE_BRM_air_strikes = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = BRM }
+		cost = 20
+		days_re_enable = 90
+		fire_only_once = no
+		visible = {
+			country_exists = PDF
+			has_war_with = PDF
+		}
+		available = { fuel_ratio > 0.1 }
+		complete_effect = {
+			add_fuel = -1500
+			air_experience = 5
+			PDF = {
+				add_war_support = -0.02
+				if = {
+					limit = { NOT = { has_idea = DVE_PDF_burned_villages } }
+					add_timed_idea = { idea = DVE_PDF_burned_villages days = 90 }
+				}
+			}
+			DVE_BRM_outrage_effect = yes
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DVE_BRM_four_cuts_operation = {
+		icon = GFX_decision_generic_scorched_earth
+		allowed = { original_tag = BRM }
+		cost = 40
+		days_re_enable = 180
+		fire_only_once = no
+		visible = {
+			has_country_flag = DVE_BRM_four_cuts_unlocked
+			country_exists = PDF
+			has_war_with = PDF
+		}
+		complete_effect = {
+			add_stability = -0.02
+			DVE_BRM_four_cuts_effect = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	DVE_BRM_clear_the_roads = {
+		icon = GFX_decision_generic_motorized
+		allowed = { original_tag = BRM }
+		cost = 30
+		days_re_enable = 180
+		fire_only_once = no
+		visible = { has_country_flag = DVE_BRM_convoys_unlocked }
+		available = { has_war = yes }
+		complete_effect = {
+			if = {
+				limit = { has_idea = DVE_MMR_ambushed_convoys }
+				remove_ideas = DVE_MMR_ambushed_convoys
+			}
+			add_timed_idea = { idea = DVE_BRM_counter_offensive days = 90 }
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { add = 20 has_idea = DVE_MMR_ambushed_convoys }
+		}
+	}
+
+	DVE_BRM_conscription_intake = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = BRM }
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		available = { has_war = yes }
+		complete_effect = {
+			add_manpower = 15000
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { add = 15 has_manpower < 20000 }
+		}
+	}
+
+	DVE_BRM_jade_auction = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = BRM }
+		cost = 15
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_fuel = 2000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DVE_BRM_russian_fuel = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = BRM }
+		cost = 30
+		days_re_enable = 120
+		fire_only_once = no
+		visible = { country_exists = RUS }
+		available = {
+			NOT = { has_war_with = RUS }
+		}
+		complete_effect = {
+			add_fuel = 5000
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { add = 20 fuel_ratio < 0.3 }
+		}
+	}
+
+	# Ask China to broker a ceasefire with the Three Brotherhood Alliance
+	DVE_BRM_ask_for_kunming = {
+		icon = GFX_decision_generic_political_address
+		allowed = { original_tag = BRM }
+		cost = 25
+		days_re_enable = 270
+		fire_only_once = no
+		visible = {
+			country_exists = TFA
+			TFA = { has_war_with = BRM }
+		}
+		available = {
+			country_exists = PRC
+			NOT = { has_war_with = PRC }
+			is_in_faction = no
+			TFA = { is_in_faction = no }
+		}
+		complete_effect = {
+			custom_effect_tooltip = DVE_BRM_ask_for_kunming_tt
+			hidden_effect = {
+				PRC = { country_event = { id = dve_mmrcn.13 hours = 24 } }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 2 is_historical_focus_on = no surrender_progress > 0.2 }
+		}
+	}
+}

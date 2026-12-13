@@ -1,0 +1,13 @@
+# DvE - China party structure: the engine runs from on_daily_PRC (init on the first day, so it also works on old saves).
+# Dated plenums use a date window + a global flag, like DVE_ITA_almasri_on_actions.txt. No on_startup.
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			DVE_PRC_init_effect = yes
+			if = {
+				limit = { has_country_flag = DVE_PRC_init_done }
+				DVE_PRC_daily_effect = yes
+			}
+		}
+	}
+}

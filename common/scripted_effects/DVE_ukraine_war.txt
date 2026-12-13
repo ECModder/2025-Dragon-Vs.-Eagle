@@ -1,48 +1,48 @@
 # ============================================================
-#   DvE - LA GUERRA D'UCRAINA
+#   DvE - THE WAR IN UKRAINE
 #
-#   Il gioco parte con RUS e UKR gia' in guerra (on_startup, in
+#   The game starts with RUS and UKR already at war (on_startup, in
 #   common/on_actions/DVE_on_actions.txt).
 #
-#   MECCANICA, sul modello della guerra italo-etiope del gioco
-#   base: una missione a tempo con una scala di obiettivi.
+#   MECHANICS, modelled on the game's Italo-Ethiopian war
+#   base: a timed mission with a ladder of objectives.
 #
-#   RUSSIA - 278 giorni per, in quest'ordine:
-#     1) tenere le quattro regioni del Donbass  (Kherson,
+#   RUSSIA - 278 days to, in this order:
+#     1) hold the four regions of Donbass  (Kherson,
 #        Zaporozhe, Donetsk, Lugansk)
-#     2) prendere Odessa
-#     3) prendere Kiev
+#     2) take Odessa
+#     3) take Kiev
 #
-#   UCRAINA - gli stessi 278 giorni per, in quest'ordine:
-#     1) riprendere le quattro regioni del Donbass
-#     2) riprendere la Crimea
-#     3) portare la guerra in Russia (Rostov o Belgorod)
+#   UKRAINE - the same 278 days to, in this order:
+#     1) retake the four regions of Donbass
+#     2) retake Crimea
+#     3) bring the war into Russia (Rostov or Belgorod)
 #
-#   I TRE ESITI
-#     A) Kiev cade                -> trattato di vittoria a linea
-#        fissa (Novorossiya + fascia di Kharkov) e cio' che resta
-#        dell'Ucraina diventa un puppet russo con capitale a Kiev
-#     B) il Donbass torna ucraino -> "Lost in Ukraine": trattato,
-#        albero post-sconfitta, crisi di successione
-#     C) scadono i 278 giorni     -> pace bianca
+#   THE THREE OUTCOMES
+#     A) Kiev falls               -> victory treaty with a
+#           fixed line (Novorossiya + Kharkov strip) and what is left
+#           of Ukraine becomes a Russian puppet with capital in Kiev
+#     B) Donbass returns to Ukraine -> "Lost in Ukraine": treaty,
+#           post-defeat tree, succession crisis
+#     C) the 278 days run out     -> white peace
 #
-#   Gli obiettivi NON sono controllati qui: sono missioni con
+#   The objectives are NOT checked here: they are missions
 #   selectable_mission = no in common/decisions/DVE_ukraine_war.txt,
-#   che si completano da sole appena la condizione e' vera.
-#   Ogni esito e' protetto da una flag, quindi non puo' avvenire
-#   due volte.
+#   that complete themselves as soon as the condition is true.
+#   Each outcome is protected by a flag, so it cannot happen
+#   twice.
 # ============================================================
 
-# --- gli stati che contano ---
+# --- the states that matter ---
 #   Donbass  1168 Skadovsk (occupied Kherson) | 200 Zaporozhe | 227 Donetsk | 228 Lugansk
 #            196 Kherson (right bank) is Ukrainian from day one
 #   Crimea   137 + 1171 Sevastopol
-#   Ucraina  192 Odessa  | 202 Kiev
+#   Ukraine  192 Odessa  | 202 Kiev
 #   Russia   218 Rostov  | 240 Belgorod
 
 
 # ============================================================
-#   1) L'INIZIO - chiamato da on_startup in scope RUS
+#   1) THE START - called from on_startup in RUS scope
 # ============================================================
 DVE_ukraine_war_start_effect = {
 
@@ -51,12 +51,12 @@ DVE_ukraine_war_start_effect = {
 
 	declare_war_on = { target = UKR type = annex_everything }
 
-	# Il Donbass Mosca lo tiene gia' a inizio partita: il primo
-	# obiettivo e' la posizione di partenza, non una conquista.
-	# Va segnato subito, in silenzio, altrimenti Odessa resta
-	# bloccata per sempre - il controllo degli obiettivi gira su
-	# on_state_control_changed, e se nessuno stato cambia mano non
-	# scatta mai.
+	# Moscow already holds Donbass at game start: the first
+	# objective is the starting position, not a conquest.
+	# It must be marked right away, silently, otherwise Odessa stays
+	# blocked forever - the objectives check runs on
+	# on_state_control_changed, and if no state changes hands it
+	# never fires.
 	if = {
 		limit = {
 			controls_state = 1168
@@ -70,13 +70,13 @@ DVE_ukraine_war_start_effect = {
 
 
 # ============================================================
-#   3) ESITO A - Kiev cade
+#   3) OUTCOME A - Kiev falls
 # ============================================================
 RUS_ukraine_victory_effect = {
 
-	# Stessa protezione degli altri due esiti: se la corsa agli
-	# obiettivi e lo scadere dei 278 giorni cadessero lo stesso
-	# giorno, la guerra finisce una volta sola.
+	# Same protection as the other two outcomes: if the race to the
+	# objectives and the expiry of the 278 days fell on the same
+	# day, the war ends only once.
 	if = {
 		limit = { NOT = { has_country_flag = RUS_ukraine_war_over } }
 
@@ -84,23 +84,23 @@ RUS_ukraine_victory_effect = {
 		set_country_flag = RUS_won_the_war_in_ukraine
 		UKR = { set_country_flag = UKR_ukraine_war_over }
 
-		# Prima si chiude la guerra, poi si applica il trattato: a
-		# pace fatta il controllo torna ai proprietari, quindi gli
-		# stati annessi passano a Mosca gia' con proprieta' E
-		# controllo giusti, senza occupazioni residue.
+		# First the war is closed, then the treaty is applied: at
+		# peace control goes back to the owners, so the
+		# annexed states pass to Moscow already with correct ownership AND
+		# control, with no leftover occupations.
 		white_peace = UKR
 
-		# I confini sono scritti nel trattato, non decisi da dove
-		# si sono fermate le divisioni.
+		# The borders are written in the treaty, not decided by where
+		# the divisions stopped.
 		RUS_won_war_settlement_effect = yes
 
-		# Il governo amico a Kiev arriva per ultimo, sull'Ucraina
-		# gia' ridotta ai confini del trattato. Non e' un governo
-		# eletto ne' un partito: e' un'amministrazione militare
-		# d'occupazione, installata da Mosca sopra un esercito che
-		# ha appena perso la guerra - da qui autocracy, non uno dei
-		# quattro socialismi. Il nome che ne esce ("Ukrainian State")
-		# e' gia' in UKR_ideology_names_l_english.yml.
+		# The friendly government in Kiev comes last, on a Ukraine
+		# already reduced to the treaty borders. It is not a government
+		# elected nor a party: it is a military administration
+		# of occupation, installed by Moscow over an army that
+		# has just lost the war - hence autocracy, not one of the
+		# four socialisms. The name that comes out ("Ukrainian State")
+		# is already in UKR_ideology_names_l_english.yml.
 		puppet = UKR
 		UKR = {
 			set_politics = {
@@ -120,8 +120,8 @@ RUS_ukraine_victory_effect = {
 
 
 # ============================================================
-#   4) ESITO B - il Donbass torna ucraino: "Lost in Ukraine"
-#      Fa esattamente cio' che fa la decisione di debug
+#   4) OUTCOME B - Donbass returns to Ukraine: "Lost in Ukraine"
+#      Does exactly what the debug decision does
 #      DVE_debug_lost_ukraine.
 # ============================================================
 RUS_ukraine_defeat_effect = {
@@ -132,8 +132,8 @@ RUS_ukraine_defeat_effect = {
 
 	white_peace = UKR
 
-	# il trattato prima, l'albero dopo: e' l'ordine che tiene
-	# anche la decisione di debug
+	# the treaty first, the tree after: it is the order that
+	# the debug decision also follows
 	RUS_lost_war_settlement_effect = yes
 	load_focus_tree = { tree = russian_defeated_focus keep_completed = no }
 	set_country_flag = RUS_lost_the_war_in_ukraine
@@ -145,9 +145,9 @@ RUS_ukraine_defeat_effect = {
 
 
 # ============================================================
-#   5) ESITO C - scadono i 278 giorni: pace bianca
-#      Protetto da flag: la chiamano entrambe le missioni, ma
-#      succede una volta sola.
+#   5) OUTCOME C - the 278 days run out: white peace
+#      Protected by a flag: both missions call it, but
+#      it happens only once.
 # ============================================================
 DVE_ukraine_white_peace_effect = {
 
@@ -160,10 +160,10 @@ DVE_ukraine_white_peace_effect = {
 
 		white_peace = UKR
 
-		# Una guerra che non si e' vinta e' una guerra che si e' persa:
-		# anche la pace bianca porta all'albero post-sconfitta e alla
-		# crisi che ne segue. Il trattato pero' NON si applica - nessuno
-		# ha ceduto territori.
+		# A war that was not won is a war that was lost:
+		# white peace also leads to the post-defeat tree and to the
+		# crisis that follows. The treaty is NOT applied - nobody
+		# has ceded territories.
 		load_focus_tree = { tree = russian_defeated_focus keep_completed = no }
 		set_country_flag = RUS_lost_the_war_in_ukraine
 

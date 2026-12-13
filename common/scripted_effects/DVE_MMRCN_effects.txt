@@ -1,0 +1,330 @@
+# China policy towards Myanmar: border, talks, truces and the rare earth triangle.
+
+# One-time setup, PRC scope: the Yunnan gates start shut for the KIA and the Alliance
+DVE_MMRCN_init_effect = {
+	set_global_flag = DVE_MMRCN_initialised
+	set_variable = { global.DVE_MMRCN_tension = 30 }
+	set_country_flag = { flag = DVE_MMRCN_cycle_lock days = 120 value = 1 }
+	DVE_MMRCN_close_border_effect = yes
+	# The Wa are not blockaded at the start
+	if = {
+		limit = { country_exists = UWS }
+		UWS = {
+			remove_ideas = DVE_MMRCN_yunnan_blockade
+			remove_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+}
+
+DVE_MMRCN_close_border_effect = {
+	set_global_flag = DVE_MMR_yunnan_closed
+	if = {
+		limit = { country_exists = TFA }
+		TFA = {
+			if = {
+				limit = { NOT = { has_idea = DVE_MMRCN_yunnan_blockade } }
+				add_ideas = DVE_MMRCN_yunnan_blockade
+			}
+			add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+	if = {
+		limit = { country_exists = UWS }
+		UWS = {
+			if = {
+				limit = { NOT = { has_idea = DVE_MMRCN_yunnan_blockade } }
+				add_ideas = DVE_MMRCN_yunnan_blockade
+			}
+			add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+	if = {
+		limit = { country_exists = KIA }
+		KIA = {
+			if = {
+				limit = { NOT = { has_idea = DVE_MMRCN_yunnan_blockade } }
+				add_ideas = DVE_MMRCN_yunnan_blockade
+			}
+			add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+}
+
+DVE_MMRCN_open_border_effect = {
+	clr_global_flag = DVE_MMR_yunnan_closed
+	if = {
+		limit = { country_exists = TFA }
+		TFA = {
+			if = {
+				limit = { has_idea = DVE_MMRCN_yunnan_blockade }
+				remove_ideas = DVE_MMRCN_yunnan_blockade
+			}
+			remove_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+	if = {
+		limit = { country_exists = UWS }
+		UWS = {
+			if = {
+				limit = { has_idea = DVE_MMRCN_yunnan_blockade }
+				remove_ideas = DVE_MMRCN_yunnan_blockade
+			}
+			remove_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+	if = {
+		limit = { country_exists = KIA }
+		KIA = {
+			if = {
+				limit = { has_idea = DVE_MMRCN_yunnan_blockade }
+				remove_ideas = DVE_MMRCN_yunnan_blockade
+			}
+			remove_opinion_modifier = { target = PRC modifier = DVE_MMRCN_border_closed }
+		}
+	}
+}
+
+# TFA scope: Alliance stands down in the north only, the war goes on
+DVE_MMRCN_north_deal_effect = {
+	set_country_flag = DVE_MMRCN_north_deal
+	add_timed_idea = { idea = DVE_MMRCN_northern_ceasefire days = 180 }
+	if = {
+		limit = { has_idea = DVE_MMRCN_yunnan_blockade }
+		remove_ideas = DVE_MMRCN_yunnan_blockade
+	}
+}
+
+# TFA scope: ceasefire on the current front line, then a truce that can be broken later
+DVE_MMRCN_full_truce_effect = {
+	# Whole states held by one side change hands, so the ceasefire freezes them
+	every_state = {
+		limit = { is_owned_by = BRM is_controlled_by = TFA }
+		TFA = { transfer_state = PREV }
+	}
+	every_state = {
+		limit = { is_owned_by = TFA is_controlled_by = BRM }
+		BRM = { transfer_state = PREV }
+	}
+	white_peace = BRM
+	set_truce = { target = BRM days = 180 }
+	set_country_flag = DVE_MMRCN_truce_signed
+	clr_country_flag = DVE_MMRCN_truce_expiry_seen
+	set_country_flag = { flag = DVE_MMRCN_truce_running days = 181 value = 1 }
+	if = {
+		limit = { has_idea = DVE_MMRCN_yunnan_blockade }
+		remove_ideas = DVE_MMRCN_yunnan_blockade
+	}
+}
+
+# TFA scope: war on the junta again after a full truce
+DVE_MMRCN_resume_war_effect = {
+	clr_country_flag = DVE_MMRCN_truce_signed
+	clr_country_flag = DVE_MMRCN_truce_running
+	if = {
+		limit = {
+			country_exists = BRM
+			NOT = { has_war_with = BRM }
+		}
+		declare_war_on = { target = BRM type = annex_everything }
+	}
+}
+
+# TFA scope: the MNDAA hands Lashio back
+DVE_MMRCN_leave_lashio_effect = {
+	if = {
+		limit = { owns_state = 997 controls_state = 997 }
+		set_capital = { state = 997 remember_old_capital = no }
+	}
+	if = {
+		limit = { owns_state = 1237 controls_state = 1237 }
+		1238 = { teleport_armies = { limit = { tag = TFA } to_state = 1237 } }
+	}
+	else = {
+		1238 = { teleport_armies = { limit = { tag = TFA } } }
+	}
+	BRM = { transfer_state = 1238 }
+}
+
+# TFA scope: the TNLA gives up Mogok
+DVE_MMRCN_leave_mogok_effect = {
+	if = {
+		limit = {
+			capital_scope = { state = 1237 }
+			owns_state = 997
+		}
+		set_capital = { state = 997 remember_old_capital = no }
+	}
+	1237 = { teleport_armies = { limit = { tag = TFA } } }
+	BRM = { transfer_state = 1237 }
+}
+
+DVE_MMRCN_clamp_tension_effect = {
+	clamp_variable = { var = global.DVE_MMRCN_tension min = 0 max = 100 }
+}
+
+# PRC scope: one quarter of heavy rare earth trade
+DVE_MMRCN_royalty_cycle_effect = {
+	if = {
+		limit = {
+			country_exists = BRM
+			OR = {
+				has_global_flag = DVE_MMR_yunnan_closed
+				has_global_flag = DVE_MMRCN_stamps_refused
+				check_variable = { global.DVE_MMRCN_tension > 74 }
+			}
+		}
+		# No shipments this quarter
+		if = {
+			limit = { NOT = { has_idea = DVE_MMRCN_rare_earth_shortage } }
+			add_timed_idea = { idea = DVE_MMRCN_rare_earth_shortage days = 89 }
+		}
+		add_to_variable = { global.DVE_MMRCN_tension = -10 }
+		country_event = { id = dve_mmrcn.31 hours = 6 }
+	}
+	else_if = {
+		limit = { country_exists = BRM }
+		if = {
+			limit = { NOT = { has_idea = DVE_MMRCN_rare_earth_flow } }
+			add_timed_idea = { idea = DVE_MMRCN_rare_earth_flow days = 89 }
+		}
+		add_to_variable = { global.DVE_MMRCN_tension = -5 }
+		if = {
+			limit = {
+				country_exists = KIA
+				KIA = { controls_state = 1240 }
+			}
+			# Kachin mines the ore, the junta stamps it, the Wa broker part of it
+			KIA = {
+				add_political_power = 15
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 600 }
+			}
+			BRM = {
+				add_political_power = 10
+				add_fuel = 1500
+			}
+			if = {
+				limit = { country_exists = UWS }
+				UWS = {
+					add_political_power = 10
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 200 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				country_exists = UWS
+				UWS = { controls_state = 1240 }
+			}
+			UWS = {
+				add_political_power = 20
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+			}
+			BRM = {
+				add_political_power = 10
+				add_fuel = 1500
+			}
+		}
+		else = {
+			# Whoever else holds the mines, the junta only gets paid if it holds them
+			if = {
+				limit = { BRM = { controls_state = 1240 } }
+				BRM = {
+					add_political_power = 25
+					add_fuel = 3000
+				}
+			}
+		}
+	}
+	DVE_MMRCN_clamp_tension_effect = yes
+}
+
+# PRC scope, daily
+DVE_MMRCN_daily_effect = {
+	# Rare earth quarter
+	if = {
+		limit = { NOT = { has_country_flag = DVE_MMRCN_cycle_lock } }
+		set_country_flag = { flag = DVE_MMRCN_cycle_lock days = 90 value = 1 }
+		DVE_MMRCN_royalty_cycle_effect = yes
+	}
+
+	# Tension high enough for Beijing to step in
+	if = {
+		limit = {
+			check_variable = { global.DVE_MMRCN_tension > 59 }
+			NOT = { has_country_flag = DVE_MMRCN_tension_lock }
+			country_exists = BRM
+		}
+		set_country_flag = { flag = DVE_MMRCN_tension_lock days = 150 value = 1 }
+		country_event = { id = dve_mmrcn.30 hours = 12 }
+	}
+
+	# April 2025: the MNDAA leaves Lashio
+	if = {
+		limit = {
+			date > 2025.4.20
+			country_exists = TFA
+			country_exists = BRM
+			TFA = {
+				has_country_flag = { flag = DVE_MMRCN_north_deal days > 80 }
+				NOT = { has_country_flag = DVE_MMRCN_lashio_asked }
+				owns_state = 1238
+				controls_state = 1238
+				has_war_with = BRM
+			}
+		}
+		TFA = {
+			set_country_flag = DVE_MMRCN_lashio_asked
+			country_event = { id = dve_mmrcn.7 hours = 6 }
+		}
+	}
+
+	# October 2025: the TNLA signs and leaves Mogok
+	if = {
+		limit = {
+			date > 2025.10.28
+			country_exists = TFA
+			country_exists = BRM
+			TFA = {
+				has_country_flag = { flag = DVE_MMRCN_north_deal days > 150 }
+				NOT = { has_country_flag = DVE_MMRCN_mogok_asked }
+				owns_state = 1237
+				controls_state = 1237
+				has_war_with = BRM
+			}
+		}
+		TFA = {
+			set_country_flag = DVE_MMRCN_mogok_asked
+			country_event = { id = dve_mmrcn.9 hours = 6 }
+		}
+	}
+
+	# A full truce has run out
+	if = {
+		limit = {
+			country_exists = TFA
+			country_exists = BRM
+			TFA = {
+				has_country_flag = DVE_MMRCN_truce_signed
+				NOT = { has_country_flag = DVE_MMRCN_truce_running }
+				NOT = { has_country_flag = DVE_MMRCN_truce_expiry_seen }
+				NOT = { has_war_with = BRM }
+			}
+		}
+		TFA = {
+			set_country_flag = DVE_MMRCN_truce_expiry_seen
+			country_event = { id = dve_mmrcn.12 hours = 6 }
+		}
+	}
+
+	# The corridor is cut when the junta loses Kyaukphyu
+	if = {
+		limit = {
+			has_global_flag = DVE_MMR_cmec_open
+			country_exists = BRM
+			NOT = { BRM = { controls_state = 1243 } }
+			NOT = { has_country_flag = DVE_MMRCN_corridor_alarm }
+		}
+		set_country_flag = { flag = DVE_MMRCN_corridor_alarm days = 365 value = 1 }
+		country_event = { id = dve_mmrcn.40 hours = 12 }
+	}
+}

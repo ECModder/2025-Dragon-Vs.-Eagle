@@ -1,28 +1,28 @@
 # ============================================================
-#   DvE - IL SOVNARKOM E LE TRE CORRENTI
+#   DvE - THE SOVNARKOM AND THE THREE CURRENTS
 #
-#   FASE 0 - Formazione
+#   PHASE 0 - Formation
 #     dve_sovnarkom.1  Sovnarkom Restored
-#     Tre giorni dopo lo scoppio della guerra civile.
+#     Three days after the outbreak of the civil war.
 #
-#   TUTTI I RITARDI SONO CONTATI DALLO SCOPPIO DELLA GUERRA
-#   CIVILE, non uno dall'altro: li programma in blocco
+#   ALL DELAYS ARE COUNTED FROM THE OUTBREAK OF THE CIVIL
+#   WAR, not one from another: it schedules them all at once
 #   SOV_sovnarkom_chain_effect
 #   (common/scripted_effects/DVE_sovnarkom_effects.txt).
 #
-#   FASE 1 - Consolidamento (una per corrente)
-#     dve_sovnarkom.2  The Return of the Soyuz       +10 giorni
-#     dve_sovnarkom.3  The Vanguard Reorganizes      +11 giorni
-#     dve_sovnarkom.4  The Flowering of Levoradikaly +12 giorni
+#   PHASE 1 - Consolidation (one per current)
+#     dve_sovnarkom.2  The Return of the Soyuz       +10 days
+#     dve_sovnarkom.3  The Vanguard Reorganizes      +11 days
+#     dve_sovnarkom.4  The Flowering of Levoradikaly +12 days
 #
-#   Ogni corrente puo' essere assecondata o tenuta a bada. Chi la
-#   asseconda le da' popolarita' e alza una country flag
-#   (SOV_backed_stalinists / _leninists / _trotskyists), che serve
-#   piu' avanti per sapere chi ha in mano l'apparato.
+#   Each current can be indulged or kept in check. Whoever
+#   indulges it gives it popularity and raises a country flag
+#   (SOV_backed_stalinists / _leninists / _trotskyists), which is used
+#   later to know who holds the apparatus.
 #
-#   NOTA: titoli e testi sono quelli dati dai dev. Gli effetti
-#   delle opzioni non erano specificati: quelli qui sotto sono una
-#   proposta, si cambiano senza toccare il resto.
+#   NOTE: titles and texts are the ones given by the devs. The effects
+#   of the options were not specified: the ones below are a
+#   proposal, they can be changed without touching the rest.
 # ============================================================
 
 add_namespace = dve_sovnarkom
@@ -30,12 +30,12 @@ add_namespace = dve_sovnarkom
 
 
 # ============================================================
-#   SENTINELLA (nascosto)
-#   La catena parte gia' da RUS_second_civil_war_effect, ma solo
-#   per quella strada. Questo evento la fa partire comunque SOV
-#   venga al mondo - altro effetto, console, debug - purche' non
-#   sia gia' stata programmata.
-#   La flag SOV_sovnarkom_scheduled evita il doppio innesco.
+#   SENTINEL (hidden)
+#   The chain already starts from RUS_second_civil_war_effect, but only
+#   by that route. This event starts it anyway whenever SOV
+#   comes into being - other effect, console, debug - as long as it has not
+#   already been scheduled.
+#   The flag SOV_sovnarkom_scheduled prevents a double trigger.
 # ============================================================
 country_event = {
 	id = dve_sovnarkom.0
@@ -59,7 +59,7 @@ country_event = {
 }
 
 # ============================================================
-#   FASE 0 - Sovnarkom Restored
+#   PHASE 0 - Sovnarkom Restored
 # ============================================================
 country_event = {
 	id = dve_sovnarkom.1
@@ -84,7 +84,7 @@ country_event = {
 
 
 # ============================================================
-#   FASE 1 - gli stalinisti (totalitarian_socialism)
+#   PHASE 1 - the Stalinists (totalitarian_socialism)
 # ============================================================
 country_event = {
 	id = dve_sovnarkom.2
@@ -94,7 +94,7 @@ country_event = {
 
 	is_triggered_only = yes
 
-	# --- assecondare la KPRF ---
+	# --- indulging the KPRF ---
 	option = {
 		name = dve_sovnarkom.2.a
 		ai_chance = { factor = 50 }
@@ -107,7 +107,7 @@ country_event = {
 		add_political_power = -50
 	}
 
-	# --- il Sovnarkom resta sopra le correnti ---
+	# --- the Sovnarkom stays above the currents ---
 	option = {
 		name = dve_sovnarkom.2.b
 		ai_chance = { factor = 50 }
@@ -119,7 +119,7 @@ country_event = {
 
 
 # ============================================================
-#   FASE 1 - i leninisti (vanguard_socialism)
+#   PHASE 1 - the Leninists (vanguard_socialism)
 # ============================================================
 country_event = {
 	id = dve_sovnarkom.3
@@ -129,7 +129,7 @@ country_event = {
 
 	is_triggered_only = yes
 
-	# --- consegnare loro l'apparato ---
+	# --- handing them the apparatus ---
 	option = {
 		name = dve_sovnarkom.3.a
 		ai_chance = { factor = 50 }
@@ -153,7 +153,7 @@ country_event = {
 
 
 # ============================================================
-#   FASE 1 - i trotskisti (revolutionary_socialism)
+#   PHASE 1 - the Trotskyists (revolutionary_socialism)
 # ============================================================
 country_event = {
 	id = dve_sovnarkom.4
@@ -163,7 +163,7 @@ country_event = {
 
 	is_triggered_only = yes
 
-	# --- ridare l'Armata Rossa ai commissari ---
+	# --- giving the Red Army back to the commissars ---
 	option = {
 		name = dve_sovnarkom.4.a
 		ai_chance = { factor = 50 }

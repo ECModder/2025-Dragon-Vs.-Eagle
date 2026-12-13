@@ -1,25 +1,24 @@
 # ============================================================
 #   DvE - Political Actions
 #
-#   Questo file SOSTITUISCE common/decisions/political_decisions.txt
-#   del gioco base. L'originale era interamente costruito sulle vecchie
-#   ideologie vanilla (fascism / democratic / communism / neutrality),
-#   che in questa mod non esistono piu': le sue decisioni erano quindi
-#   gia' non funzionanti e producevano errori nel log.
+#   This file REPLACES common/decisions/political_decisions.txt
+#   of the base game. The original was entirely built on the old
+#   vanilla ideologies (fascism / democratic / communism / neutrality),
+#   that no longer exist in DvE.
 #
-#   Le vecchie azioni ideologiche (Anti-Fascist / Anti-Democratic /
-#   Anti-Communist / Anti-Neutrality Raids, i quattro Ban Party e le
-#   quattro Press Censorship) sono state rimosse e rimpiazzate dai
-#   quattro raid qui sotto, allineati ai 12 gruppi ideologici DvE.
+#   The old ideological actions (Anti-Fascist / Anti-Democratic /
+#   Anti-Communist / Anti-Neutrality Raids, the four Ban Party and the
+#   four Press Censorship) were removed and replaced by the
+#   four raids below, aligned with the DvE ideology groups.
 #
-#   "Improved Worker Conditions" NON e' qui: sta in
-#   common/decisions/_generic_decisions.txt del gioco base e resta
-#   invariato, come richiesto.
+#   "Improved Worker Conditions" is NOT here: it is in
+#   common/decisions/_generic_decisions.txt of the base game and stays
+#   unchanged.
 # ============================================================
 
 political_actions = {
 
-	# --- sinistra radicale ---------------------------------------
+	# --- radical left ---------------------------------------
 	anti_radicals_raids = {
 
 		icon = generic_civil_support
@@ -29,6 +28,7 @@ political_actions = {
 			NOT = { has_government = authoritarian_socialism }
 			NOT = { has_government = revolutionary_socialism }
 			NOT = { has_government = vanguard_socialism }
+				NOT = { has_government = anarchism }
 		}
 
 		available = {
@@ -37,6 +37,7 @@ political_actions = {
 				authoritarian_socialism > 0.05
 				revolutionary_socialism > 0.05
 				vanguard_socialism > 0.05
+					anarchism > 0.05
 			}
 		}
 
@@ -56,7 +57,7 @@ political_actions = {
 		}
 	}
 
-	# --- blocco democratico --------------------------------------
+	# --- 'democratic' bloc ------------------------------------
 	anti_democratic_raids = {
 
 		icon = generic_civil_support
@@ -93,7 +94,7 @@ political_actions = {
 		}
 	}
 
-	# --- destra illiberale ---------------------------------------
+	# --- illiberal right ------------------------------------
 	anti_illiberals_raids = {
 
 		icon = generic_civil_support
@@ -127,7 +128,7 @@ political_actions = {
 		}
 	}
 
-	# --- estremismi -----------------------------------------------
+	# --- extremisms -----------------------------------------------
 	anti_extremists_raids = {
 
 		icon = generic_civil_support

@@ -1,0 +1,316 @@
+# ============================================================
+#   DvE - European crisis: player measures and debug tools
+#   Numbers: DVE_crisis_config.txt. Texts: DVE_crisis_l_english.yml.
+#   A measure adds a timed spirit that the weekly tick reads as
+#   relief (DVE_crisis_country_tick_effect).
+# ============================================================
+
+DVE_crisis_category = {
+
+	# Shows the meter in its description.
+	DVE_crisis_status = {
+		icon = GFX_decision_generic_political_address
+		allowed = { always = yes }
+		visible = { has_country_flag = DVE_crisis_active }
+		available = { always = no }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { base = 0 }
+	}
+
+	# --- oil ---
+	DVE_crisis_dec_energy_subsidies = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { always = yes }
+		visible = { check_variable = { global.DVE_crisis_oil > 0 } }
+		available = {
+			has_political_power > 99
+			NOT = { has_idea = DVE_crisis_energy_subsidies }
+		}
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_timed_idea = { idea = DVE_crisis_energy_subsidies days = 90 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	# --- radicals ---
+	DVE_crisis_dec_deradicalisation = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { always = yes }
+		visible = { always = yes }
+		available = {
+			has_political_power > 74
+			NOT = { has_idea = DVE_crisis_deradicalisation }
+		}
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_timed_idea = { idea = DVE_crisis_deradicalisation days = 90 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	# --- migration ---
+	DVE_crisis_dec_border_controls = {
+		icon = GFX_decision_generic_military
+		allowed = { always = yes }
+		visible = { check_variable = { global.DVE_crisis_mig > 0 } }
+		available = {
+			has_political_power > 49
+			NOT = { has_idea = DVE_crisis_border_controls }
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 200
+		complete_effect = {
+			add_timed_idea = { idea = DVE_crisis_border_controls days = 180 }
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	# --- state of siege: emergency laws (unlocked by the siege) ---
+	DVE_crisis_dec_martial_law = {
+		icon = GFX_decision_generic_arrest
+		allowed = { always = yes }
+		visible = { has_global_flag = DVE_crisis_siege }
+		available = {
+			has_political_power > 149
+			NOT = { has_idea = DVE_crisis_martial_law }
+		}
+		cost = 150
+		fire_only_once = no
+		days_re_enable = 150
+		complete_effect = {
+			add_timed_idea = { idea = DVE_crisis_martial_law days = 120 }
+			# the streets harden: the fringes gain from it
+			DVE_crisis_radicalise_effect = yes
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	DVE_crisis_dec_emergency_powers = {
+		icon = GFX_decision_generic_speech
+		allowed = { always = yes }
+		visible = { has_global_flag = DVE_crisis_siege }
+		available = {
+			has_political_power > 99
+			NOT = { has_idea = DVE_crisis_emergency_powers }
+		}
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 150
+		complete_effect = {
+			add_timed_idea = { idea = DVE_crisis_emergency_powers days = 120 }
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	DVE_crisis_dec_rationing = {
+		icon = GFX_decision_generic_welfare
+		allowed = { always = yes }
+		visible = { has_global_flag = DVE_crisis_siege }
+		available = {
+			has_political_power > 59
+			NOT = { has_idea = DVE_crisis_rationing }
+		}
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_timed_idea = { idea = DVE_crisis_rationing days = 100 }
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	# --- ReArm Europe: joint procurement for the members that joined ---
+	DVE_crisis_rearm_procurement = {
+		icon = GFX_decision_generic_tank
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = DVE_crisis_rearm_joined
+			check_variable = { global.DVE_crisis_rearm > 1 }
+		}
+		available = { has_political_power > 119 }
+		cost = 120
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 }
+			# the bill lands on the street
+			add_to_variable = { DVE_crisis_instab = 2 }
+		}
+		ai_will_do = { base = 2 }
+	}
+}
+
+
+# ============================================================
+#   DEBUG - console 'debug' shows them for every country.
+# ============================================================
+DVE_crisis_debug_category = {
+
+	# Phase 0 now (oil level 1).
+	DVE_crisis_dbg_p0 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { NOT = { has_global_flag = DVE_crisis_started } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = DVE_crisis_init } }
+				DVE_crisis_init_effect = yes
+			}
+			DVE_crisis_phase0_effect = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Phase 1 now: the meter starts everywhere.
+	DVE_crisis_dbg_p1 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = {
+			has_global_flag = DVE_crisis_started
+			NOT = { has_global_flag = DVE_crisis_p1 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = { DVE_crisis_phase1_effect = yes }
+		ai_will_do = { base = 0 }
+	}
+
+	# Phase 2 now: the state of siege.
+	DVE_crisis_dbg_siege = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = {
+			has_global_flag = DVE_crisis_p1
+			NOT = { has_global_flag = DVE_crisis_siege }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = { DVE_crisis_phase2_effect = yes }
+		ai_will_do = { base = 0 }
+	}
+
+	# One step of the engine, 28 days later (dates, feeds, ticks).
+	DVE_crisis_dbg_skip = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = DVE_crisis_init }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { DVE_crisis_debug_skip_effect = yes }
+		ai_will_do = { base = 0 }
+	}
+
+	# Every country in play to the level-2 / level-3 / level-4 line.
+	DVE_crisis_dbg_meter_2 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = DVE_crisis_p1 }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			every_country = {
+				limit = { DVE_crisis_in_play = yes }
+				set_variable = { DVE_crisis_instab = 40 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+	DVE_crisis_dbg_meter_3 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = DVE_crisis_p1 }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			every_country = {
+				limit = { DVE_crisis_in_play = yes }
+				set_variable = { DVE_crisis_instab = 65 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+	DVE_crisis_dbg_meter_4 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = DVE_crisis_p1 }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			every_country = {
+				limit = { DVE_crisis_in_play = yes }
+				set_variable = { DVE_crisis_instab = 90 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# First wave on my own country, no waiting.
+	DVE_crisis_dbg_w1 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = {
+			DVE_crisis_in_play = yes
+			NOT = { has_country_flag = DVE_crisis_w1_started }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = { DVE_crisis_w1_start_effect = yes }
+		ai_will_do = { base = 0 }
+	}
+
+	# Second wave on my own country: the civil war now.
+	DVE_crisis_dbg_collapse = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { DVE_crisis_in_play = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { DVE_crisis_collapse_effect = yes }
+		ai_will_do = { base = 0 }
+	}
+
+	# Status window with the global counters.
+	DVE_crisis_dbg_status = {
+		icon = GFX_decision_generic_political_address
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = DVE_crisis_init }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { country_event = { id = dve_crisis.40 } }
+		ai_will_do = { base = 0 }
+	}
+
+	# Stops the whole crisis.
+	DVE_crisis_dbg_end = {
+		icon = GFX_decision_generic_break_treaty
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = DVE_crisis_init }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { DVE_crisis_end_effect = yes }
+		ai_will_do = { base = 0 }
+	}
+}

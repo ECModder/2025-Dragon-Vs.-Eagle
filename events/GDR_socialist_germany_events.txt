@@ -1,0 +1,131 @@
+# Congress of Councils of socialist Germany (GDR). Fired by GDR_all_german_congress;
+# gdr_congress.6 by every group root of the tree.
+
+add_namespace = gdr_congress
+
+country_event = {
+	id = gdr_congress.1
+	title = gdr_congress.1.t
+	desc = gdr_congress.1.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	option = {
+		name = gdr_congress.1.a
+		country_event = { id = gdr_congress.2 days = 1 }
+	}
+}
+
+country_event = {
+	id = gdr_congress.2
+	title = gdr_congress.2.t
+	desc = gdr_congress.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = gdr_congress.2.a
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.05 }
+		add_popularity = { ideology = anarchism popularity = 0.04 }
+		add_popularity = { ideology = vanguard_socialism popularity = -0.03 }
+		country_event = { id = gdr_congress.3 days = 1 }
+	}
+	option = {
+		name = gdr_congress.2.b
+		add_popularity = { ideology = vanguard_socialism popularity = 0.04 }
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.04 }
+		country_event = { id = gdr_congress.3 days = 1 }
+	}
+	option = {
+		name = gdr_congress.2.c
+		add_popularity = { ideology = progressive popularity = 0.06 }
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.02 }
+		add_popularity = { ideology = vanguard_socialism popularity = -0.03 }
+		country_event = { id = gdr_congress.3 days = 1 }
+	}
+}
+
+country_event = {
+	id = gdr_congress.3
+	title = gdr_congress.3.t
+	desc = gdr_congress.3.d
+	picture = GFX_report_event_communist_party_leadership
+	is_triggered_only = yes
+	option = {
+		name = gdr_congress.3.a
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.06 }
+		add_stability = 0.02
+		country_event = { id = gdr_congress.4 days = 1 }
+	}
+	option = {
+		name = gdr_congress.3.b
+		add_popularity = { ideology = vanguard_socialism popularity = 0.06 }
+		country_event = { id = gdr_congress.4 days = 1 }
+	}
+	option = {
+		name = gdr_congress.3.c
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.05 }
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.03 }
+		country_event = { id = gdr_congress.4 days = 1 }
+	}
+}
+
+country_event = {
+	id = gdr_congress.4
+	title = gdr_congress.4.t
+	desc = gdr_congress.4.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = gdr_congress.4.a
+		set_country_flag = GDR_congress_moscow
+		add_popularity = { ideology = totalitarian_socialism popularity = 0.03 }
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.02 }
+		country_event = { id = gdr_congress.5 days = 1 }
+	}
+	option = {
+		name = gdr_congress.4.b
+		set_country_flag = GDR_congress_rome
+		add_popularity = { ideology = vanguard_socialism popularity = 0.03 }
+		add_popularity = { ideology = revolutionary_socialism popularity = 0.02 }
+		country_event = { id = gdr_congress.5 days = 1 }
+	}
+	option = {
+		name = gdr_congress.4.c
+		set_country_flag = GDR_congress_german_road
+		add_popularity = { ideology = authoritarian_socialism popularity = 0.02 }
+		add_popularity = { ideology = progressive popularity = 0.03 }
+		country_event = { id = gdr_congress.5 days = 1 }
+	}
+}
+
+country_event = {
+	id = gdr_congress.5
+	title = gdr_congress.5.t
+	desc = gdr_congress.5.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = gdr_congress.5.a
+		set_country_flag = GDR_congress_done
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = gdr_congress.6
+	title = gdr_congress.6.t
+	desc = gdr_congress.6.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = gdr_congress.6.a
+		add_stability = -0.03
+		add_political_power = 50
+	}
+	option = {
+		name = gdr_congress.6.b
+		add_political_power = -50
+		add_stability = 0.05
+		add_timed_idea = { idea = GDR_rectification days = 90 }
+	}
+}

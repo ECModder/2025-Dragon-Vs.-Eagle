@@ -1,0 +1,1033 @@
+# ============================================================
+#   DvE - European Union Core Scripted Effects
+#   Fully compliant with HOI4 Clausewitz script syntax
+# ============================================================
+
+# Initialization effect (run at game start)
+DVE_eu_init_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = DVE_eu_initialized } }
+		set_global_flag = DVE_eu_initialized
+		set_variable = { global.DVE_eu_member_count = 27 }
+		set_variable = { global.DVE_eu_total_pop_weight = 4480 }
+		set_variable = { global.DVE_eu_qmv_pop_threshold = 2912 }
+		set_variable = { global.DVE_eu_qmv_states_threshold = 15 }
+		set_variable = { global.DVE_eu_council_presidency = 1 }
+		set_variable = { global.DVE_eu_council_proposal_active = 1 }
+		set_variable = { global.DVE_eu_council_proposal_type = 1 }
+
+		# Initialize Member States
+		GER = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 96 }
+			set_variable = { DVE_eu_council_weight = 832 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		FRA = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 79 }
+			set_variable = { DVE_eu_council_weight = 678 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		ITA = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 76 }
+			set_variable = { DVE_eu_council_weight = 590 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		SPA = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 59 }
+			set_variable = { DVE_eu_council_weight = 474 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		POL = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 52 }
+			set_variable = { DVE_eu_council_weight = 378 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		ROM = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 33 }
+			set_variable = { DVE_eu_council_weight = 191 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		HOL = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 29 }
+			set_variable = { DVE_eu_council_weight = 176 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		BEL = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 21 }
+			set_variable = { DVE_eu_council_weight = 116 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		CZE = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 21 }
+			set_variable = { DVE_eu_council_weight = 107 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		GRE = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 21 }
+			set_variable = { DVE_eu_council_weight = 104 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		HUN = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 21 }
+			set_variable = { DVE_eu_council_weight = 96 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		POR = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 21 }
+			set_variable = { DVE_eu_council_weight = 103 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		SWE = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 21 }
+			set_variable = { DVE_eu_council_weight = 104 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		AUS = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 19 }
+			set_variable = { DVE_eu_council_weight = 90 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		BUL = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 17 }
+			set_variable = { DVE_eu_council_weight = 65 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		DEN = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 14 }
+			set_variable = { DVE_eu_council_weight = 58 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_schengen_member
+		}
+		FIN = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 14 }
+			set_variable = { DVE_eu_council_weight = 55 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		SLO = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 14 }
+			set_variable = { DVE_eu_council_weight = 54 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		IRE = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 13 }
+			set_variable = { DVE_eu_council_weight = 51 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+		}
+		CRO = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 12 }
+			set_variable = { DVE_eu_council_weight = 39 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		LIT = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 11 }
+			set_variable = { DVE_eu_council_weight = 28 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		LAT = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 8 }
+			set_variable = { DVE_eu_council_weight = 19 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		SLV = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 8 }
+			set_variable = { DVE_eu_council_weight = 21 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		EST = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 7 }
+			set_variable = { DVE_eu_council_weight = 13 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		CYP = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 6 }
+			set_variable = { DVE_eu_council_weight = 9 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+		}
+		LUX = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 6 }
+			set_variable = { DVE_eu_council_weight = 6 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+		MLT = {
+			set_country_flag = DVE_eu_member
+			add_ideas = DVE_eu_member_spirit
+			set_variable = { DVE_eu_ep_seats = 6 }
+			set_variable = { DVE_eu_council_weight = 5 }
+			set_variable = { DVE_eu_integration = 100 }
+			set_variable = { DVE_eu_council_vote = 2 }
+			set_country_flag = DVE_eu_eurozone_member
+			add_ideas = DVE_eu_eurozone_spirit
+			set_country_flag = DVE_eu_schengen_member
+		}
+
+		# Initialize Candidate States
+		UKR = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 65 }
+			set_variable = { DVE_eu_crit_rule_of_law = 65 }
+			set_variable = { DVE_eu_crit_democracy = 70 }
+			set_variable = { DVE_eu_crit_market = 65 }
+			set_variable = { DVE_eu_crit_acquis = 60 }
+		}
+		MOL = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 55 }
+			set_variable = { DVE_eu_crit_rule_of_law = 55 }
+			set_variable = { DVE_eu_crit_democracy = 60 }
+			set_variable = { DVE_eu_crit_market = 55 }
+			set_variable = { DVE_eu_crit_acquis = 50 }
+		}
+		GEO = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 45 }
+			set_variable = { DVE_eu_crit_rule_of_law = 45 }
+			set_variable = { DVE_eu_crit_democracy = 50 }
+			set_variable = { DVE_eu_crit_market = 45 }
+			set_variable = { DVE_eu_crit_acquis = 40 }
+		}
+		MNT = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 70 }
+			set_variable = { DVE_eu_crit_rule_of_law = 70 }
+			set_variable = { DVE_eu_crit_democracy = 75 }
+			set_variable = { DVE_eu_crit_market = 70 }
+			set_variable = { DVE_eu_crit_acquis = 65 }
+		}
+		SER = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 50 }
+			set_variable = { DVE_eu_crit_rule_of_law = 50 }
+			set_variable = { DVE_eu_crit_democracy = 55 }
+			set_variable = { DVE_eu_crit_market = 50 }
+			set_variable = { DVE_eu_crit_acquis = 45 }
+		}
+		ALB = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 50 }
+			set_variable = { DVE_eu_crit_rule_of_law = 50 }
+			set_variable = { DVE_eu_crit_democracy = 55 }
+			set_variable = { DVE_eu_crit_market = 50 }
+			set_variable = { DVE_eu_crit_acquis = 45 }
+		}
+		MAC = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 50 }
+			set_variable = { DVE_eu_crit_rule_of_law = 50 }
+			set_variable = { DVE_eu_crit_democracy = 55 }
+			set_variable = { DVE_eu_crit_market = 50 }
+			set_variable = { DVE_eu_crit_acquis = 45 }
+		}
+		BOS = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 40 }
+			set_variable = { DVE_eu_crit_rule_of_law = 40 }
+			set_variable = { DVE_eu_crit_democracy = 45 }
+			set_variable = { DVE_eu_crit_market = 40 }
+			set_variable = { DVE_eu_crit_acquis = 35 }
+		}
+		TUR = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 30 }
+			set_variable = { DVE_eu_crit_rule_of_law = 30 }
+			set_variable = { DVE_eu_crit_democracy = 35 }
+			set_variable = { DVE_eu_crit_market = 30 }
+			set_variable = { DVE_eu_crit_acquis = 25 }
+		}
+		KOS = {
+			set_country_flag = DVE_eu_candidate
+			add_ideas = DVE_eu_candidate_spirit
+			set_variable = { DVE_eu_integration = 30 }
+			set_variable = { DVE_eu_crit_rule_of_law = 30 }
+			set_variable = { DVE_eu_crit_democracy = 35 }
+			set_variable = { DVE_eu_crit_market = 30 }
+			set_variable = { DVE_eu_crit_acquis = 25 }
+		}
+
+		# Calculate seats and Council votes
+		DVE_eu_parliament_recalc_effect = yes
+		DVE_eu_qmv_check_effect = yes
+	}
+}
+
+# Country-level delegation seat calculation based on national party popularities
+DVE_eu_country_delegation_calc_effect = {
+	# Raw party popularities mapped to ideological shares
+	set_temp_variable = { p_tot_soc = party_popularity@totalitarian_socialism }
+	set_temp_variable = { p_auth_soc = party_popularity@authoritarian_socialism }
+	set_temp_variable = { p_vang_soc = party_popularity@vanguard_socialism }
+	set_temp_variable = { p_rev_soc = party_popularity@revolutionary_socialism }
+	set_temp_variable = { p_prog = party_popularity@progressive }
+	set_temp_variable = { p_lib = party_popularity@liberal }
+	set_temp_variable = { p_cent = party_popularity@centrist }
+	set_temp_variable = { p_cons = party_popularity@conservative }
+	set_temp_variable = { p_react = party_popularity@reactionary }
+	set_temp_variable = { p_auth = party_popularity@authoritarianism }
+	set_temp_variable = { p_ultra = party_popularity@ultranationalism }
+	set_temp_variable = { p_abs = party_popularity@absolutism }
+	set_temp_variable = { p_auto = party_popularity@autocracy }
+	set_temp_variable = { p_fund = party_popularity@fundamentalism }
+
+	# Group 1: The Left (Frame 2)
+	set_variable = { eu_sh_1 = p_rev_soc }
+	add_to_variable = { eu_sh_1 = p_vang_soc }
+	set_temp_variable = { half_auth_soc = p_auth_soc }
+	multiply_variable = { half_auth_soc = 0.5 }
+	add_to_variable = { eu_sh_1 = half_auth_soc }
+
+	# Group 2: Greens/EFA (Frame 3)
+	set_variable = { eu_sh_2 = p_prog }
+	multiply_variable = { eu_sh_2 = 0.4 }
+
+	# Group 3: S&D (Frame 4)
+	set_variable = { eu_sh_3 = p_prog }
+	multiply_variable = { eu_sh_3 = 0.6 }
+	add_to_variable = { eu_sh_3 = half_auth_soc }
+
+	# Group 4: Renew (Frame 5)
+	set_variable = { eu_sh_4 = p_lib }
+	set_temp_variable = { half_cent = p_cent }
+	multiply_variable = { half_cent = 0.4 }
+	add_to_variable = { eu_sh_4 = half_cent }
+
+	# Group 5: EPP (Frame 6)
+	set_variable = { eu_sh_5 = p_cons }
+	multiply_variable = { eu_sh_5 = 0.7 }
+	set_temp_variable = { epp_cent = p_cent }
+	multiply_variable = { epp_cent = 0.6 }
+	add_to_variable = { eu_sh_5 = epp_cent }
+
+	# Group 6: ECR (Frame 7)
+	set_variable = { eu_sh_6 = p_cons }
+	multiply_variable = { eu_sh_6 = 0.3 }
+	set_temp_variable = { ecr_react = p_react }
+	multiply_variable = { ecr_react = 0.5 }
+	add_to_variable = { eu_sh_6 = ecr_react }
+	set_temp_variable = { ecr_auth = p_auth }
+	multiply_variable = { ecr_auth = 0.4 }
+	add_to_variable = { eu_sh_6 = ecr_auth }
+
+	# Group 7: ID (Frame 8)
+	set_variable = { eu_sh_7 = p_react }
+	multiply_variable = { eu_sh_7 = 0.5 }
+	add_to_variable = { eu_sh_7 = p_ultra }
+	set_temp_variable = { id_auth = p_auth }
+	multiply_variable = { id_auth = 0.4 }
+	add_to_variable = { eu_sh_7 = id_auth }
+
+	# Group 8: NI (Frame 9)
+	set_variable = { eu_sh_8 = p_tot_soc }
+	add_to_variable = { eu_sh_8 = p_abs }
+	add_to_variable = { eu_sh_8 = p_auto }
+	add_to_variable = { eu_sh_8 = p_fund }
+	set_temp_variable = { ni_auth = p_auth }
+	multiply_variable = { ni_auth = 0.2 }
+	add_to_variable = { eu_sh_8 = ni_auth }
+
+	# Total share
+	set_variable = { eu_sh_tot = 0 }
+	add_to_variable = { eu_sh_tot = eu_sh_1 }
+	add_to_variable = { eu_sh_tot = eu_sh_2 }
+	add_to_variable = { eu_sh_tot = eu_sh_3 }
+	add_to_variable = { eu_sh_tot = eu_sh_4 }
+	add_to_variable = { eu_sh_tot = eu_sh_5 }
+	add_to_variable = { eu_sh_tot = eu_sh_6 }
+	add_to_variable = { eu_sh_tot = eu_sh_7 }
+	add_to_variable = { eu_sh_tot = eu_sh_8 }
+	if = { limit = { check_variable = { eu_sh_tot < 0.01 } } set_variable = { eu_sh_tot = 1.0 } }
+
+	# If country has seats, distribute them proportionately
+	set_variable = { my_seats = DVE_eu_ep_seats }
+	if = { limit = { check_variable = { my_seats < 1 } } set_variable = { my_seats = 20 } }
+
+	set_variable = { my_allocated = 0 }
+	set_variable = { DVE_eu_ep_del_1 = eu_sh_1 }
+	divide_variable = { DVE_eu_ep_del_1 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_1 = my_seats }
+	round_variable = DVE_eu_ep_del_1
+	add_to_variable = { my_allocated = DVE_eu_ep_del_1 }
+	set_variable = { DVE_eu_ep_del_2 = eu_sh_2 }
+	divide_variable = { DVE_eu_ep_del_2 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_2 = my_seats }
+	round_variable = DVE_eu_ep_del_2
+	add_to_variable = { my_allocated = DVE_eu_ep_del_2 }
+	set_variable = { DVE_eu_ep_del_3 = eu_sh_3 }
+	divide_variable = { DVE_eu_ep_del_3 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_3 = my_seats }
+	round_variable = DVE_eu_ep_del_3
+	add_to_variable = { my_allocated = DVE_eu_ep_del_3 }
+	set_variable = { DVE_eu_ep_del_4 = eu_sh_4 }
+	divide_variable = { DVE_eu_ep_del_4 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_4 = my_seats }
+	round_variable = DVE_eu_ep_del_4
+	add_to_variable = { my_allocated = DVE_eu_ep_del_4 }
+	set_variable = { DVE_eu_ep_del_5 = eu_sh_5 }
+	divide_variable = { DVE_eu_ep_del_5 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_5 = my_seats }
+	round_variable = DVE_eu_ep_del_5
+	add_to_variable = { my_allocated = DVE_eu_ep_del_5 }
+	set_variable = { DVE_eu_ep_del_6 = eu_sh_6 }
+	divide_variable = { DVE_eu_ep_del_6 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_6 = my_seats }
+	round_variable = DVE_eu_ep_del_6
+	add_to_variable = { my_allocated = DVE_eu_ep_del_6 }
+	set_variable = { DVE_eu_ep_del_7 = eu_sh_7 }
+	divide_variable = { DVE_eu_ep_del_7 = eu_sh_tot }
+	multiply_variable = { DVE_eu_ep_del_7 = my_seats }
+	round_variable = DVE_eu_ep_del_7
+	add_to_variable = { my_allocated = DVE_eu_ep_del_7 }
+	# Group 8 (NI) gets the remainder so total is exact
+	set_variable = { DVE_eu_ep_del_8 = my_seats }
+	subtract_from_variable = { DVE_eu_ep_del_8 = my_allocated }
+	if = { limit = { check_variable = { DVE_eu_ep_del_8 < 0 } } set_variable = { DVE_eu_ep_del_8 = 0 } }
+}
+
+# Parliament European totals recalculation effect
+DVE_eu_parliament_recalc_effect = {
+	# Reset global seat totals
+	set_variable = { global.DVE_eu_ep_group_seats_1 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_2 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_3 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_4 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_5 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_6 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_7 = 0 }
+	set_variable = { global.DVE_eu_ep_group_seats_8 = 0 }
+
+	# Recalculate each member state and accumulate
+	GER = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	FRA = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	ITA = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	SPA = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	POL = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	ROM = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	HOL = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	BEL = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	CZE = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	GRE = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	HUN = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	POR = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	SWE = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	AUS = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	BUL = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	DEN = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	FIN = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	SLO = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	IRE = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	CRO = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	LIT = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	LAT = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	SLV = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	EST = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	CYP = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	LUX = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+	MLT = {
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+
+	# Make sure the sum equals exactly 705 by adjusting Group 8 (NI)
+	set_variable = { global.eu_sum_allocated = 0 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_1 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_2 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_3 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_4 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_5 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_6 }
+	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_7 }
+	set_variable = { global.DVE_eu_ep_group_seats_8 = 705 }
+	subtract_from_variable = { global.DVE_eu_ep_group_seats_8 = global.eu_sum_allocated }
+	if = { limit = { check_variable = { global.DVE_eu_ep_group_seats_8 < 0 } } set_variable = { global.DVE_eu_ep_group_seats_8 = 0 } }
+
+	# Calculate Cumulative thresholds for seat coloring
+	set_variable = { global.DVE_eu_ep_cum_1 = global.DVE_eu_ep_group_seats_1 }
+	set_variable = { global.DVE_eu_ep_cum_2 = global.DVE_eu_ep_cum_1 }
+	add_to_variable = { global.DVE_eu_ep_cum_2 = global.DVE_eu_ep_group_seats_2 }
+	set_variable = { global.DVE_eu_ep_cum_3 = global.DVE_eu_ep_cum_2 }
+	add_to_variable = { global.DVE_eu_ep_cum_3 = global.DVE_eu_ep_group_seats_3 }
+	set_variable = { global.DVE_eu_ep_cum_4 = global.DVE_eu_ep_cum_3 }
+	add_to_variable = { global.DVE_eu_ep_cum_4 = global.DVE_eu_ep_group_seats_4 }
+	set_variable = { global.DVE_eu_ep_cum_5 = global.DVE_eu_ep_cum_4 }
+	add_to_variable = { global.DVE_eu_ep_cum_5 = global.DVE_eu_ep_group_seats_5 }
+	set_variable = { global.DVE_eu_ep_cum_6 = global.DVE_eu_ep_cum_5 }
+	add_to_variable = { global.DVE_eu_ep_cum_6 = global.DVE_eu_ep_group_seats_6 }
+	set_variable = { global.DVE_eu_ep_cum_7 = global.DVE_eu_ep_cum_6 }
+	add_to_variable = { global.DVE_eu_ep_cum_7 = global.DVE_eu_ep_group_seats_7 }
+
+	# Calculate percentages for display (seats * 100 / 705)
+	set_variable = { global.DVE_eu_ep_group_pct_1 = global.DVE_eu_ep_group_seats_1 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_1 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_1 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_1
+	set_variable = { global.DVE_eu_ep_group_pct_2 = global.DVE_eu_ep_group_seats_2 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_2 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_2 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_2
+	set_variable = { global.DVE_eu_ep_group_pct_3 = global.DVE_eu_ep_group_seats_3 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_3 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_3 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_3
+	set_variable = { global.DVE_eu_ep_group_pct_4 = global.DVE_eu_ep_group_seats_4 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_4 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_4 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_4
+	set_variable = { global.DVE_eu_ep_group_pct_5 = global.DVE_eu_ep_group_seats_5 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_5 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_5 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_5
+	set_variable = { global.DVE_eu_ep_group_pct_6 = global.DVE_eu_ep_group_seats_6 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_6 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_6 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_6
+	set_variable = { global.DVE_eu_ep_group_pct_7 = global.DVE_eu_ep_group_seats_7 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_7 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_7 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_7
+	set_variable = { global.DVE_eu_ep_group_pct_8 = global.DVE_eu_ep_group_seats_8 }
+	multiply_variable = { global.DVE_eu_ep_group_pct_8 = 100 }
+	divide_variable = { global.DVE_eu_ep_group_pct_8 = 705 }
+	round_variable = global.DVE_eu_ep_group_pct_8
+
+	# Pro-European Coalition seats (S&D 3 + Renew 4 + EPP 5)
+	set_variable = { global.DVE_eu_ep_coalition_seats = global.DVE_eu_ep_group_seats_3 }
+	add_to_variable = { global.DVE_eu_ep_coalition_seats = global.DVE_eu_ep_group_seats_4 }
+	add_to_variable = { global.DVE_eu_ep_coalition_seats = global.DVE_eu_ep_group_seats_5 }
+
+	# Apply seat frames to all 705 dots
+	DVE_eu_parliament_seat_frames_effect = yes
+
+	# Colour the 27 Council dots with the Member State votes
+	DVE_eu_council_frames_effect = yes
+
+	# Copy national delegation to ROOT for GUI display
+	DVE_eu_country_delegation_calc_effect = yes
+	set_variable = { DVE_eu_group_nat_1 = DVE_eu_ep_del_1 }
+	set_variable = { DVE_eu_group_total_1 = global.DVE_eu_ep_group_seats_1 }
+	set_variable = { DVE_eu_group_share_1 = global.DVE_eu_ep_group_pct_1 }
+	set_variable = { DVE_eu_group_nat_2 = DVE_eu_ep_del_2 }
+	set_variable = { DVE_eu_group_total_2 = global.DVE_eu_ep_group_seats_2 }
+	set_variable = { DVE_eu_group_share_2 = global.DVE_eu_ep_group_pct_2 }
+	set_variable = { DVE_eu_group_nat_3 = DVE_eu_ep_del_3 }
+	set_variable = { DVE_eu_group_total_3 = global.DVE_eu_ep_group_seats_3 }
+	set_variable = { DVE_eu_group_share_3 = global.DVE_eu_ep_group_pct_3 }
+	set_variable = { DVE_eu_group_nat_4 = DVE_eu_ep_del_4 }
+	set_variable = { DVE_eu_group_total_4 = global.DVE_eu_ep_group_seats_4 }
+	set_variable = { DVE_eu_group_share_4 = global.DVE_eu_ep_group_pct_4 }
+	set_variable = { DVE_eu_group_nat_5 = DVE_eu_ep_del_5 }
+	set_variable = { DVE_eu_group_total_5 = global.DVE_eu_ep_group_seats_5 }
+	set_variable = { DVE_eu_group_share_5 = global.DVE_eu_ep_group_pct_5 }
+	set_variable = { DVE_eu_group_nat_6 = DVE_eu_ep_del_6 }
+	set_variable = { DVE_eu_group_total_6 = global.DVE_eu_ep_group_seats_6 }
+	set_variable = { DVE_eu_group_share_6 = global.DVE_eu_ep_group_pct_6 }
+	set_variable = { DVE_eu_group_nat_7 = DVE_eu_ep_del_7 }
+	set_variable = { DVE_eu_group_total_7 = global.DVE_eu_ep_group_seats_7 }
+	set_variable = { DVE_eu_group_share_7 = global.DVE_eu_ep_group_pct_7 }
+	set_variable = { DVE_eu_group_nat_8 = DVE_eu_ep_del_8 }
+	set_variable = { DVE_eu_group_total_8 = global.DVE_eu_ep_group_seats_8 }
+	set_variable = { DVE_eu_group_share_8 = global.DVE_eu_ep_group_pct_8 }
+}
+
+# Council QMV Voting Calculation Effect
+DVE_eu_qmv_check_effect = {
+	set_variable = { global.DVE_eu_council_states_for = 0 }
+	set_variable = { global.DVE_eu_council_states_against = 0 }
+	set_variable = { global.DVE_eu_council_pop_for = 0 }
+	set_variable = { global.DVE_eu_council_pop_against = 0 }
+	set_variable = { global.DVE_eu_council_states_abstain = 0 }
+
+	every_country = {
+		limit = { has_country_flag = DVE_eu_member }
+		if = {
+			limit = { check_variable = { DVE_eu_council_vote = 2 } }
+			add_to_variable = { global.DVE_eu_council_states_for = 1 }
+			add_to_variable = { global.DVE_eu_council_pop_for = DVE_eu_council_weight }
+		}
+		else_if = {
+			limit = { check_variable = { DVE_eu_council_vote = 3 } }
+			add_to_variable = { global.DVE_eu_council_states_against = 1 }
+			add_to_variable = { global.DVE_eu_council_pop_against = DVE_eu_council_weight }
+		}
+		else_if = {
+			limit = { check_variable = { DVE_eu_council_vote = 1 } }
+			add_to_variable = { global.DVE_eu_council_states_abstain = 1 }
+		}
+	}
+
+	# Calculate Pop percentage (weight / 4480 * 100)
+	set_variable = { global.DVE_eu_council_pop_for_pct = global.DVE_eu_council_pop_for }
+	multiply_variable = { global.DVE_eu_council_pop_for_pct = 100 }
+	divide_variable = { global.DVE_eu_council_pop_for_pct = 4480 }
+	round_variable = global.DVE_eu_council_pop_for_pct
+
+	set_variable = { global.DVE_eu_council_pop_against_pct = global.DVE_eu_council_pop_against }
+	multiply_variable = { global.DVE_eu_council_pop_against_pct = 100 }
+	divide_variable = { global.DVE_eu_council_pop_against_pct = 4480 }
+	round_variable = global.DVE_eu_council_pop_against_pct
+
+	# QMV Pass Check: states_for > 14 (i.e. >=15) AND pop_for > 2911 (i.e. >=65% of 4480)
+	set_variable = { global.DVE_eu_council_qmv_pass = 0 }
+	if = {
+		limit = {
+			check_variable = { global.DVE_eu_council_states_for > 14 }
+			check_variable = { global.DVE_eu_council_pop_for > 2911 }
+		}
+		set_variable = { global.DVE_eu_council_qmv_pass = 1 }
+	}
+
+	# Blocking Minority Check: states_against > 3 (>=4) AND pop_against > 1568 (>35%)
+	set_variable = { global.DVE_eu_council_blocking_minority = 0 }
+	if = {
+		limit = {
+			check_variable = { global.DVE_eu_council_states_against > 3 }
+			check_variable = { global.DVE_eu_council_pop_against > 1568 }
+		}
+		set_variable = { global.DVE_eu_council_blocking_minority = 1 }
+	}
+
+	# Refresh the Council dots of the parliament window
+	DVE_eu_council_frames_effect = yes
+}
+
+# Routine refresh (daily/weekly)
+DVE_eu_refresh_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = DVE_eu_initialized } }
+		DVE_eu_init_effect = yes
+	}
+	DVE_eu_country_delegation_calc_effect = yes
+	set_variable = { DVE_eu_group_nat_1 = DVE_eu_ep_del_1 }
+	set_variable = { DVE_eu_group_nat_2 = DVE_eu_ep_del_2 }
+	set_variable = { DVE_eu_group_nat_3 = DVE_eu_ep_del_3 }
+	set_variable = { DVE_eu_group_nat_4 = DVE_eu_ep_del_4 }
+	set_variable = { DVE_eu_group_nat_5 = DVE_eu_ep_del_5 }
+	set_variable = { DVE_eu_group_nat_6 = DVE_eu_ep_del_6 }
+	set_variable = { DVE_eu_group_nat_7 = DVE_eu_ep_del_7 }
+	set_variable = { DVE_eu_group_nat_8 = DVE_eu_ep_del_8 }
+}
+
+# Candidate Accession Treaty Effect (full integration reached)
+DVE_eu_accept_accession_effect = {
+	clr_country_flag = DVE_eu_candidate
+	remove_ideas = DVE_eu_candidate_spirit
+	set_country_flag = DVE_eu_member
+	add_ideas = DVE_eu_member_spirit
+	set_variable = { DVE_eu_integration = 100 }
+	set_variable = { DVE_eu_council_vote = 2 }
+	add_to_variable = { global.DVE_eu_member_count = 1 }
+	DVE_eu_parliament_recalc_effect = yes
+	DVE_eu_qmv_check_effect = yes
+}

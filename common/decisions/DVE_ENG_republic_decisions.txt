@@ -1,0 +1,117 @@
+# ============================================================
+#   DvE - UK dissolution / English Republic: debug decisions
+#   Visible only with the console 'debug' on (category of the
+#   European crisis). Events are fired to ENG so ROOT = ENG.
+# ============================================================
+
+DVE_crisis_debug_category = {
+
+	DVE_engr_dbg_wave1 = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { NOT = { has_global_flag = ENG_dissolution_started } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { ENG = { ENG_wave1_flavor_effect = yes } }
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_engr_dbg_dissolve = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { NOT = { has_global_flag = ENG_dissolution_started } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { ENG = { ENG_dissolution_start_effect = yes } }
+		ai_will_do = { base = 0 }
+	}
+
+	# Secessions, dissolution, flight and Republic within a week.
+	DVE_engr_dbg_fast = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { NOT = { has_global_flag = ENG_dissolution_started } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			ENG = {
+				set_country_flag = ENG_dissolution_started
+				set_global_flag = ENG_dissolution_started
+				news_event = { id = dve_engr.3 days = 1 }
+				news_event = { id = dve_engr.4 days = 2 }
+				news_event = { id = dve_engr.5 days = 3 }
+				news_event = { id = dve_engr.6 days = 4 }
+				news_event = { id = dve_engr.7 days = 5 }
+				news_event = { id = dve_engr.8 days = 6 }
+				news_event = { id = dve_engr.9 days = 7 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_engr_dbg_coup = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = ENG_republic_declared NOT = { has_global_flag = ENG_civil_war_started } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { ENG = { news_event = { id = dve_engr.10 } } }
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_engr_dbg_win = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = ENG_civil_war_started NOT = { has_global_flag = ENG_civil_war_over } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = ENG_civil_war_over
+			ENG = { news_event = { id = dve_engr.11 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_engr_dbg_int = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = ENG_republic_declared NOT = { has_global_flag = ENG_vanguard_in_power } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { ENG = { news_event = { id = dve_engr.15 } } }
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_engel_dbg_start = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = ENG_republic_declared }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			ENG = {
+				ENG_election_start_effect = yes
+				country_event = { id = dve_engel.1 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_engel_dbg_result = {
+		icon = GFX_decision_revolt
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { has_global_flag = ENG_republic_declared }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { ENG = { country_event = { id = dve_engel.4 } } }
+		ai_will_do = { base = 0 }
+	}
+}

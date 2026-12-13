@@ -1,3 +1,4 @@
+# DvE bugfix: the "DvE-noevent" lines called vanilla news events that no longer exist (replace_path events).
 form_scandinavia_category = {
 	
 	form_scandinavia = {
@@ -117,7 +118,7 @@ form_scandinavia_category = {
 				337 = { add_core_of = ROOT }
 			}
 			hidden_effect = {
-				news_event = { id = wtt_news.53 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.53 hours = 6 }
 				set_global_flag = form_scandinavia_flag
 			}
 		}
@@ -513,10 +514,10 @@ form_nordic_league_category = {
 			hidden_effect = {
 				if = {
 					limit = { NOT = { original_tag = EST } }
-					news_event = { id = wtt_news.54 hours = 6 }
+					#DvE-noevent# news_event = { id = wtt_news.54 hours = 6 }
 				}
 				else = {
-					news_event = { id = EST_events.3 hours = 6 }
+					#DvE-noevent# news_event = { id = EST_events.3 hours = 6 }
 				}
 				set_country_flag = form_nordic_nation_flag
 				set_global_flag = form_nordic_league_flag
@@ -658,7 +659,7 @@ form_north_sea_category = {
 				add_state_core = 931
 			}
 			hidden_effect = {
-				news_event = { id = aat_news.666 hours = 6 }
+				#DvE-noevent# news_event = { id = aat_news.666 hours = 6 }
 				set_country_flag = form_nordic_nation_flag
 				set_global_flag = form_north_sea_empire_flag
 			}
@@ -841,7 +842,7 @@ form_baltic_sea_empire_category = {
 			}
 
 			hidden_effect = {
-				news_event = { id = aat_news.777 hours = 6 }
+				#DvE-noevent# news_event = { id = aat_news.777 hours = 6 }
 				set_country_flag = form_nordic_nation_flag
 			}
 		}
@@ -943,7 +944,7 @@ form_gran_colombia_category = {
 			}
 
 			hidden_effect = {
-				news_event = { id = wtt_news.55 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.55 hours = 6 }
 				set_global_flag = form_gran_colombia_flag
 			}
 		}
@@ -1152,7 +1153,7 @@ form_austria_hungary_category = {
 				}
 
 				hidden_effect = {
-					news_event = { id = wtt_news.56 hours = 6 }
+					#DvE-noevent# news_event = { id = wtt_news.56 hours = 6 }
 					set_global_flag = form_austria_hungary_flag
 				}
 			}
@@ -1489,7 +1490,7 @@ form_united_netherlands_category = {
 				980 = { add_core_of = ROOT }
 			}
 			hidden_effect = {
-				news_event = { id = wtt_news.58 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.58 hours = 6 }
 				set_global_flag = form_united_netherlands_flag
 			}
 		}
@@ -1552,7 +1553,7 @@ form_united_central_america_category = {
 			316 = { add_core_of = ROOT }
 			311 = { add_core_of = ROOT }
 			hidden_effect = {
-				news_event = { id = wtt_news.59 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.59 hours = 6 }
 				set_global_flag = form_united_central_america_flag
 			}
 		}
@@ -1748,7 +1749,7 @@ form_baltic_federation_category = {
 				815 = { add_core_of = ROOT }
 			}
 			hidden_effect = {
-				news_event = { id = wtt_news.60 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.60 hours = 6 }
 				set_global_flag = form_baltic_federation_flag
 			}
 		}
@@ -1889,7 +1890,7 @@ form_ottoman_empire_category = {
 				907 = { add_core_of = ROOT }
 			}
 			hidden_effect = {
-				news_event = { id = wtt_news.61 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.61 hours = 6 }
 				set_global_flag = form_ottoman_empire_flag
 			}
 		}
@@ -1947,6 +1948,10 @@ form_ottoman_empire_category = {
 				controls_state = 106 
 				controls_state = 970 
 				controls_state = 803
+				controls_state = 1228
+				controls_state = 1229
+				controls_state = 1230
+				controls_state = 1231
 				controls_state = 802
 				controls_state = 108 
 				controls_state = 105 
@@ -1990,6 +1995,10 @@ form_ottoman_empire_category = {
 				106 = { add_core_of = ROOT }
 				970 = { add_core_of = ROOT }
 				803 = { add_core_of = ROOT }
+				1228 = { add_core_of = ROOT }
+				1229 = { add_core_of = ROOT }
+				1230 = { add_core_of = ROOT }
+				1231 = { add_core_of = ROOT }
 				802 = { add_core_of = ROOT }
 				108 = { add_core_of = ROOT }
 				105 = { add_core_of = ROOT }
@@ -2705,6 +2714,7 @@ form_european_union_category = {
 				state = 15
 				state = 16
 				state = 1197 # Paris
+				state = 1212 # Paris Banlieue
 				state = 27
 				state = 14
 				state = 30
@@ -2884,6 +2894,7 @@ form_european_union_category = {
 				controls_state = 15
 				controls_state = 16
 				controls_state = 1197 # Paris
+				controls_state = 1212 # Paris Banlieue
 				controls_state = 27
 				controls_state = 14
 				controls_state = 30
@@ -2998,6 +3009,7 @@ form_european_union_category = {
 				15 = { add_core_of = ROOT } # Normandy
 				16 = { add_core_of = ROOT } # Ile de France
 				1197 = { add_core_of = ROOT } # Paris
+				1212 = { add_core_of = ROOT } # Paris Banlieue
 				27 = { add_core_of = ROOT } # Bourgogne
 				14 = { add_core_of = ROOT } # Brittany
 				30 = { add_core_of = ROOT } # Loire
@@ -3074,7 +3086,7 @@ form_european_union_category = {
 			116 = { add_core_of = ROOT } # Malta
 
 			hidden_effect = {
-				news_event = { id = wtt_news.62 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.62 hours = 6 }
 				set_global_flag = form_european_union_flag
 				set_country_flag = form_european_union_flag
 			}
@@ -4087,10 +4099,14 @@ form_european_union_category = {
 				state = 104 # Bosnia
 				state = 804 # Herzegovina
 				state = 105 # Montenegro
-				state = 107 # Serbia
-				state = 108 # Morava
+				state = 107 # Šumadija
+				state = 108 # Pomoravlje
 				state = 802 # Kosovo
-				state = 803 # Southern Serbia
+				state = 803 # Šopluk
+				state = 1228 # Raška
+				state = 1229 # Rasina
+				state = 1230 # Timočka
+				state = 1231 # Podrinje-Posavina
 				state = 970 # Debar
 				state = 106 # Macedonia
 				state = 934 # Schkoder
@@ -4159,10 +4175,14 @@ form_european_union_category = {
 			controls_state = 104 # Bosnia
 			controls_state = 804 # Herzegovina
 			controls_state = 105 # Montenegro
-			controls_state = 107 # Serbia
-			controls_state = 108 # Morava
+			controls_state = 107 # Šumadija
+			controls_state = 108 # Pomoravlje
 			controls_state = 802 # Kosovo
-			controls_state = 803 # Southern Serbia
+			controls_state = 803 # Šopluk
+			controls_state = 1228 # Raška
+			controls_state = 1229 # Rasina
+			controls_state = 1230 # Timočka
+			controls_state = 1231 # Podrinje-Posavina
 			controls_state = 970 # Debar
 			controls_state = 106 # Macedonia
 			controls_state = 934 # Schkoder
@@ -4209,10 +4229,14 @@ form_european_union_category = {
 							state = 104 # Bosnia
 							state = 804 # Herzegovina
 							state = 105 # Montenegro
-							state = 107 # Serbia
-							state = 108 # Morava
+							state = 107 # Šumadija
+							state = 108 # Pomoravlje
 							state = 802 # Kosovo
-							state = 803 # Southern Serbia
+							state = 803 # Šopluk
+							state = 1228 # Raška
+							state = 1229 # Rasina
+							state = 1230 # Timočka
+							state = 1231 # Podrinje-Posavina
 							state = 970 # Debar
 							state = 106 # Macedonia
 							state = 934 # Schkoder
@@ -5001,7 +5025,7 @@ form_mutapa_category = {
 			771 = { add_core_of = ROOT }
 			981 = { add_core_of = ROOT }
 			hidden_effect = {
-				news_event = { id = wtt_news.63 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.63 hours = 6 }
 				set_global_flag = form_mutapa_flag
 			}
 		}
@@ -5259,7 +5283,7 @@ form_roman_empire_category = {
 			
 			
 			hidden_effect = {
-				news_event = { id = wtt_news.64 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.64 hours = 6 }
 				set_global_flag = form_roman_empire_flag
 				if = {
 					limit = {
@@ -5573,7 +5597,11 @@ form_roman_empire_category = {
 
 			controls_state = 48 #Sofia
 
-			controls_state = 803 #Southern Serbia
+			controls_state = 803 # Šopluk
+			controls_state = 1228 # Raška
+			controls_state = 1229 # Rasina
+			controls_state = 1230 # Timočka
+			controls_state = 1231 # Podrinje-Posavina
 
 			controls_state = 106 #Macedonia
 
@@ -5581,9 +5609,9 @@ form_roman_empire_category = {
  
 			controls_state = 802 #Kosovo
 
-			controls_state = 108 #Morava
+			controls_state = 108 # Pomoravlje
 
-			controls_state = 107 #Serbia
+			controls_state = 107 # Šumadija
 			
 
 		}
@@ -5620,8 +5648,20 @@ form_roman_empire_category = {
 			# Sofia
 			48 = { add_core_of = ROOT }
 
-			# Southern Serbia
+			# Šopluk
 			803 = { add_core_of = ROOT }
+
+			# Raška
+			1228 = { add_core_of = ROOT }
+
+			# Rasina
+			1229 = { add_core_of = ROOT }
+
+			# Timočka
+			1230 = { add_core_of = ROOT }
+
+			# Podrinje-Posavina
+			1231 = { add_core_of = ROOT }
 
 			# Macedonia
 			106 = { add_core_of = ROOT }
@@ -5632,10 +5672,10 @@ form_roman_empire_category = {
 			# Kosovo
 			802 = { add_core_of = ROOT }
 
-			# Morava
+			# Pomoravlje
 			108 = { add_core_of = ROOT }
 
-			# Serbia
+			# Šumadija
 			107 = { add_core_of = ROOT }
 
 
@@ -6259,6 +6299,7 @@ form_roman_empire_category = {
 			controls_state = 28 #Alsace-Lorraine
 			controls_state = 16 #Ile De France
 			controls_state = 1197 # Paris
+			controls_state = 1212 # Paris Banlieue
 			controls_state = 24 #Centre
 			controls_state = 15 #Normandy
 			controls_state = 785 #Picardy
@@ -6317,6 +6358,7 @@ form_roman_empire_category = {
 			# Ile De France
 			16 = { add_core_of = ROOT }
 			1197 = { add_core_of = ROOT } # Paris
+			1212 = { add_core_of = ROOT } # Paris Banlieue
 
 			# Centre
 			24 = { add_core_of = ROOT }
@@ -7239,7 +7281,7 @@ form_persian_empire_category = {
 
 			1013 = { add_core_of = ROOT }
 			hidden_effect = {
-				news_event = { id = wtt_news.65 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.65 hours = 6 }
 				set_global_flag = form_persian_empire_flag
 			}
 		}
@@ -7340,6 +7382,10 @@ form_byzantine_empire_category = {
 				controls_state = 764
 				controls_state = 802
 				controls_state = 803
+				controls_state = 1228
+				controls_state = 1229
+				controls_state = 1230
+				controls_state = 1231
 				controls_state = 804
 			}
 		}
@@ -7426,11 +7472,15 @@ form_byzantine_empire_category = {
 				764 = { add_core_of = ROOT }
 				802 = { add_core_of = ROOT }
 				803 = { add_core_of = ROOT }
+				1228 = { add_core_of = ROOT }
+				1229 = { add_core_of = ROOT }
+				1230 = { add_core_of = ROOT }
+				1231 = { add_core_of = ROOT }
 				804 = { add_core_of = ROOT }
 				
 			}
 			hidden_effect = {
-				news_event = { id = wtt_news.66 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.66 hours = 6 }
 				set_global_flag = form_byzantine_empire_flag
 			}
 			set_country_flag = achivement_i_swear_im_not_a_byzantophile
@@ -7603,7 +7653,7 @@ form_byzantine_empire_category = {
 				set_province_name = { id = 12029 name = "Antiochia" }
 			}
 			hidden_effect = {
-				news_event = { id = wtt_news.66 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.66 hours = 6 }
 				set_global_flag = form_byzantine_empire_flag
 				swap_ruler_traits = { remove = archon_basileus add = autokrator }
 			}
@@ -7672,6 +7722,10 @@ form_byzantine_empire_category = {
 				controls_state = 108
 				controls_state = 802
 				controls_state = 803
+				controls_state = 1228
+				controls_state = 1229
+				controls_state = 1230
+				controls_state = 1231
 				controls_state = 804
 				controls_state = 764
 			}
@@ -7761,6 +7815,10 @@ form_byzantine_empire_category = {
 				set_province_name = { id = 9602 name = "Naissus" }
 				802 = { add_core_of = ROOT }
 				803 = { add_core_of = ROOT }
+				1228 = { add_core_of = ROOT }
+				1229 = { add_core_of = ROOT }
+				1230 = { add_core_of = ROOT }
+				1231 = { add_core_of = ROOT }
 				804 = { add_core_of = ROOT }
 				764 = { add_core_of = ROOT }
 			}
@@ -8135,7 +8193,7 @@ form_arabia_category = {
 			1016 = { add_core_of = ROOT } # Dhofar
 
 			hidden_effect = {
-				news_event = { id = wtt_news.67 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.67 hours = 6 }
 				set_global_flag = form_arabia_flag
 				set_country_flag = is_arabia_flag
 			}
@@ -8607,7 +8665,7 @@ form_majapahit_empire_category = {
 			1021 = { add_core_of = ROOT }
 			1022 = { add_core_of = ROOT }
 			hidden_effect = {
-				news_event = { id = wtt_news.68 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.68 hours = 6 }
 				set_global_flag = form_majapahit_empire_flag
 			}
 		}
@@ -8978,6 +9036,20 @@ form_maphilindo_category = {
 				state = 993
 				state = 995
 				state = 994
+				state = 1232
+				state = 1233
+				state = 1234
+				state = 1235
+				state = 1236
+				state = 1237
+				state = 1238
+				state = 1239
+				state = 1240
+				state = 1241
+				state = 1242
+				state = 1243
+				state = 1244
+				state = 1245
 			}
 		}
 
@@ -8993,6 +9065,20 @@ form_maphilindo_category = {
 			controls_state = 993
 			controls_state = 995
 			controls_state = 994
+			controls_state = 1232
+			controls_state = 1233
+			controls_state = 1234
+			controls_state = 1235
+			controls_state = 1236
+			controls_state = 1237
+			controls_state = 1238
+			controls_state = 1239
+			controls_state = 1240
+			controls_state = 1241
+			controls_state = 1242
+			controls_state = 1243
+			controls_state = 1244
+			controls_state = 1245
 		}
 
 		visible = {
@@ -9024,6 +9110,20 @@ form_maphilindo_category = {
 			993 = { add_core_of = ROOT }
 			995 = { add_core_of = ROOT }
 			994 = { add_core_of = ROOT }
+			1232 = { add_core_of = ROOT }
+			1233 = { add_core_of = ROOT }
+			1234 = { add_core_of = ROOT }
+			1235 = { add_core_of = ROOT }
+			1236 = { add_core_of = ROOT }
+			1237 = { add_core_of = ROOT }
+			1238 = { add_core_of = ROOT }
+			1239 = { add_core_of = ROOT }
+			1240 = { add_core_of = ROOT }
+			1241 = { add_core_of = ROOT }
+			1242 = { add_core_of = ROOT }
+			1243 = { add_core_of = ROOT }
+			1244 = { add_core_of = ROOT }
+			1245 = { add_core_of = ROOT }
 		}
 	}
 }
@@ -9062,7 +9162,7 @@ form_rattanakosin_kingdom_category = {
 			741 = { add_core_of = ROOT }
 			670 = { add_core_of = ROOT }
 			hidden_effect = {
-				news_event = { id = wtt_news.69 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.69 hours = 6 }
 				set_global_flag = form_rattanakosin_kingdom_flag
 			}
 		}
@@ -9325,7 +9425,7 @@ form_hre_category = {
 			}
 
 			hidden_effect = {
-				news_event = { id = wtt_news.70 hours = 6 }
+				#DvE-noevent# news_event = { id = wtt_news.70 hours = 6 }
 				set_global_flag = form_hre_flag
 			}
 
@@ -9638,6 +9738,7 @@ form_greater_german_state_category = {
 				state = 15
 				state = 16
 				state = 1197 # Paris
+				state = 1212 # Paris Banlieue
 				state = 27
 				state = 14
 				state = 30
@@ -9760,6 +9861,7 @@ form_greater_german_state_category = {
 				controls_state = 15
 				controls_state = 16
 				controls_state = 1197 # Paris
+				controls_state = 1212 # Paris Banlieue
 				controls_state = 27
 				controls_state = 14
 				controls_state = 30
@@ -9888,6 +9990,7 @@ form_greater_german_state_category = {
 				15 = { add_core_of = ROOT } # Normandy
 				16 = { add_core_of = ROOT } # Ile de France
 				1197 = { add_core_of = ROOT } # Paris
+				1212 = { add_core_of = ROOT } # Paris Banlieue
 				27 = { add_core_of = ROOT } # Bourgogne
 				14 = { add_core_of = ROOT } # Brittany
 				30 = { add_core_of = ROOT } # Loire
@@ -9983,7 +10086,7 @@ form_greater_german_state_category = {
 			}			
 
 			hidden_effect = {
-				news_event = { id = GOT_newsevents.1 hours = 6 }
+				#DvE-noevent# news_event = { id = GOT_newsevents.1 hours = 6 }
 				set_global_flag = form_greater_proletarian_state_flag
 			}
 		}
@@ -10941,7 +11044,7 @@ form_polynesia_category = {
 				save_event_target_as = new_zealand_island_demand_target
 			}
 			event_target:new_zealand_island_demand_target = {
-				country_event = { id = tfv_new_zealand.9 days = 3 }
+				#DvE-noevent# country_event = { id = tfv_new_zealand.9 days = 3 }
 				set_country_flag = has_been_asked_for_islands_flag
 			}
 		}
@@ -11098,7 +11201,7 @@ form_greater_greece_category = {
 					limit = {
 						has_government = democratic
 					}
-					news_event = { id = bftb_news.302 hours = 6 } 
+					#DvE-noevent# news_event = { id = bftb_news.302 hours = 6 } 
 				}
 				set_global_flag = form_greater_greece_flag
 				set_country_flag = achivement_istanbul_is_constantinople_again
@@ -11825,7 +11928,7 @@ form_turan_category = {
 			set_country_flag = TUR_trn_flag
 			TUR_set_appropriate_cosmetic_tag = yes
 			hidden_effect = {
-				news_event = { id = bftb_news.209 hours = 6 }
+				#DvE-noevent# news_event = { id = bftb_news.209 hours = 6 }
 				#TURKEY
 				797 = { add_core_of = TUR }
 				341 = { add_core_of = TUR }
@@ -12370,7 +12473,7 @@ form_turkestan_category = {
 			add_ideas = soldiers_of_the_steppe
 			
 			hidden_effect = {
-				news_event = { id = nsb_news.3 hours = 6 }
+				#DvE-noevent# news_event = { id = nsb_news.3 hours = 6 }
 				set_global_flag = form_turkestan_flag
 			}
 		}
@@ -12442,7 +12545,7 @@ form_mountainous_republic_category = {
 			233 = { add_core_of = ROOT }
 			
 			hidden_effect = { 
-				news_event = { id = nsb_news.301 hours = 8 }
+				#DvE-noevent# news_event = { id = nsb_news.301 hours = 8 }
 				set_global_flag = form_mountainous_republic_flag
 			}
 		}
@@ -12512,7 +12615,7 @@ form_transcaucasus_category = {
 			229 = { add_core_of = ROOT }
 			
 			hidden_effect = { 
-				news_event = { id = nsb_news.302 hours = 8 }
+				#DvE-noevent# news_event = { id = nsb_news.302 hours = 8 }
 				set_global_flag = form_transcaucasia_flag
 			}
 		}
@@ -13200,7 +13303,7 @@ form_siberia_category = {
 				#Khatangsky
 				878 = { add_core_of = ROOT }
 				
-				news_event = { id = nsb_news.303 hours = 8 }
+				#DvE-noevent# news_event = { id = nsb_news.303 hours = 8 }
 				
 				set_global_flag = form_siberian_republic_flag
 				
@@ -13681,7 +13784,7 @@ form_idel_ural_category = {
 			
 			hidden_effect = { 
 				
-				news_event = { id = nsb_news.304 hours = 8 }
+				#DvE-noevent# news_event = { id = nsb_news.304 hours = 8 }
 				
 				set_global_flag = form_idel_ural_flag
 				
@@ -14022,7 +14125,7 @@ form_east_africa_category = {
 			
 			hidden_effect = { 
 				
-				news_event = { id = bba_africa_news.1 hours = 8 }
+				#DvE-noevent# news_event = { id = bba_africa_news.1 hours = 8 }
 				
 				set_global_flag = form_east_africa_flag
 				
@@ -14465,7 +14568,7 @@ form_horn_of_africa_africa_category = {
 			
 			hidden_effect = { 
 				
-				news_event = { id = bba_africa_news.2 hours = 8 }
+				#DvE-noevent# news_event = { id = bba_africa_news.2 hours = 8 }
 				
 				set_global_flag = form_horn_of_africa_flag
 				
@@ -14931,7 +15034,7 @@ greater_italy_category = {
 				}
 				164 = { add_core_of = ROOT }
 
-				news_event = { id = bba_italian_formables_news.1 hours = 8 }	
+				#DvE-noevent# news_event = { id = bba_italian_formables_news.1 hours = 8 }	
 
 				set_global_flag = greater_italy_flag
 

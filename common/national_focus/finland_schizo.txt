@@ -1,0 +1,274 @@
+focus_tree = {
+	id = FIN_schizo_focus
+
+	country = {
+		factor = -10
+		
+		modifier = {
+			add = -10
+			tag = FIN
+		}
+	}
+	
+ # Elections
+	initial_show_position = {
+		x = 23
+		y = 0
+	}
+
+	continuous_focus_position = { x = 50 y = 1050 }
+
+	focus = {
+		id = FINs_strange_discovery
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 10
+		y = 0
+		cost = 1
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+		}
+	}
+
+
+	focus = {
+		id = FINs_send_scientists_to_the_area
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 10
+		y = 1
+		cost = 5
+
+		prerequisite = {
+			focus = FINs_strange_discovery
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		select_effect = {
+			add_ideas = Bulwark_of_egyptian_politics
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+		}
+	}
+
+
+	focus = {
+		id = FINs_a_terrifying_discovery
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 10
+		y = 2
+		cost = 5
+
+		prerequisite = {
+			focus = FINs_send_scientists_to_the_area
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		select_effect = {
+			add_ideas = Bulwark_of_egyptian_politics
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+		}
+	}
+
+
+	focus = {
+		id = FINs_a_coup
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 10
+		y = 3
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_terrifying_discovery
+		}
+
+		prerequisite = {
+			focus = FINs_a_terrifying_discovery
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# Event of choosing ideology
+		}
+	}
+
+
+	focus = {
+		id = FINs_he_shall_appoint_his_ministers
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = -2
+		y = 5
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_coup
+			# Chose monachism
+		}
+
+		prerequisite = {
+			focus = FINs_a_coup
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# "Democracy" ruling party
+		}
+	}
+
+
+	focus = {
+		id = FINs_he_shall_revive_the_religions_of_old
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = -2
+		y = 5
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_coup
+			# Chose monachism
+		}
+
+		prerequisite = {
+			focus = FINs_a_coup
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# Fundelentamism ruling party
+		}
+	}
+
+
+	focus = {
+		id = FINs_he_shall_be_our_only_leader
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 6
+		y = 5
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_coup
+			# Chose monachism
+		}
+
+		prerequisite = {
+			focus = FINs_a_coup
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# Monarchism ruling party
+		}
+	}
+
+
+	focus = {
+		id = FINs_he_shall_be_victorious_over_our_enemies
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 14
+		y = 5
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_coup
+			# Chose fascism
+		}
+
+		prerequisite = {
+			focus = FINs_a_coup
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# Fascism ruling party
+		}
+	}
+
+
+	focus = {
+		id = FINs_he_shall_grant_us_true_freedom
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 22
+		y = 5
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_coup
+			# Chose fascism
+		}
+
+		prerequisite = {
+			focus = FINs_a_coup
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# Anarchism ruling party
+		}
+	}
+
+
+	focus = {
+		id = FINs_he_shall_get_us_back_to_our_roots
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 30
+		y = 5
+		cost = 5
+
+		allow_branch = {
+			has_completed_focus = FINs_a_coup
+			# Chose fascism
+		}
+
+		prerequisite = {
+			focus = FINs_a_coup
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		completion_reward = {
+			add_ideas = Bulwark_of_egyptian_politics
+			# Anarchism ruling party
+		}
+	}
+}

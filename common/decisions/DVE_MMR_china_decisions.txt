@@ -1,0 +1,351 @@
+# China's "calculated chaos" in Myanmar. With historical focus on, the AI follows 2025-2026.
+
+DVE_MMRCN_china_category = {
+
+	DVE_MMRCN_close_yunnan = {
+		icon = GFX_decision_generic_protection
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		visible = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		complete_effect = {
+			DVE_MMRCN_close_border_effect = yes
+			news_event = { id = dve_mmrcn.50 hours = 6 }
+		}
+		ai_will_do = {
+			base = 0
+			# Historical: the gates are already shut at the start and stay open after April 2025
+			modifier = {
+				add = 5
+				is_historical_focus_on = no
+				date > 2025.9.1
+				BRM = { NOT = { has_country_flag = DVE_BRM_security_law } }
+			}
+			modifier = { factor = 0 has_global_flag = DVE_MMR_cmec_open }
+		}
+	}
+
+	DVE_MMRCN_open_yunnan = {
+		icon = GFX_decision_generic_trucks
+		cost = 15
+		days_re_enable = 90
+		fire_only_once = no
+		visible = { has_global_flag = DVE_MMR_yunnan_closed }
+		complete_effect = {
+			DVE_MMRCN_open_border_effect = yes
+			news_event = { id = dve_mmrcn.51 hours = 6 }
+			if = {
+				limit = {
+					country_exists = KIA
+					KIA = { controls_state = 1240 }
+				}
+				KIA = { country_event = { id = dve_mmrcn.52 hours = 12 } }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 100 is_historical_focus_on = yes date > 2025.4.1 }
+			modifier = { add = 3 is_historical_focus_on = no date > 2025.3.1 }
+			# The junta has lost the corridor port
+			modifier = {
+				add = 20
+				is_historical_focus_on = no
+				BRM = { NOT = { controls_state = 1243 } }
+			}
+		}
+	}
+
+	DVE_MMRCN_host_kunming_talks = {
+		icon = GFX_decision_generic_political_address
+		cost = 15
+		days_re_enable = 180
+		fire_only_once = no
+		visible = {
+			country_exists = TFA
+			TFA = { has_war_with = BRM }
+		}
+		available = {
+			NOT = { has_war_with = BRM }
+			BRM = { is_in_faction = no }
+			TFA = { is_in_faction = no }
+		}
+		complete_effect = {
+			custom_effect_tooltip = DVE_MMRCN_host_kunming_talks_tt
+			hidden_effect = {
+				BRM = { country_event = { id = dve_mmrcn.1 hours = 12 } }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			# The Kunming ceasefire of January 2025
+			modifier = { add = 200 is_historical_focus_on = yes date > 2025.1.5 date < 2025.3.1 }
+			modifier = { add = 3 is_historical_focus_on = no date > 2025.2.1 }
+		}
+	}
+
+	DVE_MMRCN_pressure_wa = {
+		icon = GFX_decision_generic_break_treaty
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			country_exists = UWS
+			NOT = { has_global_flag = DVE_MMRCN_wa_arms_halted }
+		}
+		complete_effect = {
+			custom_effect_tooltip = DVE_MMRCN_pressure_wa_tt
+			hidden_effect = {
+				UWS = { country_event = { id = dve_mmrcn.20 hours = 12 } }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			# Historical: the Wa announce the end of weapon support in August 2025
+			modifier = { add = 100 is_historical_focus_on = yes date > 2025.8.1 }
+			modifier = { add = 2 is_historical_focus_on = no date > 2025.6.1 }
+		}
+	}
+
+	DVE_MMRCN_arm_the_guards = {
+		icon = GFX_decision_category_generic_arms_trade
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		visible = { BRM = { has_country_flag = DVE_BRM_security_law } }
+		available = {
+			NOT = { has_war_with = BRM }
+			has_equipment = { infantry_equipment > 999 }
+		}
+		complete_effect = {
+			send_equipment = { target = BRM type = infantry_equipment amount = 1000 }
+			BRM = {
+				add_opinion_modifier = { target = PRC modifier = DVE_BRM_security_partner }
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 NOT = { has_equipment = { infantry_equipment > 5000 } } }
+		}
+	}
+
+	DVE_MMRCN_open_corridor = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		fire_only_once = yes
+		visible = { NOT = { has_global_flag = DVE_MMR_cmec_open } }
+		available = {
+			NOT = { has_war_with = BRM }
+			has_global_flag = DVE_BRM_elections_held
+			BRM = {
+				has_country_flag = DVE_BRM_security_law
+				controls_state = 1243
+			}
+		}
+		complete_effect = {
+			set_global_flag = DVE_MMR_cmec_open
+			add_ideas = DVE_MMRCN_corridor_gateway
+			add_opinion_modifier = { target = BRM modifier = DVE_MMRCN_corridor_partner }
+			BRM = {
+				add_ideas = DVE_MMRCN_corridor_host
+				add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_corridor_partner }
+				give_military_access = PRC
+			}
+			1243 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = naval_base province = 3651 level = 2 instant_build = yes }
+			}
+			news_event = { id = dve_mmrcn.60 hours = 6 }
+		}
+		ai_will_do = { base = 100 }
+	}
+}
+
+# ---------------- Heavy rare earth triangle ----------------
+
+DVE_MMRCN_rare_earth_category = {
+
+	DVE_MMRCN_dictate_the_price = {
+		icon = GFX_decision_generic_confiscation
+		allowed = { original_tag = PRC }
+		cost = 15
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 50
+			add_to_variable = { global.DVE_MMRCN_tension = 15 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			if = {
+				limit = { country_exists = KIA }
+				KIA = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_royalty_dispute } }
+			}
+			BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_royalty_dispute } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				is_historical_focus_on = no
+				check_variable = { global.DVE_MMRCN_tension < 30 }
+			}
+		}
+	}
+
+	DVE_MMRCN_buy_around_the_stamps = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = PRC }
+		cost = 25
+		days_re_enable = 270
+		fire_only_once = no
+		visible = {
+			country_exists = KIA
+			KIA = { controls_state = 1240 }
+		}
+		available = {
+			NOT = { has_global_flag = DVE_MMR_yunnan_closed }
+			NOT = { has_idea = DVE_MMRCN_rare_earth_flow }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = DVE_MMRCN_rare_earth_flow days = 89 }
+			KIA = { add_equipment_to_stockpile = { type = infantry_equipment amount = 600 } }
+			add_to_variable = { global.DVE_MMRCN_tension = 25 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_royalty_dispute } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				is_historical_focus_on = no
+				has_idea = DVE_MMRCN_rare_earth_shortage
+			}
+		}
+	}
+
+	DVE_MMRCN_rebalance_the_triangle = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = PRC }
+		cost = 50
+		days_re_enable = 120
+		fire_only_once = no
+		available = { check_variable = { global.DVE_MMRCN_tension > 29 } }
+		complete_effect = {
+			add_to_variable = { global.DVE_MMRCN_tension = -30 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			BRM = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_royalty_settlement } }
+			if = {
+				limit = { country_exists = KIA }
+				KIA = { add_opinion_modifier = { target = PRC modifier = DVE_MMRCN_royalty_settlement } }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 check_variable = { global.DVE_MMRCN_tension > 49 } }
+		}
+	}
+
+	DVE_MMRCN_raise_the_kachin_levy = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = KIA }
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		visible = { controls_state = 1240 }
+		available = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+			add_to_variable = { global.DVE_MMRCN_tension = 20 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			PRC = { add_opinion_modifier = { target = KIA modifier = DVE_MMRCN_royalty_dispute } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 check_variable = { global.DVE_MMRCN_tension < 40 } }
+		}
+	}
+
+	DVE_MMRCN_skim_the_wa_routes = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = UWS }
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		available = { NOT = { has_global_flag = DVE_MMR_yunnan_closed } }
+		complete_effect = {
+			add_political_power = 40
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 300 }
+			add_to_variable = { global.DVE_MMRCN_tension = 10 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			PRC = { add_opinion_modifier = { target = UWS modifier = DVE_MMRCN_royalty_dispute } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 check_variable = { global.DVE_MMRCN_tension < 40 } }
+		}
+	}
+
+	DVE_MMRCN_raise_the_stamp_fee = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = { original_tag = BRM }
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			add_fuel = 3000
+			add_political_power = 40
+			add_to_variable = { global.DVE_MMRCN_tension = 20 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			PRC = { add_opinion_modifier = { target = BRM modifier = DVE_MMRCN_royalty_dispute } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 check_variable = { global.DVE_MMRCN_tension < 40 } }
+		}
+	}
+
+	DVE_MMRCN_withhold_the_stamps = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = BRM }
+		cost = 50
+		days_re_enable = 365
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = { flag = DVE_MMRCN_stamps_refused days = 90 value = 1 }
+			add_stability = 0.02
+			add_war_support = 0.03
+			add_to_variable = { global.DVE_MMRCN_tension = 35 }
+			DVE_MMRCN_clamp_tension_effect = yes
+			PRC = { add_opinion_modifier = { target = BRM modifier = DVE_MMRCN_royalty_dispute } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				is_historical_focus_on = no
+				KIA = { controls_state = 1240 }
+				check_variable = { global.DVE_MMRCN_tension < 30 }
+			}
+		}
+	}
+}
+
+# ---------------- Breaking a full truce ----------------
+
+DVE_MMRCN_kunming_category = {
+
+	DVE_MMRCN_resume_the_offensive = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = TFA }
+		cost = 25
+		fire_only_once = no
+		visible = { has_country_flag = DVE_MMRCN_truce_signed }
+		available = {
+			NOT = { has_country_flag = DVE_MMRCN_truce_running }
+			country_exists = BRM
+			NOT = { has_war_with = BRM }
+			NOT = { has_truce_with = BRM }
+		}
+		complete_effect = {
+			DVE_MMRCN_resume_war_effect = yes
+		}
+		ai_will_do = { base = 20 }
+	}
+}

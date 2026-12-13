@@ -16,18 +16,18 @@ set_party_name = { ideology = absolutism long_name = "Gediminaiciu dinastija" na
 set_party_name = { ideology = ultranationalism long_name = "Nacionalinis susivienijimas" name = "NA" }
 set_party_name = { ideology = fundamentalism long_name = "Lietuvos Kataliku Baznycia" name = "LKB" }
 
-create_country_leader = { name = "Gintautas Paluckas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = social_democracy }
-create_country_leader = { name = "Ingrida Simonyte" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = christian_democracy }
-create_country_leader = { name = "Viktorija Cmilyte-Nielsen" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = social_liberal }
-create_country_leader = { name = "Ramunas Karbauskis" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = classical_populism }
-create_country_leader = { name = "Remigijus Zemaitaitis" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = ultranationalism_party }
-create_country_leader = { name = "Socialistinis Liaudies Frontas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = market_socialism }
-create_country_leader = { name = "Lietuvos komunistu partija" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = stalinism }
-create_country_leader = { name = "Lietuvos komunistinis jaunimas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = leninist_internationalism }
-create_country_leader = { name = "Generolas Raimundas Vaiksnoras" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = military_junta }
-create_country_leader = { name = "Darius Jauniskis" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = illiberal_democracy }
-create_country_leader = { name = "Arkivyskupas Gintaras Grusas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = religious_nationalism }
-create_country_leader = { name = "Didysis kunigaikstis Mindaugas III" desc = "POLITICS_LEADER_DESC" picture = "" expire = "1965.1.1" ideology = absolute_monarchy }
+create_country_leader = { name = "Gintautas Paluckas" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_gintautas_paluckas.dds" expire = "2100.1.1" ideology = social_democracy }
+create_country_leader = { name = "Ingrida Simonyte" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = christian_democracy }
+create_country_leader = { name = "Viktorija Cmilyte-Nielsen" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = social_liberal }
+create_country_leader = { name = "Ramunas Karbauskis" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = classical_populism }
+create_country_leader = { name = "Remigijus Zemaitaitis" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = ultranationalism_party }
+create_country_leader = { name = "Socialistinis Liaudies Frontas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = market_socialism }
+create_country_leader = { name = "Lietuvos komunistu partija" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = stalinism }
+create_country_leader = { name = "Lietuvos komunistinis jaunimas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = leninist_internationalism }
+create_country_leader = { name = "Generolas Raimundas Vaiksnoras" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = military_junta }
+create_country_leader = { name = "Darius Jauniskis" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = illiberal_democracy }
+create_country_leader = { name = "Arkivyskupas Gintaras Grusas" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = religious_nationalism }
+create_country_leader = { name = "Didysis kunigaikstis Mindaugas III" desc = "POLITICS_LEADER_DESC" picture = "" expire = "2100.1.1" ideology = absolute_monarchy }
 
 set_politics = {
 	ruling_party = progressive
@@ -69,10 +69,11 @@ if = {
 	}
 	add_ideas = {
 		limited_conscription
-		LIT_iron_wolf_idea_bad_1
-		LIT_agrarian_society
-		LIT_military_idea_1
-		LIT_seimas_idea_1
+# DvE bugfix: contenuto vanilla anni '30 disattivato (#DvE-1936#) - attivo anche a partita 2025.
+#DvE-1936# 		LIT_iron_wolf_idea_bad_1
+#DvE-1936# 		LIT_agrarian_society
+#DvE-1936# 		LIT_military_idea_1
+#DvE-1936# 		LIT_seimas_idea_1
 	}
 }
 
@@ -95,12 +96,13 @@ set_technology = {
 set_convoys = 10
 
 1939.1.1 = {
+	# DvE bugfix: residui vanilla 1939 disattivati (#DvE-1939#): il blocco si esegue anche a partita 2025.
 	
-	remove_ideas = LIT_iron_wolf_idea_bad_1
-	remove_ideas = LIT_agrarian_society
+#DvE-1936# 	remove_ideas = LIT_iron_wolf_idea_bad_1
+#DvE-1936# 	remove_ideas = LIT_agrarian_society
 
-	add_political_power = 1198
-	add_command_power = 100
+#DvE-1939# 	add_political_power = 1198
+#DvE-1939# 	add_command_power = 100
 	
 	if = {
 		limit = {
@@ -126,10 +128,10 @@ set_convoys = 10
 		#complete_national_focus = BALTIC_natural_resources
 	}
 	
-	oob = "LIT_1939"
+#DvE-1939# 	oob = "LIT_1939"
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-			set_air_oob = "LIT_1939_air_bba"
+#DvE-1939# 			set_air_oob = "LIT_1939_air_bba"
 			set_technology = {
 				iw_small_airframe = 1
 				engines_1 = 1
@@ -138,7 +140,7 @@ set_convoys = 10
 				early_bombs = 1
 			}
 		else = {
-			set_air_oob = "LIT_1939_air_legacy"
+#DvE-1939# 			set_air_oob = "LIT_1939_air_legacy"
 			set_technology = {
 				early_bomber = 1
 			}
@@ -203,10 +205,10 @@ set_grand_doctrine = new_strategic_destruction
 #	election_frequency = 120
 #	elections_allowed = no
 #}
-set_popularities = {
-	centrist = 85
-	reactionary = 15
-}
+#DvE-1939# set_popularities = {
+#DvE-1939# 	centrist = 85
+#DvE-1939# 	reactionary = 15
+#DvE-1939# }
 add_ai_strategy = {
 	type = alliance
 	id = USA

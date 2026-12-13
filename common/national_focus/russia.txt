@@ -1,14 +1,14 @@
 # ============================================================
 #   RUSSIAN FEDERATION (RUS) - Starting Path
 #
-#   Albero di partenza della Russia 2025, dal concept "Starting Path".
-#   Tre rami paralleli dalla radice:
-#     - "Have you forgotten who you are?"  -> guerra
-#     - "Government Framework"             -> politica interna
-#     - "The economy? It's a mess."        -> economia
+#   Starting tree of Russia 2025, from the "Starting Path" concept.
+#   Three parallel branches from the root:
+#     - "Have you forgotten who you are?"  -> war
+#     - "Government Framework"             -> domestic politics
+#     - "The economy? It's a mess."        -> economy
 #
-#   I bonus sono assegnati in base al nome del focus, come richiesto.
-#   Nomi visualizzati e descrizioni: localisation/english/RUS_focus_l_english.yml
+#   Bonuses are assigned by focus name, as requested.
+#   Displayed names and descriptions: localisation/english/RUS_focus_l_english.yml
 # ============================================================
 
 focus_tree = {
@@ -77,7 +77,7 @@ focus_tree = {
 		mutually_exclusive = { focus = RUS_officially_war }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# la finzione regge il fronte interno, ma non mobilita nulla
+			# the fiction holds the home front, but mobilizes nothing
 			add_stability = 0.08
 			add_political_power = 60
 			add_war_support = -0.05
@@ -96,7 +96,7 @@ focus_tree = {
 		mutually_exclusive = { focus = RUS_the_farce_continues }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			# la verita' costa consenso ma sblocca la mobilitazione vera
+			# the truth costs support but unlocks real mobilization
 			add_war_support = 0.20
 			add_stability = -0.05
 			add_ideas = limited_conscription
@@ -113,8 +113,8 @@ focus_tree = {
 		cost = 8
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_the_farce_continues }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing
@@ -139,7 +139,7 @@ focus_tree = {
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_prolong_conflict }
 		mutually_exclusive = { focus = RUS_draw_belarus }
-		# Serve tenere davvero le quattro oblast del Donbass.
+		# The four oblasts of Donbass must really be held.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_holds_donbass
@@ -181,8 +181,8 @@ focus_tree = {
 		cost = 8
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_the_farce_continues }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing
@@ -291,8 +291,8 @@ focus_tree = {
 		cost = 8
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_officially_war }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing
@@ -316,8 +316,8 @@ focus_tree = {
 		cost = 8
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_voinskiy_prizyv }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing
@@ -350,8 +350,8 @@ focus_tree = {
 	}
 
 	# --- column E: Belarus -> deep battle -> unified command ------
-	# Secondo ingresso di Minsk nel conflitto: qui non e' un aiuto per
-	# tirare avanti, ma un alleato inquadrato in una guerra dichiarata.
+	# Second entry of Minsk into the conflict: here it is not an aid to
+	# keep going, but an ally enrolled in a declared war.
 	focus = {
 		id = RUS_draw_belarus_at_war
 		icon = GFX_goal_RUS_draw_belarus_at_war
@@ -360,8 +360,8 @@ focus_tree = {
 		cost = 10
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_officially_war }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing
@@ -419,13 +419,13 @@ focus_tree = {
 		y = 6
 		cost = 15
 		available_if_capitulated = no
-		# Era in due blocchi separati, quindi in AND: uno scendeva da
-		# RUS_the_farce_continues e l'altro da RUS_officially_war, che
-		# sono mutuamente esclusivi. Cosi' com'era non si poteva
-		# prendere in nessuna partita. Un blocco solo, in OR.
+		# It was in two separate blocks, so in AND: one descended from
+		# RUS_the_farce_continues and the other from RUS_officially_war, which
+		# are mutually exclusive. As it was it could not be
+		# taken in any game. A single block, in OR.
 		prerequisite = { focus = RUS_russians_above_all focus = RUS_joint_union_command focus = RUS_fsb_presence focus = RUS_revanchist_fervor focus = RUS_unify_command }
-		# Il premio della vittoria. Perdere o pattare carica l'albero
-		# della sconfitta, quindi qui si arriva solo da vincitori.
+		# The prize of victory. Losing or drawing loads the tree
+		# of defeat, so here you arrive only as a winner.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_won_ukraine
@@ -524,7 +524,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_lower_left_support }
 		ai_will_do = { factor = 3 }
 		completion_reward = {
-			# accordo con la LDPR contro la sinistra
+			# deal with the LDPR against the left
 			add_popularity = { ideology = ultranationalism popularity = 0.05 }
 			add_political_power = 75
 			set_country_flag = RUS_meet_slutsky_done
@@ -629,7 +629,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_lower_right_support }
 		ai_will_do = { factor = 3 }
 		completion_reward = {
-			# accordo con la KPRF contro la destra
+			# deal with the KPRF against the right
 			add_popularity = { ideology = totalitarian_socialism popularity = 0.05 }
 			add_political_power = 75
 			set_country_flag = RUS_meet_zyuganov_done
@@ -786,7 +786,7 @@ focus_tree = {
 		cost = 10
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_bonuses_for_workers }
-		# Serve tenere davvero le quattro oblast del Donbass.
+		# The four oblasts of Donbass must really be held.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_holds_donbass
@@ -796,7 +796,7 @@ focus_tree = {
 		bypass = { has_country_flag = RUS_ukraine_war_over }
 		ai_will_do = { factor = 3 }
 		completion_reward = {
-			# il bacino del Donbas: carbone e acciaio
+			# the Donbas basin: coal and steel
 			random_owned_state = {
 				limit = { is_fully_controlled_by = ROOT }
 				add_extra_state_shared_building_slots = 3
@@ -926,7 +926,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_anti_corruption_campaign }
 		ai_will_do = { factor = 3 }
 		completion_reward = {
-			# solo una parvenza: stabilita' a buon mercato
+			# only a semblance: cheap stability
 			add_stability = 0.10
 			add_political_power = 60
 			set_country_flag = RUS_public_transparency_done
@@ -962,8 +962,8 @@ focus_tree = {
 		cost = 10
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_nationalize_oligarch_industries }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing
@@ -1048,8 +1048,8 @@ focus_tree = {
 		cost = 10
 		available_if_capitulated = no
 		prerequisite = { focus = RUS_invest_in_csto }
-		# Ha senso solo mentre si combatte. A guerra finita il focus
-		# si auto-completa senza dare nulla: la finestra era quella.
+		# Only makes sense while fighting. Once the war is over the focus
+		# auto-completes without giving anything: the window was that.
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_tt_war_ongoing

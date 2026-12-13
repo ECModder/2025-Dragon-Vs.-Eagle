@@ -1,26 +1,26 @@
 # ============================================================
-#   DvE - LA GUERRA D'UCRAINA
+#   DvE - THE UKRAINE WAR
 #
-#   Struttura copiata dalla guerra italo-etiope del gioco base:
-#   una missione col conto alla rovescia piu' una scala di
-#   obiettivi, tutti visibili nella stessa categoria.
+#   Structure copied from the Italo-Ethiopian war of the base game:
+#   a mission with a countdown plus a ladder of
+#   objectives, all visible in the same category.
 #
-#   Gli obiettivi sono missioni con selectable_mission = no: si
-#   completano DA SOLE appena la condizione e' vera, senza che il
-#   giocatore clicchi niente, e intanto restano in elenco. E' lo
-#   stesso meccanismo di "Hold the North" in Etiopia.
+#   The objectives are missions with selectable_mission = no: they
+#   complete BY THEMSELVES as soon as the condition is true, without the
+#   player clicking anything, and meanwhile they stay in the list. It is the
+#   same mechanism as "Hold the North" in Ethiopia.
 #
-#   Proprio per questo non serve piu' agganciarsi a
-#   on_state_control_changed: le missioni si controllano da sole.
+#   For this reason there is no need anymore to hook into
+#   on_state_control_changed: the missions check themselves.
 #
 #   RUSSIA   Donbass -> Odessa -> Kiev
-#   UCRAINA  Donbass -> Crimea -> oltre confine
+#   UKRAINE  Donbass -> Crimea -> beyond the border
 # ============================================================
 
 RUS_ukraine_war_category = {
 
 	# ==========================================================
-	#   IL CONTO ALLA ROVESCIA - 278 giorni
+	#   THE COUNTDOWN
 	# ==========================================================
 	RUS_ukraine_campaign = {
 
@@ -45,7 +45,7 @@ RUS_ukraine_war_category = {
 		is_good = no
 		fire_only_once = yes
 		selectable_mission = yes
-		days_mission_timeout = 278
+		days_mission_timeout = 913
 
 		timeout_effect = {
 			DVE_ukraine_white_peace_effect = yes
@@ -56,7 +56,7 @@ RUS_ukraine_war_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- tenere le quattro regioni ---
+	# --- hold the four regions ---
 	RUS_obj_hold_the_donbass = {
 
 		icon = GFX_decision_border_war
@@ -94,7 +94,7 @@ RUS_ukraine_war_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- prendere Odessa ---
+	# --- take Odessa ---
 	RUS_obj_take_odessa = {
 
 		icon = GFX_decision_generic_army_support
@@ -129,7 +129,7 @@ RUS_ukraine_war_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- prendere Kiev - la vittoria ---
+	# --- take Kiev - the victory ---
 	RUS_obj_take_kiev = {
 
 		icon = GFX_decision_generic_army_support
@@ -168,7 +168,7 @@ RUS_ukraine_war_category = {
 UKR_ukraine_war_category = {
 
 	# ==========================================================
-	#   IL CONTO ALLA ROVESCIA - 278 giorni
+	#   THE COUNTDOWN - 278 days
 	# ==========================================================
 	UKR_liberation_campaign = {
 
@@ -204,7 +204,7 @@ UKR_ukraine_war_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- riprendere le quattro regioni - sconfitta russa ---
+	# --- retake the four regions - Russian defeat ---
 	UKR_obj_liberate_donbass = {
 
 		icon = GFX_decision_border_war
@@ -238,14 +238,14 @@ UKR_ukraine_war_category = {
 		complete_effect = {
 			set_country_flag = UKR_obj_donbass
 			country_event = { id = dve_ukrwar.10 hours = 6 }
-			# e' questo che fa scattare "Lost in Ukraine" a Mosca
+			# this is what triggers "Lost in Ukraine" in Moscow
 			RUS = { RUS_ukraine_defeat_effect = yes }
 		}
 
 		ai_will_do = { base = 0 }
 	}
 
-	# --- riprendere la Crimea ---
+	# --- retake Crimea ---
 	UKR_obj_retake_crimea = {
 
 		icon = GFX_decision_generic_army_support
@@ -281,7 +281,7 @@ UKR_ukraine_war_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- portare la guerra in Russia ---
+	# --- bring the war to Russia ---
 	UKR_obj_into_russia = {
 
 		icon = GFX_decision_generic_army_support

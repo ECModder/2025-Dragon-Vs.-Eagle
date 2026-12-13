@@ -1,0 +1,25 @@
+# DvE - Spanish civil war schedule (3 May 2027).
+# Checked every day for SPR. The window starts on the 3rd and stays
+# open until the end of 2027, so a late save still starts the war;
+# a global flag keeps it to once.
+on_actions = {
+	on_daily_SPR = {
+		effect = {
+			if = {
+				limit = {
+					date > 2027.5.2
+					date < 2028.1.1
+					NOT = { has_global_flag = SPR_civil_war_scheduled }
+					NOT = { has_global_flag = SPR_civil_war_started }
+				}
+				set_global_flag = SPR_civil_war_scheduled
+				SPR_civil_war_start_effect = yes
+			}
+			# end of the war: the junta picks the regime
+			if = {
+				limit = { has_global_flag = SPR_civil_war_started }
+				SPR_cw_victory_check_effect = yes
+			}
+		}
+	}
+}
