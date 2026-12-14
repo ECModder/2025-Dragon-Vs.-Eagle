@@ -1,0 +1,159 @@
+# Japan vs Korea scramble: performance = one action per side, immersion = four actions per side.
+
+DVE_TWN_scramble_category = {
+
+	DVE_TWN_JAP_perf_courtship = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = JAP }
+		visible = { DVE_is_performance_mode = yes }
+		cost = 50
+		days_re_enable = 20
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_jap = 10 }
+			clamp_variable = { var = global.DVE_TWN_jap min = 0 max = 100 }
+			
+			custom_effect_tooltip = { localization_key = DVE_TWN_JAP_perf_courtship_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_JAP_invest = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = JAP }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 40
+		days_re_enable = 15
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_jap = 6 }
+			clamp_variable = { var = global.DVE_TWN_jap min = 0 max = 100 }
+			
+			custom_effect_tooltip = { localization_key = DVE_TWN_JAP_invest_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_JAP_arms = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = JAP }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 60
+		days_re_enable = 25
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_jap = 8 }
+			clamp_variable = { var = global.DVE_TWN_jap min = 0 max = 100 }
+			add_war_support = 0.01
+			custom_effect_tooltip = { localization_key = DVE_TWN_JAP_arms_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_JAP_culture = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = JAP }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 20
+		days_re_enable = 10
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_jap = 4 }
+			clamp_variable = { var = global.DVE_TWN_jap min = 0 max = 100 }
+			
+			custom_effect_tooltip = { localization_key = DVE_TWN_JAP_culture_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_JAP_covert = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = JAP }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 80
+		days_re_enable = 45
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_jap = 10 }
+			clamp_variable = { var = global.DVE_TWN_jap min = 0 max = 100 }
+			add_to_variable = { global.DVE_TWN_kor = -3 }
+			clamp_variable = { var = global.DVE_TWN_kor min = 0 max = 100 }
+			custom_effect_tooltip = { localization_key = DVE_TWN_JAP_covert_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DVE_TWN_KOR_perf_courtship = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = KOR }
+		visible = { DVE_is_performance_mode = yes }
+		cost = 50
+		days_re_enable = 20
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_kor = 10 }
+			clamp_variable = { var = global.DVE_TWN_kor min = 0 max = 100 }
+			
+			custom_effect_tooltip = { localization_key = DVE_TWN_KOR_perf_courtship_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_KOR_invest = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = KOR }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 40
+		days_re_enable = 15
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_kor = 6 }
+			clamp_variable = { var = global.DVE_TWN_kor min = 0 max = 100 }
+			
+			custom_effect_tooltip = { localization_key = DVE_TWN_KOR_invest_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_KOR_arms = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = KOR }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 60
+		days_re_enable = 25
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_kor = 8 }
+			clamp_variable = { var = global.DVE_TWN_kor min = 0 max = 100 }
+			add_war_support = 0.01
+			custom_effect_tooltip = { localization_key = DVE_TWN_KOR_arms_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_KOR_culture = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = KOR }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 20
+		days_re_enable = 10
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_kor = 4 }
+			clamp_variable = { var = global.DVE_TWN_kor min = 0 max = 100 }
+			
+			custom_effect_tooltip = { localization_key = DVE_TWN_KOR_culture_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+	DVE_TWN_KOR_covert = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = KOR }
+		visible = { DVE_is_immersion_mode = yes }
+		cost = 80
+		days_re_enable = 45
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_TWN_kor = 10 }
+			clamp_variable = { var = global.DVE_TWN_kor min = 0 max = 100 }
+			add_to_variable = { global.DVE_TWN_jap = -3 }
+			clamp_variable = { var = global.DVE_TWN_jap min = 0 max = 100 }
+			custom_effect_tooltip = { localization_key = DVE_TWN_KOR_covert_tt }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+}

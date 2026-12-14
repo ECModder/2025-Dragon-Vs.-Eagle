@@ -1,0 +1,131 @@
+# Taiwan crisis: failed invasion, counter-invasion, elections, Republic of Taiwan, Japan vs Korea.
+
+add_namespace = dve_twn
+
+# CHI: the counter-invasion of the mainland
+country_event = {
+	id = dve_twn.1
+	title = dve_twn.1.t
+	desc = dve_twn.1.d
+	is_triggered_only = yes
+	trigger = { tag = CHI has_war_with = PRC }
+
+	option = {
+		name = dve_twn.1.a
+		ai_chance = { base = 100 }
+		DVE_TWN_counter_invasion_effect = yes
+		every_country = {
+			limit = { NOT = { tag = CHI } }
+			country_event = { id = dve_twn.2 }
+		}
+	}
+}
+
+# World: news of the mainland landing
+country_event = {
+	id = dve_twn.2
+	title = dve_twn.2.t
+	desc = dve_twn.2.d
+	is_triggered_only = yes
+	option = { name = dve_twn.2.a }
+}
+
+# CHI: legislative elections during the occupation
+country_event = {
+	id = dve_twn.3
+	title = dve_twn.3.t
+	desc = dve_twn.3.d
+	is_triggered_only = yes
+	trigger = { tag = CHI }
+
+	# DPP voids the mainland KMT ballots
+	option = {
+		name = dve_twn.3.a
+		ai_chance = { base = 100 }
+		DVE_TWN_dpp_victory_effect = yes
+	}
+	# Count every ballot: the KMT keeps the government and the puppet
+	option = {
+		name = dve_twn.3.b
+		ai_chance = { base = 0 }
+		set_global_flag = DVE_TWN_kmt_held
+		add_stability = 0.05
+	}
+}
+
+# CHI: the Republic of Taiwan
+country_event = {
+	id = dve_twn.4
+	title = dve_twn.4.t
+	desc = dve_twn.4.d
+	is_triggered_only = yes
+	trigger = { tag = CHI }
+	option = {
+		name = dve_twn.4.a
+		ai_chance = { base = 100 }
+		DVE_TWN_republic_effect = yes
+	}
+}
+
+# CCA: abandoned and stripped of citizenship
+country_event = {
+	id = dve_twn.5
+	title = dve_twn.5.t
+	desc = dve_twn.5.d
+	is_triggered_only = yes
+	option = {
+		name = dve_twn.5.a
+		add_opinion_modifier = { target = CHI modifier = hostile_status }
+	}
+}
+
+# JAP / KOR: the strait is open
+country_event = {
+	id = dve_twn.6
+	title = dve_twn.6.t
+	desc = dve_twn.6.d
+	is_triggered_only = yes
+	option = {
+		name = dve_twn.6.a
+		DVE_TWN_scramble_start_effect = yes
+	}
+}
+
+# Winner of the scramble: Taiwan becomes a puppet
+country_event = {
+	id = dve_twn.7
+	title = dve_twn.7.t
+	desc = dve_twn.7.d
+	is_triggered_only = yes
+	option = {
+		name = dve_twn.7.a
+		puppet = CHI
+		add_political_power = 50
+		add_stability = 0.05
+		every_country = {
+			limit = { NOT = { tag = ROOT } }
+			country_event = { id = dve_twn.8 }
+		}
+	}
+}
+
+# World: Taiwan changes patron
+country_event = {
+	id = dve_twn.8
+	title = dve_twn.8.t
+	desc = dve_twn.8.d
+	is_triggered_only = yes
+	option = { name = dve_twn.8.a }
+}
+
+# CHI (immersion): Tokyo and Seoul both court Taipei
+country_event = {
+	id = dve_twn.9
+	title = dve_twn.9.t
+	desc = dve_twn.9.d
+	is_triggered_only = yes
+	option = {
+		name = dve_twn.9.a
+		add_political_power = 25
+	}
+}

@@ -1,0 +1,179 @@
+# DvE - Iran strike map: decision banner and map window.
+guiTypes = {
+
+	containerWindowType = {
+		name = "DVE_USA_iran_banner_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 128 }
+		iconType = { name = "iran_banner_bg" spriteType = "GFX_DVE_iran_banner" position = { x = -240 y = 0 } orientation = "CENTER_UP" }
+		instantTextBoxType = { name = "iran_banner_title" position = { x = -220 y = 14 } orientation = "CENTER_UP" font = "hoi_20b" text = "DVE_IRAN_BANNER_TITLE" format = center maxWidth = 440 maxHeight = 24 }
+		instantTextBoxType = { name = "iran_banner_count" position = { x = -220 y = 48 } orientation = "CENTER_UP" font = "hoi_16mbs" text = "DVE_IRAN_BANNER_COUNT" format = center maxWidth = 440 maxHeight = 20 }
+		buttonType = { name = "iran_open_map_button" quadTextureSprite = "GFX_DVE_iran_btn_open" position = { x = -110 y = 80 } orientation = "CENTER_UP" buttonFont = "hoi_16mbs" buttonText = "DVE_IRAN_BANNER_BTN" pdx_tooltip = "DVE_IRAN_BANNER_BTN_TT" }
+	}
+
+	containerWindowType = {
+		name = "DVE_USA_iran_window"
+		size = { width = 1033 height = 726 }
+		position = { x = 150 y = 24 }
+		moveable = yes
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_bg"
+		}
+		buttonType = { name = "close_button" position = { x = -45 y = 14 } quadTextureSprite = "GFX_closebutton" buttonFont = "hoi_24header" shortcut = "ESCAPE" Orientation = "UPPER_RIGHT" clicksound = click_close pdx_tooltip = "CLOSE" }
+		instantTextBoxType = { name = "iran_win_title" position = { x = 24 y = 14 } font = "hoi_24header" text = "DVE_IRAN_WIN_TITLE" format = left maxWidth = 600 maxHeight = 28 }
+		iconType = { name = "iran_map_bg" spriteType = "GFX_DVE_iran_map" position = { x = 16 y = 50 } }
+		iconType = { name = "iran_side_bg" spriteType = "GFX_DVE_iran_side" position = { x = 741 y = 50 } }
+
+		# province highlight, frame set by script
+		iconType = { name = "iran_ov_1" spriteType = "GFX_DVE_iran_ov_01" position = { x = 20 y = 59 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_2" spriteType = "GFX_DVE_iran_ov_02" position = { x = 51 y = 94 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_3" spriteType = "GFX_DVE_iran_ov_03" position = { x = 104 y = 69 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_4" spriteType = "GFX_DVE_iran_ov_04" position = { x = 120 y = 178 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_5" spriteType = "GFX_DVE_iran_ov_05" position = { x = 164 y = 132 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_6" spriteType = "GFX_DVE_iran_ov_06" position = { x = 61 y = 206 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_7" spriteType = "GFX_DVE_iran_ov_07" position = { x = 168 y = 197 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_8" spriteType = "GFX_DVE_iran_ov_08" position = { x = 226 y = 220 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_9" spriteType = "GFX_DVE_iran_ov_09" position = { x = 231 y = 193 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_10" spriteType = "GFX_DVE_iran_ov_10" position = { x = 281 y = 179 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_11" spriteType = "GFX_DVE_iran_ov_11" position = { x = 354 y = 143 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_12" spriteType = "GFX_DVE_iran_ov_12" position = { x = 428 y = 136 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_13" spriteType = "GFX_DVE_iran_ov_13" position = { x = 442 y = 160 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_14" spriteType = "GFX_DVE_iran_ov_14" position = { x = 505 y = 307 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_15" spriteType = "GFX_DVE_iran_ov_15" position = { x = 219 y = 269 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_16" spriteType = "GFX_DVE_iran_ov_16" position = { x = 179 y = 248 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_17" spriteType = "GFX_DVE_iran_ov_17" position = { x = 129 y = 241 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_18" spriteType = "GFX_DVE_iran_ov_18" position = { x = 42 y = 260 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_19" spriteType = "GFX_DVE_iran_ov_19" position = { x = 59 y = 312 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_20" spriteType = "GFX_DVE_iran_ov_20" position = { x = 98 y = 301 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_21" spriteType = "GFX_DVE_iran_ov_21" position = { x = 122 y = 361 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_22" spriteType = "GFX_DVE_iran_ov_22" position = { x = 202 y = 382 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_23" spriteType = "GFX_DVE_iran_ov_23" position = { x = 192 y = 299 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_24" spriteType = "GFX_DVE_iran_ov_24" position = { x = 207 y = 432 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_25" spriteType = "GFX_DVE_iran_ov_25" position = { x = 214 y = 486 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_26" spriteType = "GFX_DVE_iran_ov_26" position = { x = 231 y = 424 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_27" spriteType = "GFX_DVE_iran_ov_27" position = { x = 317 y = 270 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_28" spriteType = "GFX_DVE_iran_ov_28" position = { x = 376 y = 409 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_29" spriteType = "GFX_DVE_iran_ov_29" position = { x = 312 y = 545 } alwaystransparent = yes }
+		iconType = { name = "iran_ov_30" spriteType = "GFX_DVE_iran_ov_30" position = { x = 549 y = 427 } alwaystransparent = yes }
+
+		# click areas
+		buttonType = { name = "iran_reg_1_a" quadTextureSprite = "GFX_DVE_iran_hit_19x68" position = { x = 31 y = 75 } pdx_tooltip = "DVE_IRAN_TT_1" }
+		buttonType = { name = "iran_reg_1_b" quadTextureSprite = "GFX_DVE_iran_hit_57x17" position = { x = 49 y = 188 } pdx_tooltip = "DVE_IRAN_TT_1" }
+		buttonType = { name = "iran_reg_1_c" quadTextureSprite = "GFX_DVE_iran_hit_14x45" position = { x = 43 y = 143 } pdx_tooltip = "DVE_IRAN_TT_1" }
+		buttonType = { name = "iran_reg_1_d" quadTextureSprite = "GFX_DVE_iran_hit_10x27" position = { x = 50 y = 87 } pdx_tooltip = "DVE_IRAN_TT_1" }
+		buttonType = { name = "iran_reg_2_a" quadTextureSprite = "GFX_DVE_iran_hit_56x63" position = { x = 69 y = 111 } pdx_tooltip = "DVE_IRAN_TT_2" }
+		buttonType = { name = "iran_reg_2_b" quadTextureSprite = "GFX_DVE_iran_hit_17x45" position = { x = 125 y = 132 } pdx_tooltip = "DVE_IRAN_TT_2" }
+		buttonType = { name = "iran_reg_2_c" quadTextureSprite = "GFX_DVE_iran_hit_40x7" position = { x = 63 y = 104 } pdx_tooltip = "DVE_IRAN_TT_2" }
+		buttonType = { name = "iran_reg_3_a" quadTextureSprite = "GFX_DVE_iran_hit_13x67" position = { x = 150 y = 95 } pdx_tooltip = "DVE_IRAN_TT_3" }
+		buttonType = { name = "iran_reg_3_b" quadTextureSprite = "GFX_DVE_iran_hit_9x53" position = { x = 141 y = 77 } pdx_tooltip = "DVE_IRAN_TT_3" }
+		buttonType = { name = "iran_reg_3_c" quadTextureSprite = "GFX_DVE_iran_hit_7x21" position = { x = 150 y = 74 } pdx_tooltip = "DVE_IRAN_TT_3" }
+		buttonType = { name = "iran_reg_4_a" quadTextureSprite = "GFX_DVE_iran_hit_36x52" position = { x = 148 y = 182 } pdx_tooltip = "DVE_IRAN_TT_4" }
+		buttonType = { name = "iran_reg_4_b" quadTextureSprite = "GFX_DVE_iran_hit_20x24" position = { x = 128 y = 184 } pdx_tooltip = "DVE_IRAN_TT_4" }
+		buttonType = { name = "iran_reg_4_c" quadTextureSprite = "GFX_DVE_iran_hit_12x12" position = { x = 155 y = 234 } pdx_tooltip = "DVE_IRAN_TT_4" }
+		buttonType = { name = "iran_reg_4_d" quadTextureSprite = "GFX_DVE_iran_hit_9x13" position = { x = 184 y = 216 } pdx_tooltip = "DVE_IRAN_TT_4" }
+		buttonType = { name = "iran_reg_5_a" quadTextureSprite = "GFX_DVE_iran_hit_27x26" position = { x = 198 y = 176 } pdx_tooltip = "DVE_IRAN_TT_5" }
+		buttonType = { name = "iran_reg_5_b" quadTextureSprite = "GFX_DVE_iran_hit_10x18" position = { x = 170 y = 138 } pdx_tooltip = "DVE_IRAN_TT_5" }
+		buttonType = { name = "iran_reg_5_c" quadTextureSprite = "GFX_DVE_iran_hit_15x11" position = { x = 182 y = 169 } pdx_tooltip = "DVE_IRAN_TT_5" }
+		buttonType = { name = "iran_reg_5_d" quadTextureSprite = "GFX_DVE_iran_hit_7x15" position = { x = 225 y = 188 } pdx_tooltip = "DVE_IRAN_TT_5" }
+		buttonType = { name = "iran_reg_6_a" quadTextureSprite = "GFX_DVE_iran_hit_53x50" position = { x = 88 y = 215 } pdx_tooltip = "DVE_IRAN_TT_6" }
+		buttonType = { name = "iran_reg_6_b" quadTextureSprite = "GFX_DVE_iran_hit_22x13" position = { x = 66 y = 215 } pdx_tooltip = "DVE_IRAN_TT_6" }
+		buttonType = { name = "iran_reg_6_c" quadTextureSprite = "GFX_DVE_iran_hit_23x9" position = { x = 92 y = 265 } pdx_tooltip = "DVE_IRAN_TT_6" }
+		buttonType = { name = "iran_reg_7_a" quadTextureSprite = "GFX_DVE_iran_hit_27x39" position = { x = 198 y = 209 } pdx_tooltip = "DVE_IRAN_TT_7" }
+		buttonType = { name = "iran_reg_7_b" quadTextureSprite = "GFX_DVE_iran_hit_8x30" position = { x = 225 y = 208 } pdx_tooltip = "DVE_IRAN_TT_7" }
+		buttonType = { name = "iran_reg_7_c" quadTextureSprite = "GFX_DVE_iran_hit_13x17" position = { x = 185 y = 236 } pdx_tooltip = "DVE_IRAN_TT_7" }
+		buttonType = { name = "iran_reg_7_d" quadTextureSprite = "GFX_DVE_iran_hit_8x12" position = { x = 188 y = 200 } pdx_tooltip = "DVE_IRAN_TT_7" }
+		buttonType = { name = "iran_reg_8_a" quadTextureSprite = "GFX_DVE_iran_hit_57x22" position = { x = 249 y = 247 } pdx_tooltip = "DVE_IRAN_TT_8" }
+		buttonType = { name = "iran_reg_8_b" quadTextureSprite = "GFX_DVE_iran_hit_40x12" position = { x = 239 y = 235 } pdx_tooltip = "DVE_IRAN_TT_8" }
+		buttonType = { name = "iran_reg_8_c" quadTextureSprite = "GFX_DVE_iran_hit_17x17" position = { x = 306 y = 243 } pdx_tooltip = "DVE_IRAN_TT_8" }
+		buttonType = { name = "iran_reg_8_d" quadTextureSprite = "GFX_DVE_iran_hit_29x8" position = { x = 272 y = 269 } pdx_tooltip = "DVE_IRAN_TT_8" }
+		buttonType = { name = "iran_reg_9_a" quadTextureSprite = "GFX_DVE_iran_hit_80x19" position = { x = 270 y = 213 } pdx_tooltip = "DVE_IRAN_TT_9" }
+		buttonType = { name = "iran_reg_10_a" quadTextureSprite = "GFX_DVE_iran_hit_97x62" position = { x = 329 y = 244 } pdx_tooltip = "DVE_IRAN_TT_10" }
+		buttonType = { name = "iran_reg_10_b" quadTextureSprite = "GFX_DVE_iran_hit_93x28" position = { x = 363 y = 216 } pdx_tooltip = "DVE_IRAN_TT_10" }
+		buttonType = { name = "iran_reg_10_c" quadTextureSprite = "GFX_DVE_iran_hit_42x22" position = { x = 287 y = 280 } pdx_tooltip = "DVE_IRAN_TT_10" }
+		buttonType = { name = "iran_reg_10_d" quadTextureSprite = "GFX_DVE_iran_hit_36x22" position = { x = 426 y = 244 } pdx_tooltip = "DVE_IRAN_TT_10" }
+		buttonType = { name = "iran_reg_11_a" quadTextureSprite = "GFX_DVE_iran_hit_35x25" position = { x = 378 y = 175 } pdx_tooltip = "DVE_IRAN_TT_11" }
+		buttonType = { name = "iran_reg_11_b" quadTextureSprite = "GFX_DVE_iran_hit_32x18" position = { x = 395 y = 157 } pdx_tooltip = "DVE_IRAN_TT_11" }
+		buttonType = { name = "iran_reg_11_c" quadTextureSprite = "GFX_DVE_iran_hit_13x32" position = { x = 365 y = 182 } pdx_tooltip = "DVE_IRAN_TT_11" }
+		buttonType = { name = "iran_reg_11_d" quadTextureSprite = "GFX_DVE_iran_hit_23x9" position = { x = 412 y = 148 } pdx_tooltip = "DVE_IRAN_TT_11" }
+		buttonType = { name = "iran_reg_12_a" quadTextureSprite = "GFX_DVE_iran_hit_64x37" position = { x = 438 y = 155 } pdx_tooltip = "DVE_IRAN_TT_12" }
+		buttonType = { name = "iran_reg_12_b" quadTextureSprite = "GFX_DVE_iran_hit_28x15" position = { x = 443 y = 140 } pdx_tooltip = "DVE_IRAN_TT_12" }
+		buttonType = { name = "iran_reg_12_c" quadTextureSprite = "GFX_DVE_iran_hit_15x12" position = { x = 440 y = 192 } pdx_tooltip = "DVE_IRAN_TT_12" }
+		buttonType = { name = "iran_reg_12_d" quadTextureSprite = "GFX_DVE_iran_hit_19x8" position = { x = 486 y = 192 } pdx_tooltip = "DVE_IRAN_TT_12" }
+		buttonType = { name = "iran_reg_13_a" quadTextureSprite = "GFX_DVE_iran_hit_109x94" position = { x = 495 y = 207 } pdx_tooltip = "DVE_IRAN_TT_13" }
+		buttonType = { name = "iran_reg_13_b" quadTextureSprite = "GFX_DVE_iran_hit_53x35" position = { x = 476 y = 301 } pdx_tooltip = "DVE_IRAN_TT_13" }
+		buttonType = { name = "iran_reg_13_c" quadTextureSprite = "GFX_DVE_iran_hit_23x64" position = { x = 472 y = 205 } pdx_tooltip = "DVE_IRAN_TT_13" }
+		buttonType = { name = "iran_reg_13_d" quadTextureSprite = "GFX_DVE_iran_hit_36x37" position = { x = 511 y = 170 } pdx_tooltip = "DVE_IRAN_TT_13" }
+		buttonType = { name = "iran_reg_14_a" quadTextureSprite = "GFX_DVE_iran_hit_57x121" position = { x = 538 y = 316 } pdx_tooltip = "DVE_IRAN_TT_14" }
+		buttonType = { name = "iran_reg_14_b" quadTextureSprite = "GFX_DVE_iran_hit_19x66" position = { x = 519 y = 364 } pdx_tooltip = "DVE_IRAN_TT_14" }
+		buttonType = { name = "iran_reg_14_c" quadTextureSprite = "GFX_DVE_iran_hit_63x19" position = { x = 561 y = 437 } pdx_tooltip = "DVE_IRAN_TT_14" }
+		buttonType = { name = "iran_reg_14_d" quadTextureSprite = "GFX_DVE_iran_hit_16x53" position = { x = 595 y = 384 } pdx_tooltip = "DVE_IRAN_TT_14" }
+		buttonType = { name = "iran_reg_15_a" quadTextureSprite = "GFX_DVE_iran_hit_53x13" position = { x = 227 y = 286 } pdx_tooltip = "DVE_IRAN_TT_15" }
+		buttonType = { name = "iran_reg_15_b" quadTextureSprite = "GFX_DVE_iran_hit_23x12" position = { x = 243 y = 274 } pdx_tooltip = "DVE_IRAN_TT_15" }
+		buttonType = { name = "iran_reg_15_c" quadTextureSprite = "GFX_DVE_iran_hit_22x11" position = { x = 229 y = 299 } pdx_tooltip = "DVE_IRAN_TT_15" }
+		buttonType = { name = "iran_reg_16_a" quadTextureSprite = "GFX_DVE_iran_hit_18x77" position = { x = 200 y = 258 } pdx_tooltip = "DVE_IRAN_TT_16" }
+		buttonType = { name = "iran_reg_16_b" quadTextureSprite = "GFX_DVE_iran_hit_23x29" position = { x = 218 y = 252 } pdx_tooltip = "DVE_IRAN_TT_16" }
+		buttonType = { name = "iran_reg_16_c" quadTextureSprite = "GFX_DVE_iran_hit_14x41" position = { x = 186 y = 281 } pdx_tooltip = "DVE_IRAN_TT_16" }
+		buttonType = { name = "iran_reg_16_d" quadTextureSprite = "GFX_DVE_iran_hit_23x18" position = { x = 218 y = 314 } pdx_tooltip = "DVE_IRAN_TT_16" }
+		buttonType = { name = "iran_reg_17_a" quadTextureSprite = "GFX_DVE_iran_hit_27x63" position = { x = 151 y = 252 } pdx_tooltip = "DVE_IRAN_TT_17" }
+		buttonType = { name = "iran_reg_17_b" quadTextureSprite = "GFX_DVE_iran_hit_12x22" position = { x = 178 y = 257 } pdx_tooltip = "DVE_IRAN_TT_17" }
+		buttonType = { name = "iran_reg_17_c" quadTextureSprite = "GFX_DVE_iran_hit_7x35" position = { x = 144 y = 276 } pdx_tooltip = "DVE_IRAN_TT_17" }
+		buttonType = { name = "iran_reg_18_a" quadTextureSprite = "GFX_DVE_iran_hit_67x26" position = { x = 51 y = 285 } pdx_tooltip = "DVE_IRAN_TT_18" }
+		buttonType = { name = "iran_reg_18_b" quadTextureSprite = "GFX_DVE_iran_hit_32x13" position = { x = 58 y = 272 } pdx_tooltip = "DVE_IRAN_TT_18" }
+		buttonType = { name = "iran_reg_18_c" quadTextureSprite = "GFX_DVE_iran_hit_30x10" position = { x = 89 y = 311 } pdx_tooltip = "DVE_IRAN_TT_18" }
+		buttonType = { name = "iran_reg_18_d" quadTextureSprite = "GFX_DVE_iran_hit_10x29" position = { x = 118 y = 272 } pdx_tooltip = "DVE_IRAN_TT_18" }
+		buttonType = { name = "iran_reg_19_a" quadTextureSprite = "GFX_DVE_iran_hit_23x32" position = { x = 74 y = 325 } pdx_tooltip = "DVE_IRAN_TT_19" }
+		buttonType = { name = "iran_reg_19_b" quadTextureSprite = "GFX_DVE_iran_hit_21x22" position = { x = 97 y = 352 } pdx_tooltip = "DVE_IRAN_TT_19" }
+		buttonType = { name = "iran_reg_19_c" quadTextureSprite = "GFX_DVE_iran_hit_10x21" position = { x = 118 y = 364 } pdx_tooltip = "DVE_IRAN_TT_19" }
+		buttonType = { name = "iran_reg_19_d" quadTextureSprite = "GFX_DVE_iran_hit_11x15" position = { x = 63 y = 314 } pdx_tooltip = "DVE_IRAN_TT_19" }
+		buttonType = { name = "iran_reg_20_a" quadTextureSprite = "GFX_DVE_iran_hit_71x31" position = { x = 127 y = 329 } pdx_tooltip = "DVE_IRAN_TT_20" }
+		buttonType = { name = "iran_reg_20_b" quadTextureSprite = "GFX_DVE_iran_hit_50x11" position = { x = 122 y = 318 } pdx_tooltip = "DVE_IRAN_TT_20" }
+		buttonType = { name = "iran_reg_20_c" quadTextureSprite = "GFX_DVE_iran_hit_21x15" position = { x = 106 y = 329 } pdx_tooltip = "DVE_IRAN_TT_20" }
+		buttonType = { name = "iran_reg_20_d" quadTextureSprite = "GFX_DVE_iran_hit_10x17" position = { x = 198 y = 340 } pdx_tooltip = "DVE_IRAN_TT_20" }
+		buttonType = { name = "iran_reg_21_a" quadTextureSprite = "GFX_DVE_iran_hit_65x90" position = { x = 136 y = 380 } pdx_tooltip = "DVE_IRAN_TT_21" }
+		buttonType = { name = "iran_reg_21_b" quadTextureSprite = "GFX_DVE_iran_hit_38x13" position = { x = 184 y = 470 } pdx_tooltip = "DVE_IRAN_TT_21" }
+		buttonType = { name = "iran_reg_21_c" quadTextureSprite = "GFX_DVE_iran_hit_36x13" position = { x = 141 y = 367 } pdx_tooltip = "DVE_IRAN_TT_21" }
+		buttonType = { name = "iran_reg_21_d" quadTextureSprite = "GFX_DVE_iran_hit_12x32" position = { x = 201 y = 406 } pdx_tooltip = "DVE_IRAN_TT_21" }
+		buttonType = { name = "iran_reg_22_a" quadTextureSprite = "GFX_DVE_iran_hit_21x46" position = { x = 225 y = 387 } pdx_tooltip = "DVE_IRAN_TT_22" }
+		buttonType = { name = "iran_reg_22_b" quadTextureSprite = "GFX_DVE_iran_hit_9x44" position = { x = 246 y = 403 } pdx_tooltip = "DVE_IRAN_TT_22" }
+		buttonType = { name = "iran_reg_22_c" quadTextureSprite = "GFX_DVE_iran_hit_15x15" position = { x = 210 y = 387 } pdx_tooltip = "DVE_IRAN_TT_22" }
+		buttonType = { name = "iran_reg_22_d" quadTextureSprite = "GFX_DVE_iran_hit_7x14" position = { x = 218 y = 402 } pdx_tooltip = "DVE_IRAN_TT_22" }
+		buttonType = { name = "iran_reg_23_a" quadTextureSprite = "GFX_DVE_iran_hit_136x59" position = { x = 253 y = 311 } pdx_tooltip = "DVE_IRAN_TT_23" }
+		buttonType = { name = "iran_reg_23_b" quadTextureSprite = "GFX_DVE_iran_hit_55x53" position = { x = 261 y = 370 } pdx_tooltip = "DVE_IRAN_TT_23" }
+		buttonType = { name = "iran_reg_23_c" quadTextureSprite = "GFX_DVE_iran_hit_38x38" position = { x = 215 y = 343 } pdx_tooltip = "DVE_IRAN_TT_23" }
+		buttonType = { name = "iran_reg_23_d" quadTextureSprite = "GFX_DVE_iran_hit_21x33" position = { x = 389 y = 309 } pdx_tooltip = "DVE_IRAN_TT_23" }
+		buttonType = { name = "iran_reg_24_a" quadTextureSprite = "GFX_DVE_iran_hit_27x34" position = { x = 225 y = 451 } pdx_tooltip = "DVE_IRAN_TT_24" }
+		buttonType = { name = "iran_reg_24_b" quadTextureSprite = "GFX_DVE_iran_hit_28x10" position = { x = 209 y = 441 } pdx_tooltip = "DVE_IRAN_TT_24" }
+		buttonType = { name = "iran_reg_24_c" quadTextureSprite = "GFX_DVE_iran_hit_7x16" position = { x = 252 y = 450 } pdx_tooltip = "DVE_IRAN_TT_24" }
+		buttonType = { name = "iran_reg_25_a" quadTextureSprite = "GFX_DVE_iran_hit_18x46" position = { x = 258 y = 533 } pdx_tooltip = "DVE_IRAN_TT_25" }
+		buttonType = { name = "iran_reg_25_b" quadTextureSprite = "GFX_DVE_iran_hit_18x39" position = { x = 237 y = 511 } pdx_tooltip = "DVE_IRAN_TT_25" }
+		buttonType = { name = "iran_reg_25_c" quadTextureSprite = "GFX_DVE_iran_hit_22x11" position = { x = 269 y = 579 } pdx_tooltip = "DVE_IRAN_TT_25" }
+		buttonType = { name = "iran_reg_25_d" quadTextureSprite = "GFX_DVE_iran_hit_7x23" position = { x = 276 y = 556 } pdx_tooltip = "DVE_IRAN_TT_25" }
+		buttonType = { name = "iran_reg_26_a" quadTextureSprite = "GFX_DVE_iran_hit_83x81" position = { x = 311 y = 526 } pdx_tooltip = "DVE_IRAN_TT_26" }
+		buttonType = { name = "iran_reg_26_b" quadTextureSprite = "GFX_DVE_iran_hit_77x61" position = { x = 268 y = 465 } pdx_tooltip = "DVE_IRAN_TT_26" }
+		buttonType = { name = "iran_reg_26_c" quadTextureSprite = "GFX_DVE_iran_hit_47x31" position = { x = 281 y = 434 } pdx_tooltip = "DVE_IRAN_TT_26" }
+		buttonType = { name = "iran_reg_26_d" quadTextureSprite = "GFX_DVE_iran_hit_21x50" position = { x = 290 y = 526 } pdx_tooltip = "DVE_IRAN_TT_26" }
+		buttonType = { name = "iran_reg_27_a" quadTextureSprite = "GFX_DVE_iran_hit_56x99" position = { x = 413 y = 309 } pdx_tooltip = "DVE_IRAN_TT_27" }
+		buttonType = { name = "iran_reg_27_b" quadTextureSprite = "GFX_DVE_iran_hit_71x66" position = { x = 342 y = 386 } pdx_tooltip = "DVE_IRAN_TT_27" }
+		buttonType = { name = "iran_reg_27_c" quadTextureSprite = "GFX_DVE_iran_hit_24x69" position = { x = 469 y = 341 } pdx_tooltip = "DVE_IRAN_TT_27" }
+		buttonType = { name = "iran_reg_27_d" quadTextureSprite = "GFX_DVE_iran_hit_21x40" position = { x = 321 y = 389 } pdx_tooltip = "DVE_IRAN_TT_27" }
+		buttonType = { name = "iran_reg_28_a" quadTextureSprite = "GFX_DVE_iran_hit_154x89" position = { x = 405 y = 455 } pdx_tooltip = "DVE_IRAN_TT_28" }
+		buttonType = { name = "iran_reg_28_b" quadTextureSprite = "GFX_DVE_iran_hit_52x83" position = { x = 496 y = 544 } pdx_tooltip = "DVE_IRAN_TT_28" }
+		buttonType = { name = "iran_reg_28_c" quadTextureSprite = "GFX_DVE_iran_hit_89x25" position = { x = 427 y = 430 } pdx_tooltip = "DVE_IRAN_TT_28" }
+		buttonType = { name = "iran_reg_28_d" quadTextureSprite = "GFX_DVE_iran_hit_53x27" position = { x = 443 y = 544 } pdx_tooltip = "DVE_IRAN_TT_28" }
+		buttonType = { name = "iran_reg_29_a" quadTextureSprite = "GFX_DVE_iran_hit_54x43" position = { x = 423 y = 582 } pdx_tooltip = "DVE_IRAN_TT_29" }
+		buttonType = { name = "iran_reg_29_b" quadTextureSprite = "GFX_DVE_iran_hit_54x26" position = { x = 365 y = 611 } pdx_tooltip = "DVE_IRAN_TT_29" }
+		buttonType = { name = "iran_reg_29_c" quadTextureSprite = "GFX_DVE_iran_hit_27x43" position = { x = 495 y = 635 } pdx_tooltip = "DVE_IRAN_TT_29" }
+		buttonType = { name = "iran_reg_29_d" quadTextureSprite = "GFX_DVE_iran_hit_19x27" position = { x = 420 y = 555 } pdx_tooltip = "DVE_IRAN_TT_29" }
+		buttonType = { name = "iran_reg_30_a" quadTextureSprite = "GFX_DVE_iran_hit_93x140" position = { x = 569 y = 548 } pdx_tooltip = "DVE_IRAN_TT_30" }
+		buttonType = { name = "iran_reg_30_b" quadTextureSprite = "GFX_DVE_iran_hit_47x77" position = { x = 571 y = 471 } pdx_tooltip = "DVE_IRAN_TT_30" }
+		buttonType = { name = "iran_reg_30_c" quadTextureSprite = "GFX_DVE_iran_hit_38x64" position = { x = 662 y = 568 } pdx_tooltip = "DVE_IRAN_TT_30" }
+		buttonType = { name = "iran_reg_30_d" quadTextureSprite = "GFX_DVE_iran_hit_11x118" position = { x = 558 y = 558 } pdx_tooltip = "DVE_IRAN_TT_30" }
+
+		# side panel
+		instantTextBoxType = { name = "iran_side_card" position = { x = 753 y = 70 } font = "hoi_16mbs" text = "DVE_IRAN_SIDE_CARD" format = center maxWidth = 252 maxHeight = 200 fixedsize = yes }
+		instantTextBoxType = { name = "iran_side_hits" position = { x = 753 y = 286 } font = "hoi_16mbs" text = "DVE_IRAN_SIDE_HITS" format = center maxWidth = 252 maxHeight = 40 fixedsize = yes }
+		buttonType = { name = "iran_strike_button" quadTextureSprite = "GFX_DVE_iran_btn_strike" position = { x = 761 y = 340 } buttonFont = "hoi_18mbs" buttonText = "DVE_IRAN_STRIKE_BTN" pdx_tooltip = "DVE_IRAN_STRIKE_BTN_TT" clicksound = click_default }
+		instantTextBoxType = { name = "iran_side_total" position = { x = 753 y = 674 } font = "hoi_16mbs" text = "DVE_IRAN_SIDE_TOTAL" format = center maxWidth = 252 maxHeight = 20 fixedsize = yes }
+	}
+}
