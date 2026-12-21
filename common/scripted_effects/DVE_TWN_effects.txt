@@ -1,0 +1,114 @@
+# Taiwan crisis: war, mainland counter-invasion, elections, Republic of Taiwan, Japan/Korea scramble.
+
+# PRC declares war on CHI (June 2028). Runs in CHI scope.
+DVE_TWN_start_war_effect = {
+	set_global_flag = DVE_TWN_war_started
+	PRC = { declare_war_on = { target = CHI type = annex_everything } }
+	country_event = { id = dve_twn.1 days = 120 }
+}
+
+# Counter-invasion: states owned by others but held by CHI go to the new CCA puppet. CHI scope.
+DVE_TWN_counter_invasion_effect = {
+	set_global_flag = DVE_TWN_counter_invasion
+	every_state = {
+		limit = {
+			NOT = { is_owned_by = ROOT }
+			is_controlled_by = ROOT
+			NOT = { state = 524 }
+		}
+		CCA = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = CCA }
+		puppet = CCA
+		CCA = {
+			set_politics = { ruling_party = conservative }
+			if = {
+				limit = { owns_state = 1035 }
+				set_capital = 1035
+			}
+		}
+	}
+	add_popularity = { ideology = conservative popularity = -0.15 }
+	add_popularity = { ideology = progressive popularity = 0.10 }
+	add_ideas = DVE_TWN_kmt_exodus
+	country_event = { id = dve_twn.3 days = 75 }
+}
+
+# DPP wins; mainland KMT votes are void. CHI scope.
+DVE_TWN_dpp_victory_effect = {
+	set_global_flag = DVE_TWN_dpp_won
+	set_politics = {
+		ruling_party = progressive
+		last_election = "2028.9.1"
+	}
+	country_event = { id = dve_twn.4 days = 30 }
+}
+
+# Republic of Taiwan: new name and flag, CCA is cut loose and its people lose citizenship. CHI scope.
+DVE_TWN_republic_effect = {
+	set_global_flag = DVE_TWN_republic
+	set_cosmetic_tag = TWN_REPUBLIC
+	add_ideas = DVE_TWN_republic_of_taiwan
+	if = {
+		limit = { country_exists = CCA is_puppet_of = CHI }
+		end_puppet = CCA
+		CCA = {
+			add_ideas = DVE_TWN_stateless_mainland
+			country_event = { id = dve_twn.5 days = 1 }
+		}
+	}
+	# Japan and Korea notice a leaderless strait
+	JAP = { country_event = { id = dve_twn.6 days = 30 } }
+	KOR = { country_event = { id = dve_twn.6 days = 30 } }
+}
+
+# Starts the Japan vs Korea scramble. Global scope.
+DVE_TWN_scramble_start_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = DVE_TWN_scramble } }
+		set_global_flag = DVE_TWN_scramble
+		set_variable = { global.DVE_TWN_jap = 0 }
+		set_variable = { global.DVE_TWN_kor = 0 }
+	}
+}
+
+# Daily check in CHI scope
+DVE_TWN_daily_effect = {
+	if = {
+		limit = {
+			date > 2028.5.31
+			NOT = { has_global_flag = DVE_TWN_war_started }
+			country_exists = PRC
+		}
+		DVE_TWN_start_war_effect = yes
+	}
+	if = {
+		limit = {
+			has_global_flag = DVE_TWN_scramble
+			NOT = { has_global_flag = DVE_TWN_scramble_over }
+		}
+		if = {
+			limit = { check_variable = { global.DVE_TWN_jap > 99 } }
+			set_global_flag = DVE_TWN_scramble_over
+			JAP = { country_event = { id = dve_twn.7 } }
+		}
+		else_if = {
+			limit = { check_variable = { global.DVE_TWN_kor > 99 } }
+			set_global_flag = DVE_TWN_scramble_over
+			KOR = { country_event = { id = dve_twn.7 } }
+		}
+		else_if = {
+			limit = {
+				DVE_is_immersion_mode = yes
+				NOT = { has_global_flag = DVE_TWN_midpoint }
+				OR = {
+					check_variable = { global.DVE_TWN_jap > 49 }
+					check_variable = { global.DVE_TWN_kor > 49 }
+				}
+			}
+			set_global_flag = DVE_TWN_midpoint
+			country_event = { id = dve_twn.9 }
+		}
+	}
+}

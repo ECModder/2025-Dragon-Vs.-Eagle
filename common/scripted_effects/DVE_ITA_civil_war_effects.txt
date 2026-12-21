@@ -153,30 +153,42 @@ ITA_cw_spawn_SRI_effect = {
 #   RSI - Fascist Front.
 #   1 state (Latina).
 # ============================================================
-ITA_cw_spawn_RSI_effect = {
-
-	every_owned_state = {
-		limit = {
-			OR = {
-				state = 1184 # Latina
-			}
-		}
-		add_core_of = RSI
-		RSI = { transfer_state = PREV }
-	}
-
-	if = {
-		limit = { country_exists = RSI }
-		RSI = {
-			DVE_cw_new_faction_setup_effect = yes
-			if = {
-				limit = { owns_state = 1184 }
-				set_capital = { state = 1184 }
-			}
-		}
-	}
+RSI_core_italy_effect = {
+    every_state = {
+        limit = {
+            is_core_of = ITA
+            NOT = { is_core_of = RSI }
+            NOT = { state = 1059 } # Monaco
+            NOT = { state = 1065 } # San Marino
+            NOT = { state = 1067 } # Vatican City
+            NOT = { state = 116 }  # Malta
+            NOT = { state = 852 }  # Istria
+        }
+        add_core_of = RSI
+    }
 }
 
+ITA_cw_spawn_RSI_effect = {
+
+    every_owned_state = {
+        limit = {
+            OR = {
+                state = 1184 # Latina
+            }
+        }
+        add_core_of = RSI
+        RSI = { transfer_state = PREV }
+    }
+
+    if = {
+        limit = { country_exists = RSI }
+        RSI = {
+            DVE_cw_new_faction_setup_effect = yes
+            RSI_core_italy_effect = yes
+            
+        }
+    }
+}
 # ============================================================
 #   LOM - Padania (northern separatist).
 #   3 states, capital Veneto.
@@ -462,6 +474,25 @@ ITA_civil_war_army_effect = {
 						}
 					}
 				}
+					if = {
+    				limit = {  NOT = { has_template = "Camicie Nere" } }
+    				division_template = {
+						override_model = "RSI_militia_entity"
+						name = "Camicie Nere"
+						regiments = {
+						militia = { x = 0 y = 0 }
+						militia = { x = 0 y = 1 }
+						militia = { x = 1 y = 0 }
+						militia = { x = 1 y = 1 }
+						militia = { x = 2 y = 0 }
+						militia = { x = 2 y = 1 }
+						}
+					support = {
+						logistics_company = { x = 0 y = 0 }
+				}
+				}
+			}
+
 			}
 			# 14 divisions, spread over the provinces of its states
 			# Latina
@@ -470,6 +501,7 @@ ITA_civil_war_army_effect = {
 			1184 = { create_unit = { division = "name = \"Guardia Nazionale Repubblicana\" division_template = \"Guardia Nazionale Repubblicana\" start_experience_factor = 0.25 start_equipment_factor = 0.80" owner = RSI prioritize_location = 923 count = 4 allow_spawning_on_enemy_provs = yes } }
 		}
 	}
+
 
 	if = {
 		limit = { country_exists = LOM }

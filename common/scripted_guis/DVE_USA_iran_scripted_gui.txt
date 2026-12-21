@@ -1,0 +1,185 @@
+# DvE - Iran strike map: decision banner and map window.
+scripted_gui = {
+
+	DVE_USA_iran_banner_ui = {
+		context_type = decision_category
+		window_name = "DVE_USA_iran_banner_window"
+		visible = { original_tag = USA }
+		effects = {
+			iran_open_map_button_click = {
+				if = {
+					limit = { has_country_flag = DVE_iran_map_open }
+					clr_country_flag = DVE_iran_map_open
+				}
+				else = {
+					set_country_flag = DVE_iran_map_open
+				}
+				DVE_iran_refresh_effect = yes
+			}
+		}
+		ai_enabled = { always = no }
+	}
+
+	DVE_USA_iran_ui = {
+		context_type = player_context
+		window_name = "DVE_USA_iran_window"
+		visible = {
+			original_tag = USA
+			has_country_flag = DVE_iran_map_open
+			DVE_iran_war_active = yes
+		}
+		effects = {
+			close_button_click = { clr_country_flag = DVE_iran_map_open }
+			iran_strike_button_click = { DVE_iran_strike_effect = yes }
+			iran_reg_1_a_click = { set_variable = { DVE_iran_sel = 1 } DVE_iran_refresh_effect = yes }
+			iran_reg_1_b_click = { set_variable = { DVE_iran_sel = 1 } DVE_iran_refresh_effect = yes }
+			iran_reg_1_c_click = { set_variable = { DVE_iran_sel = 1 } DVE_iran_refresh_effect = yes }
+			iran_reg_1_d_click = { set_variable = { DVE_iran_sel = 1 } DVE_iran_refresh_effect = yes }
+			iran_reg_2_a_click = { set_variable = { DVE_iran_sel = 2 } DVE_iran_refresh_effect = yes }
+			iran_reg_2_b_click = { set_variable = { DVE_iran_sel = 2 } DVE_iran_refresh_effect = yes }
+			iran_reg_2_c_click = { set_variable = { DVE_iran_sel = 2 } DVE_iran_refresh_effect = yes }
+			iran_reg_3_a_click = { set_variable = { DVE_iran_sel = 3 } DVE_iran_refresh_effect = yes }
+			iran_reg_3_b_click = { set_variable = { DVE_iran_sel = 3 } DVE_iran_refresh_effect = yes }
+			iran_reg_3_c_click = { set_variable = { DVE_iran_sel = 3 } DVE_iran_refresh_effect = yes }
+			iran_reg_4_a_click = { set_variable = { DVE_iran_sel = 4 } DVE_iran_refresh_effect = yes }
+			iran_reg_4_b_click = { set_variable = { DVE_iran_sel = 4 } DVE_iran_refresh_effect = yes }
+			iran_reg_4_c_click = { set_variable = { DVE_iran_sel = 4 } DVE_iran_refresh_effect = yes }
+			iran_reg_4_d_click = { set_variable = { DVE_iran_sel = 4 } DVE_iran_refresh_effect = yes }
+			iran_reg_5_a_click = { set_variable = { DVE_iran_sel = 5 } DVE_iran_refresh_effect = yes }
+			iran_reg_5_b_click = { set_variable = { DVE_iran_sel = 5 } DVE_iran_refresh_effect = yes }
+			iran_reg_5_c_click = { set_variable = { DVE_iran_sel = 5 } DVE_iran_refresh_effect = yes }
+			iran_reg_5_d_click = { set_variable = { DVE_iran_sel = 5 } DVE_iran_refresh_effect = yes }
+			iran_reg_6_a_click = { set_variable = { DVE_iran_sel = 6 } DVE_iran_refresh_effect = yes }
+			iran_reg_6_b_click = { set_variable = { DVE_iran_sel = 6 } DVE_iran_refresh_effect = yes }
+			iran_reg_6_c_click = { set_variable = { DVE_iran_sel = 6 } DVE_iran_refresh_effect = yes }
+			iran_reg_7_a_click = { set_variable = { DVE_iran_sel = 7 } DVE_iran_refresh_effect = yes }
+			iran_reg_7_b_click = { set_variable = { DVE_iran_sel = 7 } DVE_iran_refresh_effect = yes }
+			iran_reg_7_c_click = { set_variable = { DVE_iran_sel = 7 } DVE_iran_refresh_effect = yes }
+			iran_reg_7_d_click = { set_variable = { DVE_iran_sel = 7 } DVE_iran_refresh_effect = yes }
+			iran_reg_8_a_click = { set_variable = { DVE_iran_sel = 8 } DVE_iran_refresh_effect = yes }
+			iran_reg_8_b_click = { set_variable = { DVE_iran_sel = 8 } DVE_iran_refresh_effect = yes }
+			iran_reg_8_c_click = { set_variable = { DVE_iran_sel = 8 } DVE_iran_refresh_effect = yes }
+			iran_reg_8_d_click = { set_variable = { DVE_iran_sel = 8 } DVE_iran_refresh_effect = yes }
+			iran_reg_9_a_click = { set_variable = { DVE_iran_sel = 9 } DVE_iran_refresh_effect = yes }
+			iran_reg_10_a_click = { set_variable = { DVE_iran_sel = 10 } DVE_iran_refresh_effect = yes }
+			iran_reg_10_b_click = { set_variable = { DVE_iran_sel = 10 } DVE_iran_refresh_effect = yes }
+			iran_reg_10_c_click = { set_variable = { DVE_iran_sel = 10 } DVE_iran_refresh_effect = yes }
+			iran_reg_10_d_click = { set_variable = { DVE_iran_sel = 10 } DVE_iran_refresh_effect = yes }
+			iran_reg_11_a_click = { set_variable = { DVE_iran_sel = 11 } DVE_iran_refresh_effect = yes }
+			iran_reg_11_b_click = { set_variable = { DVE_iran_sel = 11 } DVE_iran_refresh_effect = yes }
+			iran_reg_11_c_click = { set_variable = { DVE_iran_sel = 11 } DVE_iran_refresh_effect = yes }
+			iran_reg_11_d_click = { set_variable = { DVE_iran_sel = 11 } DVE_iran_refresh_effect = yes }
+			iran_reg_12_a_click = { set_variable = { DVE_iran_sel = 12 } DVE_iran_refresh_effect = yes }
+			iran_reg_12_b_click = { set_variable = { DVE_iran_sel = 12 } DVE_iran_refresh_effect = yes }
+			iran_reg_12_c_click = { set_variable = { DVE_iran_sel = 12 } DVE_iran_refresh_effect = yes }
+			iran_reg_12_d_click = { set_variable = { DVE_iran_sel = 12 } DVE_iran_refresh_effect = yes }
+			iran_reg_13_a_click = { set_variable = { DVE_iran_sel = 13 } DVE_iran_refresh_effect = yes }
+			iran_reg_13_b_click = { set_variable = { DVE_iran_sel = 13 } DVE_iran_refresh_effect = yes }
+			iran_reg_13_c_click = { set_variable = { DVE_iran_sel = 13 } DVE_iran_refresh_effect = yes }
+			iran_reg_13_d_click = { set_variable = { DVE_iran_sel = 13 } DVE_iran_refresh_effect = yes }
+			iran_reg_14_a_click = { set_variable = { DVE_iran_sel = 14 } DVE_iran_refresh_effect = yes }
+			iran_reg_14_b_click = { set_variable = { DVE_iran_sel = 14 } DVE_iran_refresh_effect = yes }
+			iran_reg_14_c_click = { set_variable = { DVE_iran_sel = 14 } DVE_iran_refresh_effect = yes }
+			iran_reg_14_d_click = { set_variable = { DVE_iran_sel = 14 } DVE_iran_refresh_effect = yes }
+			iran_reg_15_a_click = { set_variable = { DVE_iran_sel = 15 } DVE_iran_refresh_effect = yes }
+			iran_reg_15_b_click = { set_variable = { DVE_iran_sel = 15 } DVE_iran_refresh_effect = yes }
+			iran_reg_15_c_click = { set_variable = { DVE_iran_sel = 15 } DVE_iran_refresh_effect = yes }
+			iran_reg_16_a_click = { set_variable = { DVE_iran_sel = 16 } DVE_iran_refresh_effect = yes }
+			iran_reg_16_b_click = { set_variable = { DVE_iran_sel = 16 } DVE_iran_refresh_effect = yes }
+			iran_reg_16_c_click = { set_variable = { DVE_iran_sel = 16 } DVE_iran_refresh_effect = yes }
+			iran_reg_16_d_click = { set_variable = { DVE_iran_sel = 16 } DVE_iran_refresh_effect = yes }
+			iran_reg_17_a_click = { set_variable = { DVE_iran_sel = 17 } DVE_iran_refresh_effect = yes }
+			iran_reg_17_b_click = { set_variable = { DVE_iran_sel = 17 } DVE_iran_refresh_effect = yes }
+			iran_reg_17_c_click = { set_variable = { DVE_iran_sel = 17 } DVE_iran_refresh_effect = yes }
+			iran_reg_18_a_click = { set_variable = { DVE_iran_sel = 18 } DVE_iran_refresh_effect = yes }
+			iran_reg_18_b_click = { set_variable = { DVE_iran_sel = 18 } DVE_iran_refresh_effect = yes }
+			iran_reg_18_c_click = { set_variable = { DVE_iran_sel = 18 } DVE_iran_refresh_effect = yes }
+			iran_reg_18_d_click = { set_variable = { DVE_iran_sel = 18 } DVE_iran_refresh_effect = yes }
+			iran_reg_19_a_click = { set_variable = { DVE_iran_sel = 19 } DVE_iran_refresh_effect = yes }
+			iran_reg_19_b_click = { set_variable = { DVE_iran_sel = 19 } DVE_iran_refresh_effect = yes }
+			iran_reg_19_c_click = { set_variable = { DVE_iran_sel = 19 } DVE_iran_refresh_effect = yes }
+			iran_reg_19_d_click = { set_variable = { DVE_iran_sel = 19 } DVE_iran_refresh_effect = yes }
+			iran_reg_20_a_click = { set_variable = { DVE_iran_sel = 20 } DVE_iran_refresh_effect = yes }
+			iran_reg_20_b_click = { set_variable = { DVE_iran_sel = 20 } DVE_iran_refresh_effect = yes }
+			iran_reg_20_c_click = { set_variable = { DVE_iran_sel = 20 } DVE_iran_refresh_effect = yes }
+			iran_reg_20_d_click = { set_variable = { DVE_iran_sel = 20 } DVE_iran_refresh_effect = yes }
+			iran_reg_21_a_click = { set_variable = { DVE_iran_sel = 21 } DVE_iran_refresh_effect = yes }
+			iran_reg_21_b_click = { set_variable = { DVE_iran_sel = 21 } DVE_iran_refresh_effect = yes }
+			iran_reg_21_c_click = { set_variable = { DVE_iran_sel = 21 } DVE_iran_refresh_effect = yes }
+			iran_reg_21_d_click = { set_variable = { DVE_iran_sel = 21 } DVE_iran_refresh_effect = yes }
+			iran_reg_22_a_click = { set_variable = { DVE_iran_sel = 22 } DVE_iran_refresh_effect = yes }
+			iran_reg_22_b_click = { set_variable = { DVE_iran_sel = 22 } DVE_iran_refresh_effect = yes }
+			iran_reg_22_c_click = { set_variable = { DVE_iran_sel = 22 } DVE_iran_refresh_effect = yes }
+			iran_reg_22_d_click = { set_variable = { DVE_iran_sel = 22 } DVE_iran_refresh_effect = yes }
+			iran_reg_23_a_click = { set_variable = { DVE_iran_sel = 23 } DVE_iran_refresh_effect = yes }
+			iran_reg_23_b_click = { set_variable = { DVE_iran_sel = 23 } DVE_iran_refresh_effect = yes }
+			iran_reg_23_c_click = { set_variable = { DVE_iran_sel = 23 } DVE_iran_refresh_effect = yes }
+			iran_reg_23_d_click = { set_variable = { DVE_iran_sel = 23 } DVE_iran_refresh_effect = yes }
+			iran_reg_24_a_click = { set_variable = { DVE_iran_sel = 24 } DVE_iran_refresh_effect = yes }
+			iran_reg_24_b_click = { set_variable = { DVE_iran_sel = 24 } DVE_iran_refresh_effect = yes }
+			iran_reg_24_c_click = { set_variable = { DVE_iran_sel = 24 } DVE_iran_refresh_effect = yes }
+			iran_reg_25_a_click = { set_variable = { DVE_iran_sel = 25 } DVE_iran_refresh_effect = yes }
+			iran_reg_25_b_click = { set_variable = { DVE_iran_sel = 25 } DVE_iran_refresh_effect = yes }
+			iran_reg_25_c_click = { set_variable = { DVE_iran_sel = 25 } DVE_iran_refresh_effect = yes }
+			iran_reg_25_d_click = { set_variable = { DVE_iran_sel = 25 } DVE_iran_refresh_effect = yes }
+			iran_reg_26_a_click = { set_variable = { DVE_iran_sel = 26 } DVE_iran_refresh_effect = yes }
+			iran_reg_26_b_click = { set_variable = { DVE_iran_sel = 26 } DVE_iran_refresh_effect = yes }
+			iran_reg_26_c_click = { set_variable = { DVE_iran_sel = 26 } DVE_iran_refresh_effect = yes }
+			iran_reg_26_d_click = { set_variable = { DVE_iran_sel = 26 } DVE_iran_refresh_effect = yes }
+			iran_reg_27_a_click = { set_variable = { DVE_iran_sel = 27 } DVE_iran_refresh_effect = yes }
+			iran_reg_27_b_click = { set_variable = { DVE_iran_sel = 27 } DVE_iran_refresh_effect = yes }
+			iran_reg_27_c_click = { set_variable = { DVE_iran_sel = 27 } DVE_iran_refresh_effect = yes }
+			iran_reg_27_d_click = { set_variable = { DVE_iran_sel = 27 } DVE_iran_refresh_effect = yes }
+			iran_reg_28_a_click = { set_variable = { DVE_iran_sel = 28 } DVE_iran_refresh_effect = yes }
+			iran_reg_28_b_click = { set_variable = { DVE_iran_sel = 28 } DVE_iran_refresh_effect = yes }
+			iran_reg_28_c_click = { set_variable = { DVE_iran_sel = 28 } DVE_iran_refresh_effect = yes }
+			iran_reg_28_d_click = { set_variable = { DVE_iran_sel = 28 } DVE_iran_refresh_effect = yes }
+			iran_reg_29_a_click = { set_variable = { DVE_iran_sel = 29 } DVE_iran_refresh_effect = yes }
+			iran_reg_29_b_click = { set_variable = { DVE_iran_sel = 29 } DVE_iran_refresh_effect = yes }
+			iran_reg_29_c_click = { set_variable = { DVE_iran_sel = 29 } DVE_iran_refresh_effect = yes }
+			iran_reg_29_d_click = { set_variable = { DVE_iran_sel = 29 } DVE_iran_refresh_effect = yes }
+			iran_reg_30_a_click = { set_variable = { DVE_iran_sel = 30 } DVE_iran_refresh_effect = yes }
+			iran_reg_30_b_click = { set_variable = { DVE_iran_sel = 30 } DVE_iran_refresh_effect = yes }
+			iran_reg_30_c_click = { set_variable = { DVE_iran_sel = 30 } DVE_iran_refresh_effect = yes }
+			iran_reg_30_d_click = { set_variable = { DVE_iran_sel = 30 } DVE_iran_refresh_effect = yes }
+		}
+		triggers = {
+			iran_strike_button_visible = { check_variable = { DVE_iran_sel > 0 } }
+			iran_strike_button_click_enabled = { DVE_iran_can_strike = yes }
+			iran_side_hits_visible = { check_variable = { DVE_iran_sel > 0 } }
+		}
+		properties = {
+			iran_ov_1 = { frame = DVE_iran_fr^1 }
+			iran_ov_2 = { frame = DVE_iran_fr^2 }
+			iran_ov_3 = { frame = DVE_iran_fr^3 }
+			iran_ov_4 = { frame = DVE_iran_fr^4 }
+			iran_ov_5 = { frame = DVE_iran_fr^5 }
+			iran_ov_6 = { frame = DVE_iran_fr^6 }
+			iran_ov_7 = { frame = DVE_iran_fr^7 }
+			iran_ov_8 = { frame = DVE_iran_fr^8 }
+			iran_ov_9 = { frame = DVE_iran_fr^9 }
+			iran_ov_10 = { frame = DVE_iran_fr^10 }
+			iran_ov_11 = { frame = DVE_iran_fr^11 }
+			iran_ov_12 = { frame = DVE_iran_fr^12 }
+			iran_ov_13 = { frame = DVE_iran_fr^13 }
+			iran_ov_14 = { frame = DVE_iran_fr^14 }
+			iran_ov_15 = { frame = DVE_iran_fr^15 }
+			iran_ov_16 = { frame = DVE_iran_fr^16 }
+			iran_ov_17 = { frame = DVE_iran_fr^17 }
+			iran_ov_18 = { frame = DVE_iran_fr^18 }
+			iran_ov_19 = { frame = DVE_iran_fr^19 }
+			iran_ov_20 = { frame = DVE_iran_fr^20 }
+			iran_ov_21 = { frame = DVE_iran_fr^21 }
+			iran_ov_22 = { frame = DVE_iran_fr^22 }
+			iran_ov_23 = { frame = DVE_iran_fr^23 }
+			iran_ov_24 = { frame = DVE_iran_fr^24 }
+			iran_ov_25 = { frame = DVE_iran_fr^25 }
+			iran_ov_26 = { frame = DVE_iran_fr^26 }
+			iran_ov_27 = { frame = DVE_iran_fr^27 }
+			iran_ov_28 = { frame = DVE_iran_fr^28 }
+			iran_ov_29 = { frame = DVE_iran_fr^29 }
+			iran_ov_30 = { frame = DVE_iran_fr^30 }
+		}
+		ai_enabled = { always = no }
+	}
+}

@@ -1,0 +1,403 @@
+# DvE - Iran strike map effects. Scope: USA. DVE_iran_sel = selected region (1-30, 0 = none).
+
+# Called by the strike button.
+DVE_iran_strike_effect = {
+	if = {
+		limit = { check_variable = { DVE_iran_sel > 0 } }
+		DVE_iran_strike_common = yes
+		add_to_variable = { DVE_iran_hits^DVE_iran_sel = 1 }
+		add_to_variable = { DVE_iran_hits_total = 1 }
+		if = {
+			limit = { check_variable = { DVE_iran_sel = 1 } }
+			DVE_iran_strike_region_1 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 2 } }
+			DVE_iran_strike_region_2 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 3 } }
+			DVE_iran_strike_region_3 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 4 } }
+			DVE_iran_strike_region_4 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 5 } }
+			DVE_iran_strike_region_5 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 6 } }
+			DVE_iran_strike_region_6 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 7 } }
+			DVE_iran_strike_region_7 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 8 } }
+			DVE_iran_strike_region_8 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 9 } }
+			DVE_iran_strike_region_9 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 10 } }
+			DVE_iran_strike_region_10 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 11 } }
+			DVE_iran_strike_region_11 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 12 } }
+			DVE_iran_strike_region_12 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 13 } }
+			DVE_iran_strike_region_13 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 14 } }
+			DVE_iran_strike_region_14 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 15 } }
+			DVE_iran_strike_region_15 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 16 } }
+			DVE_iran_strike_region_16 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 17 } }
+			DVE_iran_strike_region_17 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 18 } }
+			DVE_iran_strike_region_18 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 19 } }
+			DVE_iran_strike_region_19 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 20 } }
+			DVE_iran_strike_region_20 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 21 } }
+			DVE_iran_strike_region_21 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 22 } }
+			DVE_iran_strike_region_22 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 23 } }
+			DVE_iran_strike_region_23 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 24 } }
+			DVE_iran_strike_region_24 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 25 } }
+			DVE_iran_strike_region_25 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 26 } }
+			DVE_iran_strike_region_26 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 27 } }
+			DVE_iran_strike_region_27 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 28 } }
+			DVE_iran_strike_region_28 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 29 } }
+			DVE_iran_strike_region_29 = yes
+		}
+		else_if = {
+			limit = { check_variable = { DVE_iran_sel = 30 } }
+			DVE_iran_strike_region_30 = yes
+		}
+		DVE_iran_refresh_effect = yes
+	}
+}
+
+# Effects of every strike, whatever the region.
+DVE_iran_strike_common = {
+	add_political_power = -25
+	if = {
+		limit = { country_exists = PER }
+		PER = {
+			add_war_support = -0.02
+			add_stability = -0.01
+		}
+	}
+}
+
+# Damage to the struck state, only while Iran still controls it. Scope: state.
+DVE_iran_strike_state = {
+	if = {
+		limit = { is_controlled_by = PER }
+		damage_building = {
+			type = infrastructure
+			damage = 1
+		}
+		damage_building = {
+			type = industrial_complex
+			damage = 1
+		}
+		damage_building = {
+			type = arms_factory
+			damage = 1
+		}
+		damage_building = {
+			type = air_base
+			damage = 1
+		}
+	}
+}
+
+# One block per region: 14-day cooldown and damage to the PER state that holds it. Add region-specific effects here.
+
+# West Azerbaijan (state 419)
+DVE_iran_strike_region_1 = {
+	log = "DVE Iran strike: West Azerbaijan"
+	set_country_flag = { flag = DVE_iran_cd_1 days = 14 value = 1 }
+	419 = { DVE_iran_strike_state = yes }
+}
+
+# East Azerbaijan (state 1000)
+DVE_iran_strike_region_2 = {
+	log = "DVE Iran strike: East Azerbaijan"
+	set_country_flag = { flag = DVE_iran_cd_2 days = 14 value = 1 }
+	1000 = { DVE_iran_strike_state = yes }
+}
+
+# Ardabil (state 420)
+DVE_iran_strike_region_3 = {
+	log = "DVE Iran strike: Ardabil"
+	set_country_flag = { flag = DVE_iran_cd_3 days = 14 value = 1 }
+	420 = { DVE_iran_strike_state = yes }
+}
+
+# Zanjan (state 420)
+DVE_iran_strike_region_4 = {
+	log = "DVE Iran strike: Zanjan"
+	set_country_flag = { flag = DVE_iran_cd_4 days = 14 value = 1 }
+	420 = { DVE_iran_strike_state = yes }
+}
+
+# Gilan (state 420)
+DVE_iran_strike_region_5 = {
+	log = "DVE Iran strike: Gilan"
+	set_country_flag = { flag = DVE_iran_cd_5 days = 14 value = 1 }
+	420 = { DVE_iran_strike_state = yes }
+}
+
+# Kurdistan (state 1001)
+DVE_iran_strike_region_6 = {
+	log = "DVE Iran strike: Kurdistan"
+	set_country_flag = { flag = DVE_iran_cd_6 days = 14 value = 1 }
+	1001 = { DVE_iran_strike_state = yes }
+}
+
+# Qazvin (state 420)
+DVE_iran_strike_region_7 = {
+	log = "DVE Iran strike: Qazvin"
+	set_country_flag = { flag = DVE_iran_cd_7 days = 14 value = 1 }
+	420 = { DVE_iran_strike_state = yes }
+}
+
+# Tehran (state 266)
+DVE_iran_strike_region_8 = {
+	log = "DVE Iran strike: Tehran"
+	set_country_flag = { flag = DVE_iran_cd_8 days = 14 value = 1 }
+	266 = { DVE_iran_strike_state = yes }
+}
+
+# Mazandaran (state 266)
+DVE_iran_strike_region_9 = {
+	log = "DVE Iran strike: Mazandaran"
+	set_country_flag = { flag = DVE_iran_cd_9 days = 14 value = 1 }
+	266 = { DVE_iran_strike_state = yes }
+}
+
+# Semnan (state 418)
+DVE_iran_strike_region_10 = {
+	log = "DVE Iran strike: Semnan"
+	set_country_flag = { flag = DVE_iran_cd_10 days = 14 value = 1 }
+	418 = { DVE_iran_strike_state = yes }
+}
+
+# Golestan (state 266)
+DVE_iran_strike_region_11 = {
+	log = "DVE Iran strike: Golestan"
+	set_country_flag = { flag = DVE_iran_cd_11 days = 14 value = 1 }
+	266 = { DVE_iran_strike_state = yes }
+}
+
+# North Khorasan (state 1004)
+DVE_iran_strike_region_12 = {
+	log = "DVE Iran strike: North Khorasan"
+	set_country_flag = { flag = DVE_iran_cd_12 days = 14 value = 1 }
+	1004 = { DVE_iran_strike_state = yes }
+}
+
+# Razavi Khorasan (state 416)
+DVE_iran_strike_region_13 = {
+	log = "DVE Iran strike: Razavi Khorasan"
+	set_country_flag = { flag = DVE_iran_cd_13 days = 14 value = 1 }
+	416 = { DVE_iran_strike_state = yes }
+}
+
+# South Khorasan (state 1003)
+DVE_iran_strike_region_14 = {
+	log = "DVE Iran strike: South Khorasan"
+	set_country_flag = { flag = DVE_iran_cd_14 days = 14 value = 1 }
+	1003 = { DVE_iran_strike_state = yes }
+}
+
+# Qom (state 417)
+DVE_iran_strike_region_15 = {
+	log = "DVE Iran strike: Qom"
+	set_country_flag = { flag = DVE_iran_cd_15 days = 14 value = 1 }
+	417 = { DVE_iran_strike_state = yes }
+}
+
+# Markazi (state 417)
+DVE_iran_strike_region_16 = {
+	log = "DVE Iran strike: Markazi"
+	set_country_flag = { flag = DVE_iran_cd_16 days = 14 value = 1 }
+	417 = { DVE_iran_strike_state = yes }
+}
+
+# Hamadan (state 417)
+DVE_iran_strike_region_17 = {
+	log = "DVE Iran strike: Hamadan"
+	set_country_flag = { flag = DVE_iran_cd_17 days = 14 value = 1 }
+	417 = { DVE_iran_strike_state = yes }
+}
+
+# Kermanshah (state 1001)
+DVE_iran_strike_region_18 = {
+	log = "DVE Iran strike: Kermanshah"
+	set_country_flag = { flag = DVE_iran_cd_18 days = 14 value = 1 }
+	1001 = { DVE_iran_strike_state = yes }
+}
+
+# Ilam (state 421)
+DVE_iran_strike_region_19 = {
+	log = "DVE Iran strike: Ilam"
+	set_country_flag = { flag = DVE_iran_cd_19 days = 14 value = 1 }
+	421 = { DVE_iran_strike_state = yes }
+}
+
+# Lorestan (state 421)
+DVE_iran_strike_region_20 = {
+	log = "DVE Iran strike: Lorestan"
+	set_country_flag = { flag = DVE_iran_cd_20 days = 14 value = 1 }
+	421 = { DVE_iran_strike_state = yes }
+}
+
+# Khuzestan (state 413)
+DVE_iran_strike_region_21 = {
+	log = "DVE Iran strike: Khuzestan"
+	set_country_flag = { flag = DVE_iran_cd_21 days = 14 value = 1 }
+	413 = { DVE_iran_strike_state = yes }
+}
+
+# Chahar Mahaal and Bakhtiari (state 411)
+DVE_iran_strike_region_22 = {
+	log = "DVE Iran strike: Chahar Mahaal and Bakhtiari"
+	set_country_flag = { flag = DVE_iran_cd_22 days = 14 value = 1 }
+	411 = { DVE_iran_strike_state = yes }
+}
+
+# Isfahan (state 411)
+DVE_iran_strike_region_23 = {
+	log = "DVE Iran strike: Isfahan"
+	set_country_flag = { flag = DVE_iran_cd_23 days = 14 value = 1 }
+	411 = { DVE_iran_strike_state = yes }
+}
+
+# Kohgiluyeh and Boyer-Ahmad (state 413)
+DVE_iran_strike_region_24 = {
+	log = "DVE Iran strike: Kohgiluyeh and Boyer-Ahmad"
+	set_country_flag = { flag = DVE_iran_cd_24 days = 14 value = 1 }
+	413 = { DVE_iran_strike_state = yes }
+}
+
+# Bushehr (state 412)
+DVE_iran_strike_region_25 = {
+	log = "DVE Iran strike: Bushehr"
+	set_country_flag = { flag = DVE_iran_cd_25 days = 14 value = 1 }
+	412 = { DVE_iran_strike_state = yes }
+}
+
+# Fars (state 412)
+DVE_iran_strike_region_26 = {
+	log = "DVE Iran strike: Fars"
+	set_country_flag = { flag = DVE_iran_cd_26 days = 14 value = 1 }
+	412 = { DVE_iran_strike_state = yes }
+}
+
+# Yazd (state 1002)
+DVE_iran_strike_region_27 = {
+	log = "DVE Iran strike: Yazd"
+	set_country_flag = { flag = DVE_iran_cd_27 days = 14 value = 1 }
+	1002 = { DVE_iran_strike_state = yes }
+}
+
+# Kerman (state 414)
+DVE_iran_strike_region_28 = {
+	log = "DVE Iran strike: Kerman"
+	set_country_flag = { flag = DVE_iran_cd_28 days = 14 value = 1 }
+	414 = { DVE_iran_strike_state = yes }
+}
+
+# Hormozgan (state 412)
+DVE_iran_strike_region_29 = {
+	log = "DVE Iran strike: Hormozgan"
+	set_country_flag = { flag = DVE_iran_cd_29 days = 14 value = 1 }
+	412 = { DVE_iran_strike_state = yes }
+}
+
+# Sistan and Baluchestan (state 410)
+DVE_iran_strike_region_30 = {
+	log = "DVE Iran strike: Sistan and Baluchestan"
+	set_country_flag = { flag = DVE_iran_cd_30 days = 14 value = 1 }
+	410 = { DVE_iran_strike_state = yes }
+}
+
+# Highlight frame of each region (1 idle, 2 selected, 3 struck, 4 selected and struck) and the counter of the selected one.
+DVE_iran_refresh_effect = {
+	for_loop_effect = {
+		start = 1
+		end = 31
+		value = i
+		set_variable = { DVE_iran_fr^i = 1 }
+		set_temp_variable = { irn_h = DVE_iran_hits^i }
+		if = {
+			limit = { check_variable = { irn_h > 0 } }
+			set_variable = { DVE_iran_fr^i = 3 }
+		}
+		if = {
+			limit = { check_variable = { i = DVE_iran_sel } }
+			add_to_variable = { DVE_iran_fr^i = 1 }
+		}
+	}
+	set_variable = { DVE_iran_c_hits = 0 }
+	if = {
+		limit = { check_variable = { DVE_iran_sel > 0 } }
+		set_variable = { DVE_iran_c_hits = DVE_iran_hits^DVE_iran_sel }
+	}
+}

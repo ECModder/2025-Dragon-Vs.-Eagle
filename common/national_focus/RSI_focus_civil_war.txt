@@ -1,0 +1,428 @@
+# ============================================================
+#   ITALIAN SOCIAL REPUBLIC (RSI) - focus tree
+#
+#   The "Good Old Days" branch, moved here as it was from the
+#   Italian tree (common/national_focus/italy.txt): the root, the
+#   Savoy half (Casa Savoia!) and the Second March on Rome half,
+#   which meet again in "The Empire Returns to Rome".
+#   Focus ids, icons (interface/ITA_icone_focus.gfx) and text
+#   (localisation/english/ITA_custom_focus_l_english.yml) are
+#   unchanged; positions were shifted 57 columns to the left and
+#   the root re-centred above its two halves.
+# ============================================================
+
+focus_tree = {
+	id = RSI_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = RSI
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+
+
+	continuous_focus_position = { x = 200 y = 1400 }
+
+	focus = {
+		id = RSI_the_italian_resolve
+		icon = GFX_goal_natrevival
+		x = 6
+		y = 0
+		cost = 1
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.15
+			add_war_support = 0.20
+			add_popularity = { ideology = ultra_nationalism popularity = 0.5 }
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Camicie Nere\" division_template = \"Camicie Nere\" start_experience_factor = 0.50 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 15
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			set_country_flag = RSI_the_italian_resolve_done
+		
+	}
+}
+	focus = {
+		id = RSI_mobilize_the_nation
+		icon = GFX_goal_empirereturns
+		relative_position_id = RSI_the_italian_resolve
+		x = 0
+		y = 1
+		cost = 2
+		prerequisite = { focus = RSI_the_italian_resolve }
+		completion_reward = {
+			add_ideas = extensive_conscription
+			add_manpower = 20000
+			army_experience = 15
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 10000
+				producer = RSI
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 5000
+				producer = RSI
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 850
+				producer = RSI
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Brigata Carabinieri\" division_template = \"Brigata Carabinieri\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 18
+					allow_spawning_on_enemy_provs = yes
+				}
+        
+        
+    }
+		}
+	}
+	focus = {
+		id = RSI_reorganize_the_national_economy
+		icon = GFX_goal_newjobs
+		relative_position_id = RSI_mobilize_the_nation
+		x = 0
+		y = 1
+		cost = 2
+		prerequisite = { focus = RSI_mobilize_the_nation }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			capital_scope = {
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+		}
+	}
+
+		}
+	}
+	focus = {
+		id = RSI_the_final_offensive
+		icon = GFX_goal_connectionsarmy
+		relative_position_id = RSI_reorganize_the_national_economy
+		x = 0
+		y = 4
+		cost = 2
+		prerequisite = { focus = RSI_an_economy_of_our_own focus = RSI_steel_and_sacrifice  }
+		prerequisite = { focus = RSI_the_new_black_shirts }
+		prerequisite = { focus = RSI_unify_the_command }
+		completion_reward = {
+			add_dynamic_modifier = {
+        modifier = RSI_final_offensive_modifier
+		add_war_support = 0.10
+		add_command_power = 500
+		days = 365
+			}
+	add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 25000
+					producer = RSI
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 10000
+					producer = RSI
+			}
+			add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 5000
+					producer = RSI
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Brigata Carabinieri\" division_template = \"Brigata Carabinieri\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 12
+					allow_spawning_on_enemy_provs = yes
+				}
+        
+        
+    }
+	add_manpower = 800000
+	create_unit = {
+					division = "name = \"Brigata Alpina\" division_template = \"Brigata Alpina\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 6
+					allow_spawning_on_enemy_provs = yes
+				
+				}
+		}
+	}
+	focus = {
+		id = RSI_the_conditional_state_capitalism
+		icon = GFX_goal_loyaladmin
+		cost = 1
+		relative_position_id = RSI_reorganize_the_national_economy
+		prerequisite = { focus = RSI_reorganize_the_national_economy }
+		mutually_exclusive = { focus = RSI_the_war_corporatism }
+		x = -2
+		y = 1
+		completion_reward = {
+			add_popularity = { ideology = absolutism popularity = 0.05 }
+			capital_scope = {
+        add_extra_state_shared_building_slots = 3
+        add_building_construction = {
+            type = industrial_complex
+            level = 3
+            instant_build = yes
+        }
+    }
+	add_political_power = 50
+
+		}
+	}
+	focus = {
+		id = RSI_the_war_corporatism
+		icon = GFX_goal_kingindustry
+		relative_position_id = RSI_reorganize_the_national_economy
+		cost = 1
+		x = 2
+		y = 1
+		prerequisite = { focus = RSI_reorganize_the_national_economy }
+		mutually_exclusive = { focus = RSI_the_conditional_state_capitalism }
+		completion_reward = {
+		add_popularity = { ideology = ultranationalism popularity = 0.05 }
+    	add_political_power = 100
+    	add_stability = 0.10
+    	add_war_support = 0.05
+    	add_manpower = 5000
+    capital_scope = {
+        add_extra_state_shared_building_slots = 6
+        add_building_construction = {
+            type = arms_factory
+            level = 4
+            instant_build = yes
+        }
+        add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+        }
+    }
+}
+	}
+	focus = {
+		id = RSI_an_economy_of_our_own
+		icon = GFX_goal_italianmanuf
+		relative_position_id = RSI_the_war_corporatism
+		cost = 2
+		x = 0
+		y = 1
+		prerequisite = { focus = RSI_the_war_corporatism }
+		completion_reward = {
+    add_political_power = 50
+    add_stability = 0.05
+    add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = 3000
+        producer = RSI
+    }
+    add_equipment_to_stockpile = {
+        type = support_equipment
+        amount = 500
+        producer = RSI
+    }
+    capital_scope = {
+        add_extra_state_shared_building_slots = 3
+        add_building_construction = {
+            type = arms_factory
+            level = 2
+            instant_build = yes
+        }
+        add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+        }
+    }
+}
+	}
+	focus = {
+		id = RSI_steel_and_sacrifice
+		icon = GFX_goal_corsica
+		relative_position_id = RSI_the_conditional_state_capitalism
+		cost = 2
+		prerequisite = { focus = RSI_the_conditional_state_capitalism }
+		x = 0	
+		y = 1
+		completion_reward = {
+    add_war_support = 0.10
+    add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = 2000
+        producer = RSI
+    }
+    capital_scope = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+            type = arms_factory
+            level = 2
+            instant_build = yes
+        }
+    }
+}
+	}
+	focus = {
+		id = RSI_the_digital_front
+		icon = GFX_goal_propagandamanifest
+		relative_position_id = RSI_mobilize_the_nation
+		x = -5
+		y = 1
+		prerequisite = { focus = RSI_mobilize_the_nation }
+		cost = 1
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.15
+			country_event = { id = dve_RSI.1 days = 1 }
+		}
+	}
+	focus = {
+		id = RSI_the_new_black_shirts
+		icon = GFX_goal_granconsiglio
+		relative_position_id = RSI_the_digital_front
+		x = 0
+		y = 2
+		prerequisite = { focus = RSI_the_digital_front }
+		cost = 2
+		completion_reward = {
+			add_manpower = 5000
+			add_war_support = 0.30
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 5000
+				producer = RSI
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 3000
+				producer = RSI
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 520
+				producer = RSI
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Camicie Nere\" division_template = \"Camicie Nere\" start_experience_factor = 0.40 start_equipment_factor = 0.80"
+					owner = ROOT
+					count = 18
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			set_country_flag = RSI_the_new_black_shirts_done
+		}
+	}
+focus = {
+		id = RSI_the_nation_in_arms
+		icon = GFX_goal_winkarmy
+		relative_position_id = RSI_mobilize_the_nation
+		x = 5
+		y = 1
+		prerequisite = { focus = RSI_mobilize_the_nation }
+		cost = 2
+		completion_reward = {
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Guardia Nazionale Repubblicana\" division_template = \"Guardia Nazionale Repubblicana\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 3
+					allow_spawning_on_enemy_provs = yes
+				}
+				create_unit = {
+					division = "name = \"Brigata di Fanteria Motorizzata\" division_template = \"Brigata di Fanteria Motorizzata\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 8
+					allow_spawning_on_enemy_provs = yes
+				
+				}
+				create_unit = {
+					division = "name = \"Brigata Alpina\" division_template = \"Brigata Alpina\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 10
+					allow_spawning_on_enemy_provs = yes
+				
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 100000
+					producer = RSI
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 10000
+					producer = RSI
+			}
+			add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 50000
+					producer = RSI
+			}
+			add_army_experience = 85
+			capital_scope = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+            type = arms_factory
+            level = 2
+            instant_build = yes
+		}
+	}
+			set_country_flag = RSI_the_nation_in_arms_done
+			add_manpower = 80000
+		}
+}
+
+}
+focus = {
+	id = RSI_unify_the_command
+	icon = GFX_goal_dvxback
+	relative_position_id = RSI_the_nation_in_arms
+	x = 0
+	y = 2
+	cost = 1
+	prerequisite = { focus = RSI_the_nation_in_arms }
+	completion_reward = {
+		training_time_factor = -0.10
+		add_command_power = 150
+		army_experience = 120
+		add_equipment_to_stockpile = {
+			type = motorized_equipment
+			amount = 5000
+			producer = RSI
+		}
+		capital_scope = {
+		create_unit = {
+					division = "name = \"Brigata di Fanteria Motorizzata\" division_template = \"Brigata di Fanteria Motorizzata\" start_experience_factor = 0.80 start_equipment_factor = 0.95"
+					owner = ROOT
+					count = 15
+					allow_spawning_on_enemy_provs = yes
+				
+				}
+}
+	}
+	
+}
+}

@@ -1,0 +1,384 @@
+   focus_tree = {
+	id = moldovan_focus_tree
+	
+	country = {
+		factor = 1		
+		modifier = {
+			add = 1000
+			tag = MOL
+		}
+	}
+	
+	default = no
+	
+	continuous_focus_position = { x = 5000 y = 2500 }
+
+	focus = {
+		id = MOL_uncertain_future
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		x = 0
+		y = 0
+		#prerequisite = { focus = uncertain_future }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		
+        #mutually_exclusive = { focus = MOL_focus_test }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 1
+		#relative_position_id = uncertain_future
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 100
+		}
+			ai_will_do = {
+		}
+    }
+    focus = {
+		id = MOL_appease_the_farmers
+		icon = GFX_focus_ROM_appease_the_farmers
+		x = -1
+		y = 1
+		prerequisite = { focus = MOL_uncertain_future }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+        
+        mutually_exclusive = { focus = MOL_appease_the_military }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 5
+		relative_position_id = MOL_uncertain_future
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+            add_stability = 0.15
+            hidden_effect = {
+        add_popularity = {
+		    ideology = authoritarian_socialism
+		    popularity = 0.20
+			}
+        }
+		}
+			ai_will_do = {
+		}
+    }
+    focus = {
+		id = MOL_appease_the_military
+		icon = GFX_focus_CHI_military_mission
+		x = 1
+		y = 1
+		prerequisite = { focus = MOL_uncertain_future }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		
+        mutually_exclusive = { focus = MOL_appease_the_farmers }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 5
+		relative_position_id = MOL_uncertain_future
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+            add_war_support = 0.15
+        hidden_effect = {
+           add_popularity = {
+		    ideology = reactionary
+		    popularity = 0.20
+			}
+        }
+		}
+			ai_will_do = {
+		}
+    }
+	#DEMOCRACY
+    focus = {
+		id = MOL_PAS_election_victory
+		icon = GFX_goal_support_democracy
+		x = 1
+		y = 1
+		prerequisite = { focus = MOL_appease_the_farmers focus = MOL_appease_the_military }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+        mutually_exclusive = { focus = MOL_rebellion focus = MOL_PSRM_victory }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 10
+		relative_position_id = MOL_appease_the_farmers
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 50
+		}
+			ai_will_do = {
+		}
+    }
+	#FASCISM/NEUTRALITY
+    focus = {
+		id = MOL_rebellion
+		icon = GFX_focus_generic_spur_communist_revolutions
+		x = 1
+		y = 1
+		prerequisite = { focus = MOL_appease_the_military }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+        mutually_exclusive = { focus = MOL_PAS_election_victory focus = MOL_PSRM_victory}
+		available = {}
+	    
+		#bypass = {}
+	    cost = 10
+		relative_position_id = MOL_appease_the_military
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+            set_politics = {
+				ruling_party = reactionary
+				elections_allowed = no
+			}
+		}
+			ai_will_do = {
+		}
+    }
+	#COMMUNISM
+    focus = {
+		id = MOL_PSRM_victory
+		icon = GFX_goal_support_communism
+		x = -1
+		y = 1
+		prerequisite = { focus = MOL_appease_the_farmers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+        mutually_exclusive = { focus = MOL_PAS_election_victory focus = MOL_rebellion }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 10
+		relative_position_id = MOL_appease_the_farmers
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = authoritarian_socialism
+				elections_allowed = yes
+			}
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_form_syndicals
+		icon = GFX_focus_generic_befriend_sinkiang
+		x = -1
+		y = 1
+		prerequisite = { focus = MOL_PSRM_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		
+		mutually_exclusive = { focus = MOL_market_socialism focus = MOL_mixed_economy focus = MOL_state_capitalism }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 5
+		relative_position_id = MOL_PSRM_victory
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = syndicalist_economy
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_market_socialism
+		icon = GFX_focus_prc_agrarian_socialism
+		x = -1
+		y = 1
+		prerequisite = { focus = MOL_PSRM_victory focus = MOL_PAS_election_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = MOL_form_syndicals focus = MOL_mixed_economy focus = MOL_state_capitalism }
+		available = {}
+	    
+		#bypass = {}
+	   cost = 5
+		relative_position_id = MOL_PAS_election_victory
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = market_socialism
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_mixed_economy
+		icon = GFX_focus_AFG_a_modern_economy
+		x = -1
+		y = 1
+		prerequisite = { focus = MOL_PAS_election_victory focus = MOL_rebellion }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = MOL_form_syndicals focus = MOL_market_socialism focus = MOL_state_capitalism }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 5
+		relative_position_id = MOL_rebellion
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = mixed_economy
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_state_capitalism
+		icon = GFX_focus_generic_economic_recovery
+		x = 1
+		y = 1
+		prerequisite = { focus = MOL_rebellion }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = MOL_form_syndicals focus = MOL_market_socialism focus = MOL_mixed_economy }
+		available = {}
+	    
+		#bypass = {}
+		cost = 5
+		relative_position_id = MOL_rebellion
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = state_capitalism
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_second_term
+		icon = GFX_focus_generic_naval_discipline
+		x = 0
+		y = 2
+		prerequisite = { focus = MOL_PAS_election_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 10
+		relative_position_id = MOL_PAS_election_victory
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.10
+			add_war_support = 0.10
+			set_country_flag = MOL_PAS_victory
+			hidden_effect = {
+			load_focus_tree = moldova_democratic_focus_tree
+			}
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_ignite_the_revolution
+		icon = GFX_focus_PRC_revolutionary_war_of_the_masses
+		x = 0
+		y = 2
+		prerequisite = { focus = MOL_rebellion }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 10
+		relative_position_id = MOL_rebellion
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.10
+			hidden_effect = {
+			load_focus_tree = moldova_reactionary_focus_tree
+			}
+		}
+			ai_will_do = {
+		}
+    }
+	focus = {
+		id = MOL_consolidate_power
+		icon = GFX_goal_demand_sudetenland
+		x = 0
+		y = 2
+		prerequisite = { focus = MOL_PSRM_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {}
+	    
+		#bypass = {}
+	    cost = 10
+		relative_position_id = MOL_PSRM_victory
+
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = ROOT
+				elections_allowed = no
+			}
+			add_political_power = 50
+			add_stability = 0.10
+			hidden_effect = {
+				load_focus_tree = moldova_communist_focus_tree
+			}
+		}
+			ai_will_do = {
+		}
+    }
+}

@@ -1,0 +1,21 @@
+# DvE - test switch of the Iran strike map (console: debug).
+DVE_debug_general_category = {
+
+	DVE_debug_iran_map_on = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = USA }
+		visible = { is_debug = yes NOT = { has_global_flag = DVE_iran_war_started } }
+		fire_only_once = no
+		complete_effect = { set_global_flag = DVE_iran_war_started }
+		ai_will_do = { factor = 0 }
+	}
+
+	DVE_debug_iran_map_off = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = USA }
+		visible = { is_debug = yes has_global_flag = DVE_iran_war_started }
+		fire_only_once = no
+		complete_effect = { clr_global_flag = DVE_iran_war_started }
+		ai_will_do = { factor = 0 }
+	}
+}
