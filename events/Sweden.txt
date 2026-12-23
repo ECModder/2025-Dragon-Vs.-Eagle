@@ -1,0 +1,210 @@
+add_namespace = sweden
+add_namespace = sweden_elections
+
+country_event = {
+	id = sweden_elections.1
+	title = sweden_e.1.t #Leftists try to from government
+	desc = sweden_e.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Riksdag Supports the Government Proposal"
+		country_event = sweden_elections.2
+	}
+
+	option = {
+		name = "Riksdag Votes Against the Government Proposal"
+		country_event = sweden_elections.3
+	}
+}
+
+
+country_event = {
+	id = sweden_elections.2
+	title = sweden_e.2.t #Leftists win
+	desc = sweden_e.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Hurrah!"
+		set_politics = { ruling_party = progressive elections_allowed = yes }
+		set_temp_variable = { sweden_coalition_popularity = party_popularity@progressive }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@revolutionary_socialism }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@liberal }
+		set_temp_variable = { sweden_stability_change = sweden_coalition_popularity }
+		divide_temp_variable = { sweden_coalition_popularity = 3 }
+		multiply_temp_variable = { sweden_stability_change = 0.2 }
+		subtract_from_temp_variable = { sweden_stability_change = 0.1 }
+		add_stability = var:sweden_stability_change
+	}
+
+}
+
+
+country_event = {
+	id = sweden_elections.3
+	title = sweden_e.3.t #Centrists try to from government
+	desc = sweden_e.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Riksdag Supports the Government Proposal"
+		country_event = sweden_elections.4
+	}
+
+	option = {
+		name = "Riksdag Votes Against the Government Proposal"
+		country_event = sweden_elections.5
+	}
+}
+
+
+country_event = {
+	id = sweden_elections.4
+	title = sweden_e.4.t #Centrists win
+	desc = sweden_e.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Hurrah!"
+		set_politics = { ruling_party = centrist elections_allowed = yes }
+		set_temp_variable = { sweden_coalition_popularity = party_popularity@progressive }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@centrist }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@liberal }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@authoritarianism }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@fundamentalism }
+		divide_temp_variable = { sweden_coalition_popularity = 5 }
+		set_temp_variable = { sweden_stability_change = sweden_coalition_popularity }
+		multiply_temp_variable = { sweden_stability_change = 0.2 }
+		subtract_from_temp_variable = { sweden_stability_change = 0.1 }
+		add_stability = var:sweden_stability_change
+	}
+
+}
+
+country_event = {
+	id = sweden_elections.5
+	title = sweden_e.5.t #Rightists try to from government
+	desc = sweden_e.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Riksdag Supports the Government Proposal"
+		country_event = sweden_elections.6
+	}
+
+	option = {
+		name = "Riksdag Votes Against the Government Proposal"
+		country_event = sweden_elections.7
+	}
+}
+
+
+country_event = {
+	id = sweden_elections.6
+	title = sweden_e.6.t #Rightists win
+	desc = sweden_e.6.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Hurrah!"
+		set_politics = { ruling_party = conservative elections_allowed = yes }
+		set_temp_variable = { sweden_coalition_popularity = party_popularity@conservative }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@centrist }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@authoritarianism }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@fundamentalism }
+		divide_temp_variable = { sweden_coalition_popularity = 4 }
+		set_temp_variable = { sweden_stability_change = sweden_coalition_popularity }
+		multiply_temp_variable = { sweden_stability_change = 0.2 }
+		subtract_from_temp_variable = { sweden_stability_change = 0.1 }
+		add_stability = var:sweden_stability_change
+	}
+
+}
+
+
+country_event = {
+	id = sweden_elections.7
+	title = sweden_e.7.t #Leftist win
+	desc = sweden_e.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Hurrah!"
+		set_politics = { ruling_party = progressive elections_allowed = yes }
+		set_temp_variable = { sweden_coalition_popularity = party_popularity@progressive }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@revolutionary_socialism }
+		add_to_temp_variable = { sweden_coalition_popularity = party_popularity@liberal }
+		set_temp_variable = { sweden_stability_change = sweden_coalition_popularity }
+		divide_temp_variable = { sweden_coalition_popularity = 3 }
+		multiply_temp_variable = { sweden_stability_change = 0.2 }
+		subtract_from_temp_variable = { sweden_stability_change = 0.1 }
+		add_stability = var:sweden_stability_change
+	}
+}
+
+	# Here starts government collapses
+
+country_event = {
+	id = sweden_elections.8
+	title = sweden_e.8.t # Government resigns
+	desc = sweden_e.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Oh no"
+		add_political_power = -25
+		add_stability = -0.05
+		country_event = sweden_elections.9
+	}
+}
+
+
+
+country_event = {
+	id = sweden_elections.9
+	title = sweden_e.9.t # Leftist coalition proposed
+	desc = sweden_e.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Riksdag Turns Down the Proposal"
+		country_event = sweden_elections.10
+	}
+}
+
+
+
+country_event = {
+	id = sweden_elections.10
+	title = sweden_e.10.t # Grand coalition proposed
+	desc = sweden_e.10.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Riksdag Turns Down the Proposal"
+	}
+}
+
+
+country_event = {
+	id = sweden_elections.11
+	title = sweden_e.11.t
+	desc = sweden_e.11.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Sweden will be Red!"
+		complete_national_focus = SWE_support_the_communists
+	}
+
+	option = {
+		name = "This Madness Needs to Stop!"
+		complete_national_focus = SWE_uphold_the_status_quo
+	}
+
+	option = {
+		name = "We Must Drive out This Communist Scum!"
+		complete_national_focus = SWE_support_the_fascists
+	}
+}
