@@ -22,7 +22,7 @@ focus_tree = {
 	focus = {
 		id = SWE_continue_the_course
 		icon = GFX_focus_FIN_a_new_course_for_kokoomus
-		x = 10
+		x = 5
 		y = 0
 		cost = 5
 
@@ -58,11 +58,11 @@ focus_tree = {
 
 
 	focus = {
-		id = SWE_1
+		id = SWE_coalition_tensions
 		icon = GFX_focus_FIN_a_new_course_for_kokoomus
 		x = 20
 		y = 1
-		cost = 10
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_undermine_the_government
@@ -71,11 +71,76 @@ focus_tree = {
 		available = {
 		    check_variable = { party_popularity@conservative < 0.3 }
 		}
+
+		select_effect = {
+			country_event = sweden_elections.8
+		}
 		
 		completion_reward = {
+			country_event = sweden_elections.11
 			add_popularity = {
 				ideology = conservative
 				popularity = -0.1
+			}
+		}
+	}
+
+
+	focus = {
+		id = SWE_support_the_communists
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 14
+		y = 2
+		cost = 5
+
+		prerequisite = {
+			focus = SWE_coalition_tensions
+		}
+		
+		completion_reward = {
+			add_popularity = {
+				ideology = vanguard_socialism
+				popularity = 0.05
+			}
+		}
+	}
+
+
+	focus = {
+		id = SWE_uphold_the_status_quo
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 20
+		y = 2
+		cost = 5
+
+		prerequisite = {
+			focus = SWE_coalition_tensions
+		}
+		
+		completion_reward = {
+			add_popularity = {
+				ideology = absolutism
+				popularity = 0.05
+			}
+		}
+	}
+
+
+	focus = {
+		id = SWE_support_the_fascists
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 26
+		y = 2
+		cost = 5
+
+		prerequisite = {
+			focus = SWE_coalition_tensions
+		}
+		
+		completion_reward = {
+			add_popularity = {
+				ideology = absolutism
+				popularity = 0.05
 			}
 		}
 	}
