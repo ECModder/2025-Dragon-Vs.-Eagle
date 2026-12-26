@@ -102,6 +102,38 @@ on_actions = {
 		effect = {
 			ROOT = { DVE_update_minor_spirit_effect = yes }
 			FROM = { DVE_update_minor_spirit_effect = yes }
+			if = {
+				limit = {
+					OR = {
+						ROOT = { has_civil_war = yes }
+						FROM = { has_civil_war = yes }
+					}
+					ROOT = { DVE_cw_scandinavia = yes }
+					FROM = { DVE_cw_scandinavia = yes }
+					OR = {
+						ROOT = { tag = SSR }
+						FROM = { tag = SSR }
+					}
+					SWE = {
+						has_country_flag = SWE_foreign_support_requested
+						NOT = { has_country_flag = SWE_foreign_support_shipped }
+						check_variable = { SWE_foreign_support_shipment > 0 }
+					}
+				}
+				SWE = {
+					set_country_flag = SWE_foreign_support_shipped
+					if = {
+						limit = {
+							check_variable = { SWE_foreign_support_shipment > 2850 }
+						}
+						set_variable = { SWE_foreign_support_shipment = 2850 }
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = var:SWE_foreign_support_shipment
+					}
+				}
+			}
 		}
 	}
 
@@ -195,6 +227,20 @@ on_actions = {
 	# ============================================================
 	on_capitulation = {
 		effect = {
+			if = {
+				limit = {
+					ROOT = { DVE_cw_scandinavia = yes }
+					FROM = { DVE_cw_scandinavia = yes }
+					OR = {
+						ROOT = { tag = SSR }
+						FROM = { tag = SSR }
+					}
+				}
+				every_country = {
+					limit = { has_idea = SWE_foreign_support }
+					remove_ideas = SWE_foreign_support
+				}
+			}
 			if = {
 				limit = {
 					ROOT = { original_tag = UKR }

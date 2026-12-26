@@ -1,4 +1,5 @@
 add_namespace = sweden
+add_namespace = sweden_alt
 add_namespace = sweden_elections
 
 country_event = {
@@ -206,5 +207,61 @@ country_event = {
 	option = {
 		name = "We Must Drive out This Communist Scum!"
 		complete_national_focus = SWE_support_the_fascists
+	}
+}
+
+
+# Alt-history events
+
+
+country_event = {
+	id = sweden_alt.1 # Sent to communist nations
+	title = sweden_alt.1.t # Support Swedish Communists?
+	desc = sweden_alt.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Send Aid"
+		add_ideas = SWE_foreign_support
+		if = {
+			limit = {
+				SWE = {
+					has_country_flag = SWE_foreign_support_requested
+					NOT = { has_country_flag = SWE_foreign_support_shipped }
+				}
+			}
+			SWE = { add_to_variable = { SWE_foreign_support_shipment = 500 } }
+		}
+	}
+
+	option = {
+		name = "Dont Send Aid"
+	}
+}
+
+
+
+country_event = {
+	id = sweden_alt.2
+	title = sweden_alt.2.t # Fate of the Royal Family
+	desc = sweden_alt.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = "Execute them"
+		add_political_power = 100
+		add_stability = -0.1
+	}
+
+	option = {
+		name = "Exile them"
+		add_political_power = 25
+		add_stability = -0.05
+	}
+
+	option = {
+		name = "Keep them as Figureheads"
+		add_political_power = -75
+		add_stability = 0.05
 	}
 }
