@@ -80,6 +80,9 @@ DVE_crisis_step_effect = {
 
 		DVE_crisis_themes_effect = yes
 
+		# Europe leaves NATO
+		DVE_nato_step_effect = yes
+
 		# Phase 1
 		if = {
 			limit = {
@@ -149,6 +152,15 @@ DVE_crisis_phase0_effect = {
 	add_to_variable = { global.DVE_crisis_rearm2_day = global.DVE_crisis_c_rearm2_after }
 	set_variable = { global.DVE_crisis_rearm3_day = global.DVE_crisis_day }
 	add_to_variable = { global.DVE_crisis_rearm3_day = global.DVE_crisis_c_rearm3_after }
+
+	set_variable = { global.DVE_nato1_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_nato1_day = global.DVE_crisis_c_nato1_after }
+	set_variable = { global.DVE_nato2_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_nato2_day = global.DVE_crisis_c_nato2_after }
+	set_variable = { global.DVE_nato3_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_nato3_day = global.DVE_crisis_c_nato3_after }
+	set_variable = { global.DVE_nato4_day = global.DVE_crisis_day }
+	add_to_variable = { global.DVE_nato4_day = global.DVE_crisis_c_nato4_after }
 
 	set_variable = { global.DVE_crisis_oil = 1 }
 	DVE_crisis_oil_step_effect = yes
@@ -722,6 +734,9 @@ DVE_crisis_mark_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = DVE_crisis_fallen } }
 		set_country_flag = DVE_crisis_fallen
+		# no civil war starts with Europe still in NATO
+		DVE_nato_force_all_effect = yes
+		DVE_edu_leave_effect = yes
 		clr_country_flag = DVE_crisis_w2_pending
 		DVE_crisis_clear_dmz_effect = yes
 		if = { limit = { has_idea = DVE_crisis_siege_1 } remove_ideas = DVE_crisis_siege_1 }
@@ -833,7 +848,8 @@ DVE_crisis_collapse_effect = {
 		}
 		else_if = {
 			limit = { tag = SPR }
-			ITA_red_spain_effect = yes
+			# Spanish civil war (USR, CAT, FAT, GLC, ETA, SPF)
+			SPR_civil_war_start_effect = yes
 		}
 		else_if = {
 			limit = { tag = GER }

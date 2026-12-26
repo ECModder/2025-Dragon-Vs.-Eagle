@@ -1,0 +1,256 @@
+# ============================================================
+#   DvE - Europe leaves NATO in four stages, then the
+#   European Defence Union. Stage days: DVE_crisis_config.txt.
+#   News: events/DVE_nato_exit.txt.
+#
+#     1  war on Iran      SPR ITA GRE SLV CRO MNT ALB MAC
+#     2  Greenland        DEN NOR SWE FIN ICE
+#     3  tariffs, arms    FRA GER HOL BEL LUX POR  + union founded
+#     4  abandonment      ENG POL LIT LAT EST CZE SLO HUN ROM BUL, TUR
+# ============================================================
+
+
+# Weekly step: runs each stage once its day is passed.
+DVE_nato_step_effect = {
+	# a crisis that started before the stages existed counts from now
+	if = {
+		limit = { check_variable = { global.DVE_nato1_day = 0 } }
+		set_variable = { global.DVE_nato1_day = global.DVE_crisis_day }
+		add_to_variable = { global.DVE_nato1_day = global.DVE_crisis_c_nato1_after }
+		set_variable = { global.DVE_nato2_day = global.DVE_crisis_day }
+		add_to_variable = { global.DVE_nato2_day = global.DVE_crisis_c_nato2_after }
+		set_variable = { global.DVE_nato3_day = global.DVE_crisis_day }
+		add_to_variable = { global.DVE_nato3_day = global.DVE_crisis_c_nato3_after }
+		set_variable = { global.DVE_nato4_day = global.DVE_crisis_day }
+		add_to_variable = { global.DVE_nato4_day = global.DVE_crisis_c_nato4_after }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_nato_stage1 }
+			check_variable = { global.DVE_crisis_day > global.DVE_nato1_day }
+		}
+		DVE_nato_stage1_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_nato_stage2 }
+			check_variable = { global.DVE_crisis_day > global.DVE_nato2_day }
+		}
+		DVE_nato_stage2_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_nato_stage3 }
+			check_variable = { global.DVE_crisis_day > global.DVE_nato3_day }
+		}
+		DVE_nato_stage3_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_nato_stage4 }
+			check_variable = { global.DVE_crisis_day > global.DVE_nato4_day }
+		}
+		DVE_nato_stage4_effect = yes
+	}
+}
+
+# A civil war is starting: every stage still missing happens now.
+DVE_nato_force_all_effect = {
+	if = { limit = { NOT = { has_global_flag = DVE_nato_stage1 } } DVE_nato_stage1_effect = yes }
+	if = { limit = { NOT = { has_global_flag = DVE_nato_stage2 } } DVE_nato_stage2_effect = yes }
+	if = { limit = { NOT = { has_global_flag = DVE_nato_stage3 } } DVE_nato_stage3_effect = yes }
+	if = { limit = { NOT = { has_global_flag = DVE_nato_stage4 } } DVE_nato_stage4_effect = yes }
+}
+
+
+# ------------------------------------------------------------
+#   THE FOUR STAGES
+# ------------------------------------------------------------
+DVE_nato_stage1_effect = {
+	set_global_flag = DVE_nato_stage1
+	if = { limit = { country_exists = SPR } SPR = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = ITA } ITA = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = GRE } GRE = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = SLV } SLV = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = CRO } CRO = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = MNT } MNT = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = ALB } ALB = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = MAC } MAC = { DVE_nato_exit_effect = yes } }
+	every_country = { news_event = { id = dve_nato.1 } }
+}
+
+DVE_nato_stage2_effect = {
+	set_global_flag = DVE_nato_stage2
+	if = { limit = { country_exists = DEN } DEN = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = NOR } NOR = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = SWE } SWE = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = FIN } FIN = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = ICE } ICE = { DVE_nato_exit_effect = yes } }
+	every_country = { news_event = { id = dve_nato.2 } }
+}
+
+DVE_nato_stage3_effect = {
+	set_global_flag = DVE_nato_stage3
+	if = { limit = { country_exists = FRA } FRA = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = GER } GER = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = HOL } HOL = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = BEL } BEL = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = LUX } LUX = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = POR } POR = { DVE_nato_exit_effect = yes } }
+	DVE_edu_found_effect = yes
+	every_country = { news_event = { id = dve_nato.3 } }
+}
+
+DVE_nato_stage4_effect = {
+	set_global_flag = DVE_nato_stage4
+	if = { limit = { country_exists = ENG } ENG = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = POL } POL = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = LIT } LIT = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = LAT } LAT = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = EST } EST = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = CZE } CZE = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = SLO } SLO = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = HUN } HUN = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = ROM } ROM = { DVE_nato_exit_effect = yes } }
+	if = { limit = { country_exists = BUL } BUL = { DVE_nato_exit_effect = yes } }
+	# any other European state that joined NATO during the game
+	every_country = {
+		limit = {
+			NOT = { tag = USA }
+			NOT = { tag = CAN }
+			NOT = { tag = TUR }
+			is_subject = no
+			is_in_faction_with = USA
+			capital_scope = { is_on_continent = europe }
+		}
+		DVE_nato_exit_effect = yes
+	}
+	# Turkey leaves and stays on its own
+	if = { limit = { country_exists = TUR } TUR = { DVE_nato_leave_effect = yes } }
+	every_country = { news_event = { id = dve_nato.4 } }
+	set_temp_variable = { dve_superevent_id = 12 }
+	DVE_superevent_fire_effect = yes
+}
+
+
+# ------------------------------------------------------------
+#   LEAVING NATO (country scope)
+# ------------------------------------------------------------
+# Out of NATO for good: the flag blocks any return.
+DVE_nato_leave_effect = {
+	set_country_flag = DVE_left_NATO
+	if = {
+		limit = {
+			NOT = { tag = USA }
+			NOT = { tag = CAN }
+			is_in_faction_with = USA
+		}
+		leave_faction = yes
+	}
+}
+
+# A stage country: leaves NATO, then joins the union if it already exists.
+DVE_nato_exit_effect = {
+	DVE_nato_leave_effect = yes
+	set_country_flag = DVE_edu_invited
+	DVE_edu_join_effect = yes
+}
+
+
+# ------------------------------------------------------------
+#   EUROPEAN DEFENCE UNION
+# ------------------------------------------------------------
+# Founded by France and Germany; the first of the two still standing leads.
+DVE_edu_found_effect = {
+	if = {
+		limit = { country_exists = FRA FRA = { DVE_edu_can_join = yes } }
+		FRA = {
+			create_faction_from_template = faction_template_european_defence
+			set_country_flag = DVE_edu_member
+		}
+		set_global_flag = DVE_edu_founded
+	}
+	else_if = {
+		limit = { country_exists = GER GER = { DVE_edu_can_join = yes } }
+		GER = {
+			create_faction_from_template = faction_template_european_defence
+			set_country_flag = DVE_edu_member
+		}
+		set_global_flag = DVE_edu_founded
+	}
+	else_if = {
+		limit = { any_country = { has_country_flag = DVE_edu_invited DVE_edu_can_join = yes } }
+		random_country = {
+			limit = { has_country_flag = DVE_edu_invited DVE_edu_can_join = yes }
+			create_faction_from_template = faction_template_european_defence
+			set_country_flag = DVE_edu_member
+		}
+		set_global_flag = DVE_edu_founded
+	}
+	# EU members that were never in NATO join too
+	if = { limit = { country_exists = AUS } AUS = { set_country_flag = DVE_edu_invited } }
+	if = { limit = { country_exists = IRE } IRE = { set_country_flag = DVE_edu_invited } }
+	if = { limit = { country_exists = MLT } MLT = { set_country_flag = DVE_edu_invited } }
+	if = { limit = { country_exists = CYP } CYP = { set_country_flag = DVE_edu_invited } }
+	every_country = {
+		limit = { has_country_flag = DVE_edu_invited }
+		DVE_edu_join_effect = yes
+	}
+}
+
+# Country scope: joins the union, if it can.
+DVE_edu_join_effect = {
+	if = {
+		limit = {
+			has_global_flag = DVE_edu_founded
+			DVE_edu_can_join = yes
+		}
+		DVE_edu_enter_effect = yes
+	}
+}
+
+# Country scope: the leader of the union takes the country in.
+DVE_edu_enter_effect = {
+	random_other_country = {
+		limit = {
+			has_country_flag = DVE_edu_member
+			is_faction_leader = yes
+			has_faction_template = faction_template_european_defence
+		}
+		add_to_faction = PREV
+	}
+	if = {
+		limit = { is_in_faction = yes }
+		set_country_flag = DVE_edu_member
+	}
+}
+
+# Country scope: a collapsing member leaves; the lead passes on first.
+DVE_edu_leave_effect = {
+	if = {
+		limit = {
+			has_country_flag = DVE_edu_member
+			is_in_faction = yes
+			has_faction_template = faction_template_european_defence
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			if = {
+				limit = { NOT = { tag = GER } GER = { exists = yes has_country_flag = DVE_edu_member is_in_faction_with = PREV } }
+				GER = { set_faction_leader = yes }
+			}
+			else_if = {
+				limit = { NOT = { tag = FRA } FRA = { exists = yes has_country_flag = DVE_edu_member is_in_faction_with = PREV } }
+				FRA = { set_faction_leader = yes }
+			}
+			else = {
+				random_other_country = {
+					limit = { has_country_flag = DVE_edu_member is_in_faction_with = PREV }
+					set_faction_leader = yes
+				}
+			}
+		}
+		leave_faction = yes
+	}
+	clr_country_flag = DVE_edu_member
+}

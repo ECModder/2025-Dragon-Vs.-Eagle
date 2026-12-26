@@ -1,0 +1,33 @@
+# DvE - INT "Domino Effect" (common/scripted_effects/DVE_INT_domino_effects.txt)
+add_namespace = dve_intdomino
+
+# News to everyone: the revolutions.
+news_event = {
+	id = dve_intdomino.1
+	title = dve_intdomino.1.t
+	desc = dve_intdomino.1.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = dve_intdomino.1.a
+	}
+}
+
+# INT: a week later the new republics enter the International as puppets.
+country_event = {
+	id = dve_intdomino.2
+	title = dve_intdomino.2.t
+	desc = dve_intdomino.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { DVE_INT_domino_puppets_effect = yes }
+	}
+
+	option = {
+		name = dve_intdomino.2.a
+	}
+}

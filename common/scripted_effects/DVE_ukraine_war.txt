@@ -24,7 +24,9 @@
 #           of Ukraine becomes a Russian puppet with capital in Kiev
 #     B) Donbass returns to Ukraine -> "Lost in Ukraine": treaty,
 #           post-defeat tree, succession crisis
-#     C) the 278 days run out     -> white peace
+#     C) the 278 days run out     -> Russian victory, same treaty as A
+#           (event dve_ukrwar.6); DVE_ukraine_white_peace_effect is
+#           now only used by the debug decision
 #
 #   The objectives are NOT checked here: they are missions
 #   selectable_mission = no in common/decisions/DVE_ukraine_war.txt,
@@ -84,6 +86,22 @@ RUS_ukraine_victory_effect = {
 		set_country_flag = RUS_won_the_war_in_ukraine
 		UKR = { set_country_flag = UKR_ukraine_war_over }
 
+		# Read who holds Kyiv now: the peace gives control back to the owners
+		if = {
+			limit = {
+				202 = {
+					CONTROLLER = {
+						OR = {
+							tag = RUS
+							is_subject_of = RUS
+							is_in_faction_with = RUS
+						}
+					}
+				}
+			}
+			set_country_flag = RUS_kyiv_fallen
+		}
+
 		# First the war is closed, then the treaty is applied: at
 		# peace control goes back to the owners, so the
 		# annexed states pass to Moscow already with correct ownership AND
@@ -114,7 +132,25 @@ RUS_ukraine_victory_effect = {
 		add_war_support = 0.10
 		add_political_power = 200
 
-		country_event = { id = dve_ukrwar.3 hours = 2 }
+		# Kyiv taken, or the war ended on the timer with Donbass still Russian
+		if = {
+			limit = { has_country_flag = RUS_kyiv_fallen }
+			country_event = { id = dve_ukrwar.3 hours = 2 }
+		}
+		else = {
+			country_event = { id = dve_ukrwar.6 hours = 2 }
+		}
+
+		# Ukraine surrendered (Kyiv fallen or army capitulated): the resistance is born
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_kyiv_fallen
+					has_country_flag = RUS_ukraine_capitulated
+				}
+			}
+			DVE_ures_start_effect = yes
+		}
 	}
 }
 

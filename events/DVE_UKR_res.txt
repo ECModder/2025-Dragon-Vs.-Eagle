@@ -1,0 +1,803 @@
+# DvE - Ukrainian resistance: events. Fired by common/scripted_effects/DVE_UKR_res_effects.txt.
+#   1-8 birth, sponsor, milestones | 9-12 evidence, Kyiv unmasked, sponsor lost | 13-16 endings
+#   21-30 one per region | 31-34 the Kyiv trial and the Dnipro strike
+
+add_namespace = dve_ures
+
+# Russia: the resistance is born
+country_event = {
+	id = dve_ures.1
+	title = dve_ures.1.t
+	desc = dve_ures.1.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.1.a
+		custom_effect_tooltip = DVE_ures_opened_tt
+	}
+}
+
+# Ukraine: the resistance is born
+country_event = {
+	id = dve_ures.2
+	title = dve_ures.2.t
+	desc = dve_ures.2.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.2.a
+	}
+}
+
+# INT: the Leninist network opens the map
+country_event = {
+	id = dve_ures.3
+	title = dve_ures.3.t
+	desc = dve_ures.3.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.3.a
+		custom_effect_tooltip = DVE_ures_observer_tt
+	}
+}
+
+# Ukraine, human player only: collaborate or resist
+country_event = {
+	id = dve_ures.4
+	title = dve_ures.4.t
+	desc = dve_ures.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.4.a
+		ai_chance = { base = 100 }
+		set_country_flag = DVE_ures_ukr_collab
+		add_political_power = 25
+		custom_effect_tooltip = DVE_ures_collab_tt
+		hidden_effect = { DVE_ures_view_effect = yes }
+	}
+
+	option = {
+		name = dve_ures.4.b
+		ai_chance = { base = 0 }
+		set_country_flag = DVE_ures_ukr_resist
+		add_war_support = 0.05
+		custom_effect_tooltip = DVE_ures_resist_tt
+		hidden_effect = { DVE_ures_view_effect = yes }
+	}
+}
+
+# The sponsor adopts the resistance
+country_event = {
+	id = dve_ures.5
+	title = dve_ures.5.t
+	desc = dve_ures.5.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.5.a
+		custom_effect_tooltip = DVE_ures_sponsor_tt
+	}
+}
+
+# National resistance at 25
+country_event = {
+	id = dve_ures.6
+	title = dve_ures.6.t
+	desc = {
+		text = dve_ures.6.d.r
+		trigger = { tag = RUS }
+	}
+	desc = {
+		text = dve_ures.6.d.s
+		trigger = { NOT = { tag = RUS } }
+	}
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.6.a
+		trigger = { tag = RUS }
+	}
+
+	option = {
+		name = dve_ures.6.b
+		trigger = { NOT = { tag = RUS } }
+		add_political_power = 15
+	}
+}
+
+# National resistance at 50
+country_event = {
+	id = dve_ures.7
+	title = dve_ures.7.t
+	desc = {
+		text = dve_ures.7.d.r
+		trigger = { tag = RUS }
+	}
+	desc = {
+		text = dve_ures.7.d.s
+		trigger = { NOT = { tag = RUS } }
+	}
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.7.a
+		trigger = { tag = RUS }
+		add_war_support = -0.02
+	}
+
+	option = {
+		name = dve_ures.7.b
+		trigger = { NOT = { tag = RUS } }
+		add_political_power = 25
+	}
+}
+
+# National resistance at 75
+country_event = {
+	id = dve_ures.8
+	title = dve_ures.8.t
+	desc = {
+		text = dve_ures.8.d.r
+		trigger = { tag = RUS }
+	}
+	desc = {
+		text = dve_ures.8.d.s
+		trigger = { NOT = { tag = RUS } }
+	}
+	picture = GFX_report_event_generic_rifles
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.8.a
+		trigger = { tag = RUS }
+		add_command_power = 15
+	}
+
+	option = {
+		name = dve_ures.8.b
+		trigger = { NOT = { tag = RUS } }
+		custom_effect_tooltip = DVE_ures_ready_tt
+	}
+}
+
+# Russia: three pieces of evidence against the sponsor
+country_event = {
+	id = dve_ures.9
+	title = dve_ures.9.t
+	desc = dve_ures.9.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.9.a
+		ai_chance = { base = 80 }
+		custom_effect_tooltip = DVE_ures_denounce_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+				event_target:DVE_ures_sponsor_target = {
+					add_political_power = -100
+					every_other_country = {
+						limit = {
+							NOT = { is_in_faction_with = PREV }
+							NOT = { is_subject_of = PREV }
+						}
+						add_opinion_modifier = { target = PREV modifier = DVE_ures_exposed_sponsor }
+					}
+					country_event = { id = dve_ures.10 days = 1 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = dve_ures.9.b
+		ai_chance = { base = 20 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			create_wargoal = { type = topple_government target = event_target:DVE_ures_sponsor_target }
+		}
+	}
+}
+
+# Sponsor: denounced by Russia
+country_event = {
+	id = dve_ures.10
+	title = dve_ures.10.t
+	desc = dve_ures.10.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.10.a
+		ai_chance = { base = 60 }
+		add_political_power = -10
+	}
+
+	option = {
+		name = dve_ures.10.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.03
+		add_stability = -0.02
+	}
+}
+
+# Ukraine, human player only: the secret help is discovered
+country_event = {
+	id = dve_ures.11
+	title = dve_ures.11.t
+	desc = dve_ures.11.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DVE_ures_ukr_resist
+			set_country_flag = DVE_ures_ukr_broken
+			set_politics = { ruling_party = authoritarianism elections_allowed = no }
+			for_loop_effect = {
+				start = 1
+				end = 11
+				value = r
+				set_variable = { global.DVE_ures_uop^r = 0 }
+				set_variable = { global.DVE_ures_uday^r = 0 }
+			}
+			DVE_ures_recalc_effect = yes
+			DVE_ures_view_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_ures.11.a
+		add_stability = -0.10
+		custom_effect_tooltip = DVE_ures_broken_tt
+	}
+}
+
+# Russia: the resistance loses its sponsor
+country_event = {
+	id = dve_ures.12
+	title = dve_ures.12.t
+	desc = dve_ures.12.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.12.a
+		add_political_power = 25
+	}
+}
+
+# Russia: the general uprising
+country_event = {
+	id = dve_ures.13
+	title = dve_ures.13.t
+	desc = dve_ures.13.d
+	picture = GFX_report_event_generic_battle
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.13.a
+		add_stability = -0.05
+	}
+}
+
+# Sponsor: war, aid or nothing
+country_event = {
+	id = dve_ures.14
+	title = dve_ures.14.t
+	desc = dve_ures.14.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.14.a
+		ai_chance = { base = 35 }
+		custom_effect_tooltip = DVE_ures_join_war_tt
+		hidden_effect = { UKR = { DVE_ures_sponsor_war_effect = yes } }
+	}
+
+	option = {
+		name = dve_ures.14.b
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = DVE_ures_send_aid_tt
+		hidden_effect = { UKR = { DVE_ures_sponsor_aid_effect = yes } }
+	}
+
+	option = {
+		name = dve_ures.14.c
+		ai_chance = { base = 15 }
+		add_political_power = 50
+	}
+}
+
+# Russia: pacification
+country_event = {
+	id = dve_ures.15
+	title = dve_ures.15.t
+	desc = dve_ures.15.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.15.a
+	}
+}
+
+# World news: uprising or pacification
+news_event = {
+	id = dve_ures.16
+	title = {
+		text = dve_ures.16.t.u
+		trigger = { has_global_flag = DVE_ures_uprising }
+	}
+	title = {
+		text = dve_ures.16.t.p
+		trigger = { NOT = { has_global_flag = DVE_ures_uprising } }
+	}
+	desc = {
+		text = dve_ures.16.d.u
+		trigger = { has_global_flag = DVE_ures_uprising }
+	}
+	desc = {
+		text = dve_ures.16.d.p
+		trigger = { NOT = { has_global_flag = DVE_ures_uprising } }
+	}
+	picture = GFX_news_event_generic_riot
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.16.a
+		trigger = { has_global_flag = DVE_ures_uprising }
+	}
+
+	option = {
+		name = dve_ures.16.b
+		trigger = { NOT = { has_global_flag = DVE_ures_uprising } }
+	}
+}
+
+# Kyiv, Russia
+country_event = {
+	id = dve_ures.21
+	title = dve_ures.21.t
+	desc = dve_ures.21.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.21.a
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = DVE_ures_tt_1_up3
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^1 = 3 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_political_power = 20
+	}
+
+	option = {
+		name = dve_ures.21.b
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = DVE_ures_tt_1_down2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^1 = -2 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_war_support = -0.01
+	}
+}
+
+# Galicia, Russia
+country_event = {
+	id = dve_ures.22
+	title = dve_ures.22.t
+	desc = dve_ures.22.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.22.a
+		ai_chance = { base = 35 }
+		custom_effect_tooltip = DVE_ures_tt_2_up5
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^2 = 5 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_command_power = 5
+	}
+
+	option = {
+		name = dve_ures.22.b
+		ai_chance = { base = 65 }
+		custom_effect_tooltip = DVE_ures_tt_2_up1
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^2 = 1 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Volhynia-Podolia, sponsor
+country_event = {
+	id = dve_ures.23
+	title = dve_ures.23.t
+	desc = dve_ures.23.d
+	picture = GFX_report_event_generic_polish_machinegunners
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.23.a
+		ai_chance = { base = 60 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -200 }
+		custom_effect_tooltip = DVE_ures_tt_3_up5
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^3 = 5 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_ures.23.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = DVE_ures_tt_3_up2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^3 = 2 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_political_power = 15
+	}
+}
+
+# Centre, Russia
+country_event = {
+	id = dve_ures.24
+	title = dve_ures.24.t
+	desc = dve_ures.24.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.24.a
+		ai_chance = { base = 45 }
+		add_political_power = 25
+		custom_effect_tooltip = DVE_ures_tt_4_up4
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^4 = 4 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_ures.24.b
+		ai_chance = { base = 55 }
+		add_political_power = -20
+		custom_effect_tooltip = DVE_ures_tt_4_down3
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^4 = -3 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# North, sponsor
+country_event = {
+	id = dve_ures.25
+	title = dve_ures.25.t
+	desc = dve_ures.25.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.25.a
+		ai_chance = { base = 55 }
+		add_political_power = -25
+		custom_effect_tooltip = DVE_ures_tt_5_up5
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^5 = 5 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_ures.25.b
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = DVE_ures_tt_5_up1
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^5 = 1 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Kharkiv-Poltava, sponsor
+country_event = {
+	id = dve_ures.26
+	title = dve_ures.26.t
+	desc = dve_ures.26.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.26.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = DVE_ures_tt_6_up5
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^6 = 5 }
+			DVE_ures_recalc_effect = yes
+		}
+		if = {
+			limit = { country_exists = RUS }
+			RUS = { add_equipment_to_stockpile = { type = infantry_equipment amount = -200 } }
+		}
+	}
+
+	option = {
+		name = dve_ures.26.b
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = DVE_ures_tt_6_up2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^6 = 2 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_political_power = 15
+	}
+}
+
+# Dnipro, sponsor
+country_event = {
+	id = dve_ures.27
+	title = dve_ures.27.t
+	desc = dve_ures.27.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.27.a
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = DVE_ures_tt_7_up4
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^7 = 4 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_stability = -0.01
+	}
+
+	option = {
+		name = dve_ures.27.b
+		ai_chance = { base = 55 }
+		custom_effect_tooltip = DVE_ures_tt_7_up2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^7 = 2 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# South, Russia
+country_event = {
+	id = dve_ures.28
+	title = dve_ures.28.t
+	desc = dve_ures.28.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.28.a
+		ai_chance = { base = 50 }
+		add_manpower = -1000
+		custom_effect_tooltip = DVE_ures_tt_8_down3
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^8 = -3 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_ures.28.b
+		ai_chance = { base = 50 }
+		add_political_power = -25
+		custom_effect_tooltip = DVE_ures_tt_8_down2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^8 = -2 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Donbas, sponsor
+country_event = {
+	id = dve_ures.29
+	title = dve_ures.29.t
+	desc = dve_ures.29.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.29.a
+		ai_chance = { base = 70 }
+		custom_effect_tooltip = DVE_ures_tt_9_up6
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^9 = 6 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_political_power = -15
+	}
+
+	option = {
+		name = dve_ures.29.b
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = DVE_ures_tt_9_up1
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^9 = 1 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Crimea, Russia
+country_event = {
+	id = dve_ures.30
+	title = dve_ures.30.t
+	desc = dve_ures.30.d
+	picture = GFX_report_event_generic_destroyed_vehicles
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.30.a
+		ai_chance = { base = 50 }
+		add_manpower = -1000
+		custom_effect_tooltip = DVE_ures_tt_10_down4
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^10 = -4 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+
+	option = {
+		name = dve_ures.30.b
+		ai_chance = { base = 50 }
+		add_political_power = -10
+		custom_effect_tooltip = DVE_ures_tt_10_up1
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^10 = 1 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Chain, Russia: the trial opens
+country_event = {
+	id = dve_ures.31
+	title = dve_ures.31.t
+	desc = dve_ures.31.d
+	picture = GFX_report_event_soviet_purge_trial
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.31.a
+		ai_chance = { base = 55 }
+		add_political_power = 30
+		custom_effect_tooltip = DVE_ures_trial_tt
+		hidden_effect = { country_event = { id = dve_ures.32 days = 21 } }
+	}
+
+	option = {
+		name = dve_ures.31.b
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = DVE_ures_tt_1_up2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^1 = 2 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Chain, Russia: the verdict
+country_event = {
+	id = dve_ures.32
+	title = dve_ures.32.t
+	desc = dve_ures.32.d
+	picture = GFX_report_event_gre_trial
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.32.a
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = DVE_ures_tt_1_up6
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^1 = 6 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_war_support = 0.02
+	}
+
+	option = {
+		name = dve_ures.32.b
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = DVE_ures_tt_1_up1
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^1 = 1 }
+			DVE_ures_recalc_effect = yes
+		}
+		add_political_power = -30
+	}
+}
+
+# Chain, sponsor: the strike
+country_event = {
+	id = dve_ures.33
+	title = dve_ures.33.t
+	desc = dve_ures.33.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.33.a
+		ai_chance = { base = 60 }
+		add_political_power = -30
+		custom_effect_tooltip = DVE_ures_tt_7_up5
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^7 = 5 }
+			DVE_ures_recalc_effect = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = { country_exists = RUS }
+				RUS = { country_event = { id = dve_ures.34 days = 7 } }
+			}
+		}
+	}
+
+	option = {
+		name = dve_ures.33.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = DVE_ures_tt_7_up2
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^7 = 2 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}
+
+# Chain, Russia: the answer to the strike
+country_event = {
+	id = dve_ures.34
+	title = dve_ures.34.t
+	desc = dve_ures.34.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = dve_ures.34.a
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = DVE_ures_tt_7_down3
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^7 = -3 }
+			DVE_ures_recalc_effect = yes
+		}
+		set_variable = { global.DVE_ures_rage^7 = 3 }
+		add_stability = -0.02
+	}
+
+	option = {
+		name = dve_ures.34.b
+		ai_chance = { base = 55 }
+		add_political_power = -40
+		custom_effect_tooltip = DVE_ures_tt_7_down1
+		hidden_effect = {
+			add_to_variable = { global.DVE_ures_val^7 = -1 }
+			DVE_ures_recalc_effect = yes
+		}
+	}
+}

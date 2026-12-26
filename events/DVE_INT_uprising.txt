@@ -164,3 +164,43 @@ country_event = {
 		name = dve_intup.7.a
 	}
 }
+
+# Sent to a human member by DVE_INT_union_offer_effect: union with INT.
+country_event = {
+	id = dve_intup.8
+	title = dve_intup.8.t
+	desc = dve_intup.8.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = dve_intup.8.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { country_exists = INT }
+			# the player goes on as INT
+			INT = { change_tag_from = PREV }
+			DVE_INT_union_annex_effect = yes
+		}
+	}
+	option = {
+		name = dve_intup.8.b
+		ai_chance = { factor = 0 }
+		INT = { country_event = { id = dve_intup.9 hours = 6 } }
+	}
+}
+
+# Sent to INT: the member stays independent. FROM = the member.
+country_event = {
+	id = dve_intup.9
+	title = dve_intup.9.t
+	desc = dve_intup.9.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = dve_intup.9.a
+	}
+}

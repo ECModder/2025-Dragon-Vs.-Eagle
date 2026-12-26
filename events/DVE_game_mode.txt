@@ -1,0 +1,38 @@
+add_namespace = dve_mode
+
+# Game mode popup, shown on the first day. The first human click decides for everyone.
+news_event = {
+	id = dve_mode.1
+	title = dve_mode.1.t
+	desc = dve_mode.1.d
+	picture = GFX_news_event_DVE_game_mode
+
+	is_triggered_only = yes
+	# An unanswered popup picks the first option
+	timeout_days = 13
+
+	# Performance Mode
+	option = {
+		name = dve_mode.1.a
+		custom_effect_tooltip = dve_mode.1.a.tt
+		hidden_effect = {
+			# AI countries also receive the event: their choice does nothing
+			if = {
+				limit = { is_ai = no }
+				DVE_choose_performance_mode_effect = yes
+			}
+		}
+	}
+
+	# Immersion Mode
+	option = {
+		name = dve_mode.1.b
+		custom_effect_tooltip = dve_mode.1.b.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				DVE_choose_immersion_mode_effect = yes
+			}
+		}
+	}
+}

@@ -190,6 +190,34 @@ DVE_crisis_debug_category = {
 	}
 
 	# Phase 2 now: the state of siege.
+	# Runs the next stage of Europe leaving NATO.
+	DVE_crisis_dbg_nato = {
+		icon = GFX_decision_generic_break_treaty
+		allowed = { always = yes }
+		visible = { is_ai = no is_debug = yes }
+		available = { NOT = { has_global_flag = DVE_nato_stage4 } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = DVE_nato_stage1 } }
+				DVE_nato_stage1_effect = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = DVE_nato_stage2 } }
+				DVE_nato_stage2_effect = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = DVE_nato_stage3 } }
+				DVE_nato_stage3_effect = yes
+			}
+			else = {
+				DVE_nato_stage4_effect = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
 	DVE_crisis_dbg_siege = {
 		icon = GFX_decision_revolt
 		allowed = { always = yes }

@@ -50,7 +50,7 @@ DVE_eu_init_effect = {
 			add_ideas = DVE_eu_eurozone_spirit
 			set_country_flag = DVE_eu_schengen_member
 		}
-		SPA = {
+		SPR = {
 			set_country_flag = DVE_eu_member
 			add_ideas = DVE_eu_member_spirit
 			set_variable = { DVE_eu_ep_seats = 59 }
@@ -575,7 +575,7 @@ DVE_eu_parliament_recalc_effect = {
 		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
 		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
 	}
-	SPA = {
+	SPR = {
 		DVE_eu_country_delegation_calc_effect = yes
 		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
 		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
@@ -840,6 +840,25 @@ DVE_eu_parliament_recalc_effect = {
 		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
 	}
 
+	# States that joined after the start
+	every_country = {
+		limit = {
+			has_country_flag = DVE_eu_new_member
+			has_country_flag = DVE_eu_member
+		}
+		DVE_eu_country_delegation_calc_effect = yes
+		add_to_variable = { global.DVE_eu_ep_group_seats_1 = DVE_eu_ep_del_1 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_2 = DVE_eu_ep_del_2 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_3 = DVE_eu_ep_del_3 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_4 = DVE_eu_ep_del_4 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_5 = DVE_eu_ep_del_5 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_6 = DVE_eu_ep_del_6 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_7 = DVE_eu_ep_del_7 }
+		add_to_variable = { global.DVE_eu_ep_group_seats_8 = DVE_eu_ep_del_8 }
+	}
+
+	DVE_eu_scale_seats_effect = yes
+
 	# Make sure the sum equals exactly 705 by adjusting Group 8 (NI)
 	set_variable = { global.eu_sum_allocated = 0 }
 	add_to_variable = { global.eu_sum_allocated = global.DVE_eu_ep_group_seats_1 }
@@ -948,9 +967,13 @@ DVE_eu_qmv_check_effect = {
 	set_variable = { global.DVE_eu_council_pop_for = 0 }
 	set_variable = { global.DVE_eu_council_pop_against = 0 }
 	set_variable = { global.DVE_eu_council_states_abstain = 0 }
+	set_variable = { global.DVE_eu_council_states_total = 0 }
+	set_variable = { global.DVE_eu_council_pop_total = 0 }
 
 	every_country = {
 		limit = { has_country_flag = DVE_eu_member }
+		add_to_variable = { global.DVE_eu_council_states_total = 1 }
+		add_to_variable = { global.DVE_eu_council_pop_total = DVE_eu_council_weight }
 		if = {
 			limit = { check_variable = { DVE_eu_council_vote = 2 } }
 			add_to_variable = { global.DVE_eu_council_states_for = 1 }
@@ -967,33 +990,51 @@ DVE_eu_qmv_check_effect = {
 		}
 	}
 
-	# Calculate Pop percentage (weight / 4480 * 100)
+	# Totals are never zero, to divide by them
+	if = {
+		limit = { check_variable = { global.DVE_eu_council_pop_total < 1 } }
+		set_variable = { global.DVE_eu_council_pop_total = 1 }
+	}
+
+	# Share of the weight of all members
 	set_variable = { global.DVE_eu_council_pop_for_pct = global.DVE_eu_council_pop_for }
 	multiply_variable = { global.DVE_eu_council_pop_for_pct = 100 }
-	divide_variable = { global.DVE_eu_council_pop_for_pct = 4480 }
+	divide_variable = { global.DVE_eu_council_pop_for_pct = global.DVE_eu_council_pop_total }
 	round_variable = global.DVE_eu_council_pop_for_pct
 
 	set_variable = { global.DVE_eu_council_pop_against_pct = global.DVE_eu_council_pop_against }
 	multiply_variable = { global.DVE_eu_council_pop_against_pct = 100 }
-	divide_variable = { global.DVE_eu_council_pop_against_pct = 4480 }
+	divide_variable = { global.DVE_eu_council_pop_against_pct = global.DVE_eu_council_pop_total }
 	round_variable = global.DVE_eu_council_pop_against_pct
 
-	# QMV Pass Check: states_for > 14 (i.e. >=15) AND pop_for > 2911 (i.e. >=65% of 4480)
+	# QMV: 55% of the states (rounded up) and 65% of the weight
+	set_variable = { global.DVE_eu_qmv_states_min = global.DVE_eu_council_states_total }
+	multiply_variable = { global.DVE_eu_qmv_states_min = 0.55 }
+	add_to_variable = { global.DVE_eu_qmv_states_min = 0.499 }
+	round_variable = global.DVE_eu_qmv_states_min
+	set_variable = { global.DVE_eu_qmv_states_above = global.DVE_eu_qmv_states_min }
+	subtract_from_variable = { global.DVE_eu_qmv_states_above = 0.5 }
+	set_variable = { global.DVE_eu_qmv_pop_above = global.DVE_eu_council_pop_total }
+	multiply_variable = { global.DVE_eu_qmv_pop_above = 0.65 }
+	subtract_from_variable = { global.DVE_eu_qmv_pop_above = 0.5 }
+
 	set_variable = { global.DVE_eu_council_qmv_pass = 0 }
 	if = {
 		limit = {
-			check_variable = { global.DVE_eu_council_states_for > 14 }
-			check_variable = { global.DVE_eu_council_pop_for > 2911 }
+			check_variable = { global.DVE_eu_council_states_for > global.DVE_eu_qmv_states_above }
+			check_variable = { global.DVE_eu_council_pop_for > global.DVE_eu_qmv_pop_above }
 		}
 		set_variable = { global.DVE_eu_council_qmv_pass = 1 }
 	}
 
-	# Blocking Minority Check: states_against > 3 (>=4) AND pop_against > 1568 (>35%)
+	# Blocking minority: at least 4 states with more than 35% of the weight
+	set_variable = { global.DVE_eu_qmv_block_above = global.DVE_eu_council_pop_total }
+	multiply_variable = { global.DVE_eu_qmv_block_above = 0.35 }
 	set_variable = { global.DVE_eu_council_blocking_minority = 0 }
 	if = {
 		limit = {
 			check_variable = { global.DVE_eu_council_states_against > 3 }
-			check_variable = { global.DVE_eu_council_pop_against > 1568 }
+			check_variable = { global.DVE_eu_council_pop_against > global.DVE_eu_qmv_block_above }
 		}
 		set_variable = { global.DVE_eu_council_blocking_minority = 1 }
 	}
@@ -1024,6 +1065,8 @@ DVE_eu_accept_accession_effect = {
 	clr_country_flag = DVE_eu_candidate
 	remove_ideas = DVE_eu_candidate_spirit
 	set_country_flag = DVE_eu_member
+	set_country_flag = DVE_eu_new_member
+	DVE_eu_default_weight_effect = yes
 	add_ideas = DVE_eu_member_spirit
 	set_variable = { DVE_eu_integration = 100 }
 	set_variable = { DVE_eu_council_vote = 2 }

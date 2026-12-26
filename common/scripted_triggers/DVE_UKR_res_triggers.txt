@@ -1,0 +1,146 @@
+# DvE - Ukrainian resistance: triggers. DVE_ures_sel = region chosen by the country (1-10).
+
+DVE_ures_sees_menu = {
+	has_global_flag = DVE_ures_active
+	country_exists = RUS
+	OR = {
+		tag = RUS
+		tag = UKR
+		DVE_ures_is_sponsor = yes
+		DVE_ures_is_observer = yes
+	}
+}
+
+# INT focus "Bring Leninism to Russia": waits for the uprising while the resistance is alive
+DVE_ures_leninism_open = {
+	OR = {
+		DVE_is_performance_mode = yes
+		NOT = { has_global_flag = DVE_ures_active }
+		NOT = { country_exists = RUS }
+	}
+}
+
+# An operation slot is free: sponsor
+DVE_ures_s_slot = {
+	has_global_flag = DVE_ures_active
+	DVE_ures_is_sponsor = yes
+	check_variable = { global.DVE_ures_scount < 5 }
+	check_variable = { global.DVE_ures_sop^DVE_ures_sel = 0 }
+}
+
+# An operation slot is free: Russia
+DVE_ures_r_slot = {
+	has_global_flag = DVE_ures_active
+	tag = RUS
+	check_variable = { global.DVE_ures_rcount < 5 }
+	check_variable = { global.DVE_ures_rop^DVE_ures_sel = 0 }
+}
+
+# An operation slot is free: Ukraine (human players only)
+DVE_ures_u_slot = {
+	has_global_flag = DVE_ures_active
+	tag = UKR
+	is_ai = no
+	check_variable = { global.DVE_ures_ucount < 5 }
+	check_variable = { global.DVE_ures_uop^DVE_ures_sel = 0 }
+}
+
+# Something Russian can be undone in the selected region
+DVE_ures_russian_activity = {
+	OR = {
+		check_variable = { global.DVE_ures_rop^DVE_ures_sel > 0 }
+		check_variable = { global.DVE_ures_fsb^DVE_ures_sel > 0 }
+		check_variable = { global.DVE_ures_amn^DVE_ures_sel > 0 }
+	}
+}
+
+# Propaganda and Strikes
+DVE_ures_can_s1 = {
+	DVE_ures_s_slot = yes
+	has_political_power > 14
+}
+
+# Arm the Cells
+DVE_ures_can_s2 = {
+	DVE_ures_s_slot = yes
+	has_political_power > 19
+	has_equipment = { infantry_equipment > 499 }
+}
+
+# Sabotage
+DVE_ures_can_s3 = {
+	DVE_ures_s_slot = yes
+	has_political_power > 19
+	has_equipment = { infantry_equipment > 99 }
+	check_variable = { global.DVE_ures_val^DVE_ures_sel > 39.99 }
+}
+
+# Strike Collaborators
+DVE_ures_can_s4 = {
+	DVE_ures_s_slot = yes
+	has_political_power > 24
+	has_equipment = { infantry_equipment > 199 }
+	check_variable = { global.DVE_ures_val^DVE_ures_sel > 59.99 }
+	DVE_ures_russian_activity = yes
+}
+
+# Security Sweep
+DVE_ures_can_r1 = {
+	DVE_ures_r_slot = yes
+	has_political_power > 24
+	has_manpower > 2999
+	command_power > 9
+}
+
+# FSB Network
+DVE_ures_can_r2 = {
+	DVE_ures_r_slot = yes
+	has_political_power > 19
+	check_variable = { global.DVE_ures_fsb^DVE_ures_sel = 0 }
+}
+
+# Autonomy and Amnesty
+DVE_ures_can_r3 = {
+	DVE_ures_r_slot = yes
+	has_political_power > 19
+	check_variable = { global.DVE_ures_amn^DVE_ures_sel = 0 }
+}
+
+# Auxiliary Police
+DVE_ures_can_u1 = {
+	DVE_ures_u_slot = yes
+	has_country_flag = DVE_ures_ukr_collab
+	has_political_power > 19
+	check_variable = { global.DVE_ures_pup^DVE_ures_sel = 1 }
+}
+
+# Special Courts
+DVE_ures_can_u2 = {
+	DVE_ures_u_slot = yes
+	has_country_flag = DVE_ures_ukr_collab
+	has_political_power > 24
+}
+
+# Turn a Blind Eye
+DVE_ures_can_u3 = {
+	DVE_ures_u_slot = yes
+	has_country_flag = DVE_ures_ukr_resist
+	has_political_power > 19
+	check_variable = { global.DVE_ures_pup^DVE_ures_sel = 1 }
+}
+
+# Pass Information
+DVE_ures_can_u4 = {
+	DVE_ures_u_slot = yes
+	has_country_flag = DVE_ures_ukr_resist
+	has_political_power > 24
+	check_variable = { global.DVE_ures_fsb^DVE_ures_sel > 0 }
+}
+
+# General Uprising
+DVE_ures_can_rise = {
+	has_global_flag = DVE_ures_active
+	DVE_ures_is_sponsor = yes
+	check_variable = { global.DVE_ures_total > 74.99 }
+	has_political_power > 149
+}

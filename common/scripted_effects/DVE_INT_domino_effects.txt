@@ -1,0 +1,69 @@
+# ============================================================
+#   DvE - INT "Domino Effect": revolutions in BEL, HOL, LUX,
+#   AUS, CZE, ALB and SLO. They take power at once (flag
+#   INT_domino_revolution), become INT puppets a week later
+#   (event dve_intdomino.2) and are annexed by INT with the focus
+#   INT_for_internationalist_europe.
+# ============================================================
+
+# Target country scope, ROOT = INT: the revolutionaries take power.
+DVE_INT_domino_revolution_effect = {
+	if = {
+		limit = {
+			exists = yes
+			is_subject = no
+			NOT = { tag = INT }
+			NOT = { has_country_flag = INT_domino_revolution }
+		}
+		set_country_flag = INT_domino_revolution
+		if = { limit = { is_in_faction = yes } leave_faction = yes }
+		if = {
+			limit = { NOT = { has_country_flag = INT_domino_leader_given } }
+			set_country_flag = INT_domino_leader_given
+			create_country_leader = { name = "Revolutionary Workers' Council" desc = "POLITICS_LEADER_DESC" picture = "gfx/leaders/INT/portrait_large_workers_council.dds" expire = "2100.1.1" ideology = leninist_internationalism }
+		}
+		set_politics = {
+			ruling_party = vanguard_socialism
+			elections_allowed = no
+		}
+		add_popularity = { ideology = vanguard_socialism popularity = 0.50 }
+		add_stability = -0.10
+	}
+}
+
+# INT scope: the seven revolutions, then the puppets a week later.
+DVE_INT_domino_start_effect = {
+	if = { limit = { country_exists = BEL } BEL = { DVE_INT_domino_revolution_effect = yes } }
+	if = { limit = { country_exists = HOL } HOL = { DVE_INT_domino_revolution_effect = yes } }
+	if = { limit = { country_exists = LUX } LUX = { DVE_INT_domino_revolution_effect = yes } }
+	if = { limit = { country_exists = AUS } AUS = { DVE_INT_domino_revolution_effect = yes } }
+	if = { limit = { country_exists = CZE } CZE = { DVE_INT_domino_revolution_effect = yes } }
+	if = { limit = { country_exists = ALB } ALB = { DVE_INT_domino_revolution_effect = yes } }
+	if = { limit = { country_exists = SLO } SLO = { DVE_INT_domino_revolution_effect = yes } }
+	every_country = { news_event = { id = dve_intdomino.1 hours = 6 } }
+	country_event = { id = dve_intdomino.2 days = 7 }
+}
+
+# INT scope: every domino republic still independent becomes a puppet.
+DVE_INT_domino_puppets_effect = {
+	every_country = {
+		limit = {
+			has_country_flag = INT_domino_revolution
+			is_subject = no
+			NOT = { has_war_with = ROOT }
+		}
+		ROOT = { puppet = PREV }
+		DVE_intl_subject_join_effect = yes
+	}
+}
+
+# INT scope: the domino puppets are annexed.
+DVE_INT_domino_annex_effect = {
+	every_country = {
+		limit = {
+			has_country_flag = INT_domino_revolution
+			is_subject_of = ROOT
+		}
+		ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+	}
+}

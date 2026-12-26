@@ -35,7 +35,7 @@ DVE_eu_council_frames_effect = {
 	GER = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v0 = DVE_eu_council_vote } } }
 	FRA = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v1 = DVE_eu_council_vote } } }
 	ITA = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v2 = DVE_eu_council_vote } } }
-	SPA = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v3 = DVE_eu_council_vote } } }
+	SPR = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v3 = DVE_eu_council_vote } } }
 	POL = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v4 = DVE_eu_council_vote } } }
 	ROM = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v5 = DVE_eu_council_vote } } }
 	HOL = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v6 = DVE_eu_council_vote } } }
@@ -60,6 +60,31 @@ DVE_eu_council_frames_effect = {
 	LUX = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v25 = DVE_eu_council_vote } } }
 	MLT = { if = { limit = { has_country_flag = DVE_eu_member } set_variable = { global.DVE_eu_cnl_v26 = DVE_eu_council_vote } } }
 
+	# Dots 27 onwards: the states that joined after the start
+	set_variable = { global.DVE_eu_cnl_idx = 27 }
+	every_country = {
+		limit = {
+			has_country_flag = DVE_eu_new_member
+			has_country_flag = DVE_eu_member
+		}
+		if = {
+			limit = { check_variable = { global.DVE_eu_cnl_idx < 51 } }
+			set_variable = { global.DVE_eu_cnl_slot = DVE_eu_council_vote }
+			add_to_variable = { global.DVE_eu_cnl_slot = 1 }
+			if = {
+				limit = { tag = PREV check_variable = { global.DVE_eu_cnl_slot > 1 } }
+				add_to_variable = { global.DVE_eu_cnl_slot = 3 }
+			}
+			PREV = {
+				set_temp_variable = { cnl_i = global.DVE_eu_cnl_idx }
+				set_variable = { DVE_eu_cnl_fr^cnl_i = global.DVE_eu_cnl_slot }
+			}
+			add_to_variable = { global.DVE_eu_cnl_idx = 1 }
+		}
+	}
+	set_variable = { DVE_eu_cnl_new = global.DVE_eu_cnl_idx }
+	subtract_from_variable = { DVE_eu_cnl_new = 27 }
+
 	# Frames of the dots in the player scope
 	set_variable = { DVE_eu_cnl_fr^0 = global.DVE_eu_cnl_v0 }
 	add_to_variable = { DVE_eu_cnl_fr^0 = 1 }
@@ -72,7 +97,7 @@ DVE_eu_council_frames_effect = {
 	if = { limit = { tag = ITA check_variable = { DVE_eu_cnl_fr^2 > 1 } } add_to_variable = { DVE_eu_cnl_fr^2 = 3 } }
 	set_variable = { DVE_eu_cnl_fr^3 = global.DVE_eu_cnl_v3 }
 	add_to_variable = { DVE_eu_cnl_fr^3 = 1 }
-	if = { limit = { tag = SPA check_variable = { DVE_eu_cnl_fr^3 > 1 } } add_to_variable = { DVE_eu_cnl_fr^3 = 3 } }
+	if = { limit = { tag = SPR check_variable = { DVE_eu_cnl_fr^3 > 1 } } add_to_variable = { DVE_eu_cnl_fr^3 = 3 } }
 	set_variable = { DVE_eu_cnl_fr^4 = global.DVE_eu_cnl_v4 }
 	add_to_variable = { DVE_eu_cnl_fr^4 = 1 }
 	if = { limit = { tag = POL check_variable = { DVE_eu_cnl_fr^4 > 1 } } add_to_variable = { DVE_eu_cnl_fr^4 = 3 } }

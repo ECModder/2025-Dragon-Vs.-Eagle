@@ -1090,7 +1090,7 @@ DVE_debug_italy_category = {
 #   FRENCH CIVIL WAR WITH ELEVEN FACTIONS - debug only for now
 #   The division of the states is in common/scripted_effects/
 #   DVE_FRA_civil_war_effects.txt. Not yet hooked to any
-#   focus: it is the way to test the mechanism (FSR/CMU/FRS/MOF/
+#   focus: it is the way to test the mechanism (CMU/FRS/MOF/
 #   BRY/VAF/ANF/FAC/COR/CTL spawning together, wars declared)
 #   before writing it into the tree.
 # ============================================================
@@ -1177,7 +1177,7 @@ DVE_debug_france_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# --- Day 7: FRS collapses, FSR/ANF/GER carve up the rest ----
+	# --- Day 7: FRS collapses, ANF and GER carve up the rest ----
 	DVE_debug_france_second_wave = {
 		icon = GFX_decision_revolt
 		allowed = { original_tag = FRA }
@@ -1235,21 +1235,6 @@ DVE_debug_france_category = {
 		fire_only_once = no
 		complete_effect = {
 			FRA_cw_spawn_FAC_effect = yes
-		}
-		ai_will_do = { base = 0 }
-	}
-
-	DVE_debug_france_spawn_fsr = {
-		icon = GFX_decision_generic_form_nation
-		allowed = { original_tag = FRA }
-		visible = {
-			is_ai = no
-			is_debug = yes
-		}
-		cost = 0
-		fire_only_once = no
-		complete_effect = {
-			FRA_cw_spawn_FSR_effect = yes
 		}
 		ai_will_do = { base = 0 }
 	}

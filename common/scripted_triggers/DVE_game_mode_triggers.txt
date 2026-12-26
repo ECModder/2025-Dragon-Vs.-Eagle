@@ -1,9 +1,10 @@
-# Game mode chosen on the start screen.
-# Immersion is the fallback when no flag is set (older saves).
+# Game mode chosen in the first-day popup. Neither mode is true until the choice.
 DVE_is_performance_mode = {
 	has_global_flag = DVE_mode_performance
 }
 
+# Also true when no flag is set at all (older saves).
 DVE_is_immersion_mode = {
 	NOT = { has_global_flag = DVE_mode_performance }
+	NOT = { has_global_flag = DVE_mode_pending }
 }

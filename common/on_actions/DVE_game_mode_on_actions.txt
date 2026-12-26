@@ -1,17 +1,23 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# Writes the active mode to game.log.
+			set_global_flag = DVE_mode_pending
+			set_global_flag = { flag = DVE_mode_window value = 1 days = 20 }
+			every_country = {
+				news_event = { id = dve_mode.1 }
+			}
+		}
+	}
+
+	# Performance Mode if nobody has chosen after 20 days (no human player)
+	on_weekly = {
+		effect = {
 			if = {
-				limit = { has_global_flag = DVE_mode_performance }
-				log = "DVE on_startup: performance mode"
-			}
-			else_if = {
-				limit = { has_global_flag = DVE_mode_immersion }
-				log = "DVE on_startup: immersion mode"
-			}
-			else = {
-				log = "DVE on_startup: no mode flag"
+				limit = {
+					has_global_flag = DVE_mode_pending
+					NOT = { has_global_flag = DVE_mode_window }
+				}
+				DVE_choose_performance_mode_effect = yes
 			}
 		}
 	}

@@ -3,6 +3,17 @@
 # open until the end of 2027, so a late save still starts the war;
 # a global flag keeps it to once.
 on_actions = {
+	# Main trigger: the event is queued at game start for 3 May 2027
+	# (852 days after 2025.1.1). The daily check below is the fallback.
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = SPR }
+				SPR = { country_event = { id = dve_sprcw.1 days = 852 } }
+			}
+		}
+	}
+
 	on_daily_SPR = {
 		effect = {
 			if = {

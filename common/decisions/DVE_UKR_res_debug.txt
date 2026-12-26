@@ -1,0 +1,131 @@
+# DvE - Ukrainian resistance: debug decisions.
+DVE_debug_ures_category = {
+
+	DVE_debug_ures_start = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			NOT = { has_global_flag = DVE_ures_started }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			RUS = {
+				set_country_flag = RUS_ukraine_capitulated
+				if = {
+					limit = { NOT = { has_country_flag = RUS_ukraine_war_over } }
+					RUS_ukraine_victory_effect = yes
+				}
+				else = { DVE_ures_start_effect = yes }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_sponsor = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+			country_exists = INT
+			check_variable = { global.DVE_ures_sponsor = 0 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			INT = { DVE_ures_INT_adopt_effect = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_up = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { global.DVE_ures_val^DVE_ures_sel = 10 }
+			DVE_ures_recalc_effect = yes
+			RUS = { DVE_ures_apply_effect = yes }
+			DVE_ures_views_effect = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_down = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			subtract_from_variable = { global.DVE_ures_val^DVE_ures_sel = 10 }
+			DVE_ures_recalc_effect = yes
+			RUS = { DVE_ures_apply_effect = yes }
+			DVE_ures_views_effect = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_total = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			for_loop_effect = {
+				start = 1
+				end = 11
+				value = r
+				set_variable = { global.DVE_ures_val^r = 80 }
+			}
+			DVE_ures_recalc_effect = yes
+			RUS = { DVE_ures_apply_effect = yes }
+			DVE_ures_views_effect = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_month = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			RUS = { DVE_ures_monthly_effect = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_rise = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+			check_variable = { global.DVE_ures_sponsor > 0 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			RUS = { DVE_ures_uprising_effect = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DVE_debug_ures_pacify = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_global_flag = DVE_ures_active
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			RUS = { DVE_ures_pacified_effect = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+}

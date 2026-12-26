@@ -921,3 +921,48 @@ DVE_intl_support_divisions_effect = {
 		}
 	}
 }
+
+# ------------------------------------------------------------
+#   UNION (focus Internationalist Europe, INT scope): the republics
+#   of the Leninist focuses that sit in INT's faction are annexed.
+#   The AI always accepts; a human player is asked (dve_intup.8).
+# ------------------------------------------------------------
+DVE_INT_union_offer_effect = {
+	every_other_country = {
+		limit = {
+			OR = {
+				tag = CMU
+				tag = FSR
+				tag = USR
+				tag = PRS
+				tag = GDR
+				tag = ENG
+				tag = SRB
+			}
+			is_in_faction_with = ROOT
+			NOT = { has_war_with = ROOT }
+		}
+		if = {
+			limit = { is_ai = yes }
+			DVE_INT_union_annex_effect = yes
+		}
+		else = {
+			country_event = { id = dve_intup.8 days = 1 }
+		}
+	}
+}
+
+# Target country scope: its land becomes a core of INT and it is annexed.
+DVE_INT_union_annex_effect = {
+	every_owned_state = { add_core_of = INT }
+	INT = { annex_country = { target = PREV transfer_troops = yes } }
+	hidden_effect = {
+		if = {
+			limit = {
+				has_global_flag = DVE_intl_founded
+				NOT = { has_global_flag = DVE_intl_vote_in_progress }
+			}
+			INT = { DVE_intl_refresh_members_effect = yes }
+		}
+	}
+}

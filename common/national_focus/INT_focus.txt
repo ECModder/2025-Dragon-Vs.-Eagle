@@ -1201,6 +1201,9 @@ focus_tree = {
 			}
 			add_political_power = 50
 			set_country_flag = INT_for_domino_effect_done
+			# revolutions in seven countries, puppets a week later
+			custom_effect_tooltip = INT_for_domino_effect_revolutions_tt
+			hidden_effect = { DVE_INT_domino_start_effect = yes }
 			# opens the second wave of the European crisis (DVE_crisis_gate_open)
 			custom_effect_tooltip = INT_for_domino_effect_crisis_tt
 			set_global_flag = DVE_crisis_domino
@@ -1222,6 +1225,13 @@ focus_tree = {
 			swap_ideas = { remove_idea = INT_councils_international add_idea = INT_internationalist_europe }
 			add_political_power = 100
 			set_country_flag = INT_for_internationalist_europe_done
+			# the Domino Effect puppets are annexed
+			custom_effect_tooltip = INT_for_internationalist_europe_annex_tt
+			hidden_effect = { DVE_INT_domino_annex_effect = yes }
+			# the union takes the name of the Internationale and annexes its republics
+			set_cosmetic_tag = INT_COUNCILS
+			custom_effect_tooltip = INT_for_internationalist_europe_union_tt
+			hidden_effect = { DVE_INT_union_offer_effect = yes }
 		}
 	}
 
@@ -1243,6 +1253,11 @@ focus_tree = {
 				}
 			}
 			set_country_flag = INT_for_leninist_network_ukraine_done
+			if = {
+				limit = { DVE_is_immersion_mode = yes }
+				custom_effect_tooltip = DVE_ures_network_tt
+				hidden_effect = { DVE_ures_INT_network_effect = yes }
+			}
 		}
 	}
 
@@ -1265,6 +1280,11 @@ focus_tree = {
 				}
 			}
 			set_country_flag = INT_for_red_ukrainian_resistance_done
+			if = {
+				limit = { DVE_is_immersion_mode = yes }
+				custom_effect_tooltip = DVE_ures_adopt_tt
+				hidden_effect = { DVE_ures_INT_adopt_effect = yes }
+			}
 		}
 	}
 
@@ -1391,6 +1411,13 @@ focus_tree = {
 		available_if_capitulated = no
 		prerequisite = { focus = INT_for_baltic_resistance }
 		prerequisite = { focus = INT_for_prepare_soviets_revolution }
+		# waits for the uprising while the Ukrainian resistance is alive
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DVE_ures_leninism_tt
+				DVE_ures_leninism_open = yes
+			}
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = { factor = 1 }
 		completion_reward = {

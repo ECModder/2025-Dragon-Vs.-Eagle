@@ -2072,6 +2072,29 @@ DIPLOMACY_CALL_ALLY_ENABLE_TRIGGER = {
 	}
 }
 DIPLOMACY_JOIN_FACTION_ENABLE_TRIGGER = {
+	# the European Defence Union takes only EU members and former NATO allies
+	if = {
+		limit = {
+			FROM = { has_faction_template = faction_template_european_defence }
+			NOT = { has_country_flag = DVE_eu_member }
+			NOT = { has_country_flag = DVE_edu_invited }
+		}
+		custom_trigger_tooltip = {
+			tooltip = DVE_EDU_members_only_tt
+			always = no
+		}
+	}
+	# who left NATO in the European crisis cannot go back
+	if = {
+		limit = {
+			has_country_flag = DVE_left_NATO
+			FROM = { has_faction_template = faction_template_allies }
+		}
+		custom_trigger_tooltip = {
+			tooltip = DVE_NATO_no_return_tt
+			always = no
+		}
+	}
 	if = { 
 		limit = {
 			has_dlc = "Arms Against Tyranny"
@@ -2087,6 +2110,31 @@ DIPLOMACY_JOIN_FACTION_ENABLE_TRIGGER = {
 	}
 }
 DIPLOMACY_OFFER_JOIN_FACTION_ENABLE_TRIGGER = {
+	# the European Defence Union invites only EU members and former NATO allies
+	if = {
+		limit = {
+			has_faction_template = faction_template_european_defence
+			FROM = {
+				NOT = { has_country_flag = DVE_eu_member }
+				NOT = { has_country_flag = DVE_edu_invited }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DVE_EDU_members_only_tt
+			always = no
+		}
+	}
+	# who left NATO in the European crisis cannot be invited back
+	if = {
+		limit = {
+			has_faction_template = faction_template_allies
+			FROM = { has_country_flag = DVE_left_NATO }
+		}
+		custom_trigger_tooltip = {
+			tooltip = DVE_NATO_no_return_tt
+			always = no
+		}
+	}
 	if = { 
 		limit = {
 			has_dlc = "Arms Against Tyranny"

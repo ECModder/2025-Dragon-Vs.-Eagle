@@ -1,0 +1,1337 @@
+# DvE - Ukrainian resistance: engine. Scope RUS unless noted. Design: 10 regions, 0-100 each.
+# Global arrays, index = region 1-10:
+#   val value | wt weight | sw square root of the weight | gr monthly growth | pup 1 = area of the Kyiv government | band 1 calm, 2 tension, 3 revolt
+#   sop/sday sponsor operation and days left | rop/rday Russia | uop/uday Ukraine
+#   fsb/amn/rage months left of FSB network, amnesty, anger after a sweep | arm times the cells were armed | fired region event already seen
+# Operations: s1 propaganda s2 arm s3 sabotage s4 strike | r1 sweep r2 FSB r3 amnesty | u1 police u2 courts u3 blind eye u4 information
+
+# Start: called when Ukraine surrenders
+DVE_ures_start_effect = {
+	if = {
+		limit = {
+			DVE_is_immersion_mode = yes
+			country_exists = UKR
+			NOT = { has_global_flag = DVE_ures_started }
+		}
+		set_global_flag = DVE_ures_started
+		set_global_flag = DVE_ures_active
+		set_variable = { global.DVE_ures_sponsor = 0 }
+		set_variable = { global.DVE_ures_months = 0 }
+		set_variable = { global.DVE_ures_low = 0 }
+		set_variable = { global.DVE_ures_proofs = 0 }
+		set_variable = { global.DVE_ures_lock = 0 }
+		set_variable = { global.DVE_ures_attack = 0 }
+		set_variable = { global.DVE_ures_scount = 0 }
+		set_variable = { global.DVE_ures_rcount = 0 }
+		set_variable = { global.DVE_ures_ucount = 0 }
+		set_variable = { global.DVE_ures_suspicion = 0 }
+		set_variable = { global.DVE_ures_level = 0 }
+		DVE_ures_region_data_effect = yes
+		for_loop_effect = {
+			start = 1
+			end = 11
+			value = r
+			set_variable = { global.DVE_ures_sop^r = 0 }
+			set_variable = { global.DVE_ures_sday^r = 0 }
+			set_variable = { global.DVE_ures_rop^r = 0 }
+			set_variable = { global.DVE_ures_rday^r = 0 }
+			set_variable = { global.DVE_ures_uop^r = 0 }
+			set_variable = { global.DVE_ures_uday^r = 0 }
+			set_variable = { global.DVE_ures_fsb^r = 0 }
+			set_variable = { global.DVE_ures_amn^r = 0 }
+			set_variable = { global.DVE_ures_rage^r = 0 }
+			set_variable = { global.DVE_ures_arm^r = 0 }
+			set_variable = { global.DVE_ures_fired^r = 0 }
+		}
+		set_variable = { global.DVE_ures_fired^11 = 0 }
+		set_variable = { global.DVE_ures_fired^12 = 0 }
+		# Russian AI line: soft (1 operation a month) or hard (3)
+		random_list = {
+			50 = { set_variable = { global.DVE_ures_line = 1 } }
+			50 = { set_variable = { global.DVE_ures_line = 3 } }
+		}
+		DVE_ures_recalc_effect = yes
+		DVE_ures_apply_effect = yes
+		country_event = { id = dve_ures.1 days = 3 }
+		UKR = {
+			country_event = { id = dve_ures.2 days = 3 }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = dve_ures.4 days = 14 }
+			}
+		}
+		DVE_ures_early_sponsor_effect = yes
+		DVE_ures_views_effect = yes
+	}
+}
+
+# Region numbers: edit here to rebalance
+DVE_ures_region_data_effect = {
+	# Kyiv
+	set_variable = { global.DVE_ures_val^1 = 35 }
+	set_variable = { global.DVE_ures_wt^1 = 15 }
+	set_variable = { global.DVE_ures_sw^1 = 3.87 }
+	set_variable = { global.DVE_ures_gr^1 = 1 }
+	set_variable = { global.DVE_ures_pup^1 = 1 }
+	# Galicia
+	set_variable = { global.DVE_ures_val^2 = 40 }
+	set_variable = { global.DVE_ures_wt^2 = 15 }
+	set_variable = { global.DVE_ures_sw^2 = 3.87 }
+	set_variable = { global.DVE_ures_gr^2 = 1 }
+	set_variable = { global.DVE_ures_pup^2 = 1 }
+	# Volhynia-Podolia
+	set_variable = { global.DVE_ures_val^3 = 30 }
+	set_variable = { global.DVE_ures_wt^3 = 10 }
+	set_variable = { global.DVE_ures_sw^3 = 3.16 }
+	set_variable = { global.DVE_ures_gr^3 = 1 }
+	set_variable = { global.DVE_ures_pup^3 = 1 }
+	# Centre
+	set_variable = { global.DVE_ures_val^4 = 25 }
+	set_variable = { global.DVE_ures_wt^4 = 10 }
+	set_variable = { global.DVE_ures_sw^4 = 3.16 }
+	set_variable = { global.DVE_ures_gr^4 = 1 }
+	set_variable = { global.DVE_ures_pup^4 = 1 }
+	# North
+	set_variable = { global.DVE_ures_val^5 = 25 }
+	set_variable = { global.DVE_ures_wt^5 = 8 }
+	set_variable = { global.DVE_ures_sw^5 = 2.83 }
+	set_variable = { global.DVE_ures_gr^5 = 1 }
+	set_variable = { global.DVE_ures_pup^5 = 1 }
+	# Kharkiv-Poltava
+	set_variable = { global.DVE_ures_val^6 = 20 }
+	set_variable = { global.DVE_ures_wt^6 = 10 }
+	set_variable = { global.DVE_ures_sw^6 = 3.16 }
+	set_variable = { global.DVE_ures_gr^6 = 1 }
+	set_variable = { global.DVE_ures_pup^6 = 0 }
+	# Dnipro
+	set_variable = { global.DVE_ures_val^7 = 20 }
+	set_variable = { global.DVE_ures_wt^7 = 10 }
+	set_variable = { global.DVE_ures_sw^7 = 3.16 }
+	set_variable = { global.DVE_ures_gr^7 = 1 }
+	set_variable = { global.DVE_ures_pup^7 = 0 }
+	# South
+	set_variable = { global.DVE_ures_val^8 = 22 }
+	set_variable = { global.DVE_ures_wt^8 = 12 }
+	set_variable = { global.DVE_ures_sw^8 = 3.46 }
+	set_variable = { global.DVE_ures_gr^8 = 1 }
+	set_variable = { global.DVE_ures_pup^8 = 0 }
+	# Donbas
+	set_variable = { global.DVE_ures_val^9 = 8 }
+	set_variable = { global.DVE_ures_wt^9 = 6 }
+	set_variable = { global.DVE_ures_sw^9 = 2.45 }
+	set_variable = { global.DVE_ures_gr^9 = 0.5 }
+	set_variable = { global.DVE_ures_pup^9 = 0 }
+	# Crimea
+	set_variable = { global.DVE_ures_val^10 = 5 }
+	set_variable = { global.DVE_ures_wt^10 = 4 }
+	set_variable = { global.DVE_ures_sw^10 = 2.0 }
+	set_variable = { global.DVE_ures_gr^10 = 0.5 }
+	set_variable = { global.DVE_ures_pup^10 = 0 }
+	# states of each region
+	202 = { set_variable = { DVE_ures_region = 1 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Kiev Oblast
+	1166 = { set_variable = { DVE_ures_region = 1 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Kyiv
+	1167 = { set_variable = { DVE_ures_region = 1 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Livoberezhzhia
+	91 = { set_variable = { DVE_ures_region = 2 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Lwow
+	89 = { set_variable = { DVE_ures_region = 2 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Stanislawow
+	1151 = { set_variable = { DVE_ures_region = 2 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Ternopil
+	93 = { set_variable = { DVE_ures_region = 3 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Wolyn
+	199 = { set_variable = { DVE_ures_region = 3 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Proskuriv
+	73 = { set_variable = { DVE_ures_region = 3 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Carpathian Ruthenia
+	80 = { set_variable = { DVE_ures_region = 3 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Bucovina
+	201 = { set_variable = { DVE_ures_region = 4 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Zhytomyr
+	198 = { set_variable = { DVE_ures_region = 4 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Vinnytsia
+	203 = { set_variable = { DVE_ures_region = 4 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Cherkasy
+	193 = { set_variable = { DVE_ures_region = 5 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Chernigov
+	225 = { set_variable = { DVE_ures_region = 5 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Sumy
+	221 = { set_variable = { DVE_ures_region = 6 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Kharkov
+	259 = { set_variable = { DVE_ures_region = 6 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Poltava
+	226 = { set_variable = { DVE_ures_region = 7 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Dnipropetrovsk
+	192 = { set_variable = { DVE_ures_region = 8 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Odessa
+	197 = { set_variable = { DVE_ures_region = 8 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Mykolaiv
+	196 = { set_variable = { DVE_ures_region = 8 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Kherson
+	834 = { set_variable = { DVE_ures_region = 8 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Balta-Tiraspol
+	766 = { set_variable = { DVE_ures_region = 8 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Southern Bessarabia
+	227 = { set_variable = { DVE_ures_region = 9 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Donetsk
+	228 = { set_variable = { DVE_ures_region = 9 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Lugansk
+	200 = { set_variable = { DVE_ures_region = 9 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Zaporozhe
+	1168 = { set_variable = { DVE_ures_region = 9 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Skadovsk
+	137 = { set_variable = { DVE_ures_region = 10 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Crimea
+	1171 = { set_variable = { DVE_ures_region = 10 } set_variable = { DVE_ures_sband = 1 } add_to_array = { global.DVE_ures_states = THIS } } # Sevastopol
+}
+
+# Any scope. Limits the values, then recounts bands, total and running operations
+DVE_ures_recalc_effect = {
+	set_temp_variable = { dve_ures_sum = 0 }
+	set_variable = { global.DVE_ures_scount = 0 }
+	set_variable = { global.DVE_ures_rcount = 0 }
+	set_variable = { global.DVE_ures_ucount = 0 }
+	for_loop_effect = {
+		start = 1
+		end = 11
+		value = r
+		clamp_variable = { var = global.DVE_ures_val^r min = 0 max = 100 }
+		set_variable = { global.DVE_ures_band^r = 1 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_val^r > 59.99 } }
+			set_variable = { global.DVE_ures_band^r = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { global.DVE_ures_val^r > 29.99 } }
+			set_variable = { global.DVE_ures_band^r = 2 }
+		}
+		set_temp_variable = { dve_ures_part = global.DVE_ures_val^r }
+		multiply_temp_variable = { dve_ures_part = global.DVE_ures_wt^r }
+		add_to_temp_variable = { dve_ures_sum = dve_ures_part }
+		if = {
+			limit = { check_variable = { global.DVE_ures_sop^r > 0 } }
+			add_to_variable = { global.DVE_ures_scount = 1 }
+		}
+		if = {
+			limit = { check_variable = { global.DVE_ures_rop^r > 0 } }
+			add_to_variable = { global.DVE_ures_rcount = 1 }
+		}
+		if = {
+			limit = { check_variable = { global.DVE_ures_uop^r > 0 } }
+			add_to_variable = { global.DVE_ures_ucount = 1 }
+		}
+	}
+	divide_temp_variable = { dve_ures_sum = 100 }
+	set_variable = { global.DVE_ures_total = dve_ures_sum }
+}
+
+# State modifiers and the Russian spirit
+DVE_ures_apply_effect = {
+	for_each_scope_loop = {
+		array = global.DVE_ures_states
+		if = {
+			limit = { NOT = { check_variable = { DVE_ures_sband = global.DVE_ures_band^DVE_ures_region } } }
+			set_variable = { DVE_ures_sband = global.DVE_ures_band^DVE_ures_region }
+			DVE_ures_clear_state_effect = yes
+			if = {
+				limit = { check_variable = { DVE_ures_sband = 2 } }
+				add_dynamic_modifier = { modifier = DVE_ures_state_tension }
+			}
+			if = {
+				limit = { check_variable = { DVE_ures_sband = 3 } }
+				add_dynamic_modifier = { modifier = DVE_ures_state_revolt }
+			}
+		}
+	}
+	set_temp_variable = { dve_ures_new = 0 }
+	if = {
+		limit = { check_variable = { global.DVE_ures_total > 24.99 } }
+		set_temp_variable = { dve_ures_new = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_total > 49.99 } }
+		set_temp_variable = { dve_ures_new = 2 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_total > 64.99 } }
+		set_temp_variable = { dve_ures_new = 3 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { global.DVE_ures_level = dve_ures_new } } }
+		set_variable = { global.DVE_ures_level = dve_ures_new }
+		DVE_ures_clear_spirit_effect = yes
+		if = {
+			limit = { check_variable = { global.DVE_ures_level = 1 } }
+			add_ideas = DVE_ures_occupation_1
+		}
+		if = {
+			limit = { check_variable = { global.DVE_ures_level = 2 } }
+			add_ideas = DVE_ures_occupation_2
+		}
+		if = {
+			limit = { check_variable = { global.DVE_ures_level = 3 } }
+			add_ideas = DVE_ures_occupation_3
+		}
+	}
+}
+
+# Scope: state
+DVE_ures_clear_state_effect = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DVE_ures_state_tension } }
+		remove_dynamic_modifier = { modifier = DVE_ures_state_tension }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DVE_ures_state_revolt } }
+		remove_dynamic_modifier = { modifier = DVE_ures_state_revolt }
+	}
+}
+
+DVE_ures_clear_spirit_effect = {
+	if = { limit = { has_idea = DVE_ures_occupation_1 } remove_ideas = DVE_ures_occupation_1 }
+	if = { limit = { has_idea = DVE_ures_occupation_2 } remove_ideas = DVE_ures_occupation_2 }
+	if = { limit = { has_idea = DVE_ures_occupation_3 } remove_ideas = DVE_ures_occupation_3 }
+}
+
+# ---- orders: scope = the country that gives them, target = DVE_ures_sel ----
+# Propaganda and Strikes
+DVE_ures_order_s1_effect = {
+	if = {
+		limit = { DVE_ures_can_s1 = yes }
+		add_political_power = -15
+		set_variable = { global.DVE_ures_sop^DVE_ures_sel = 1 }
+		set_variable = { global.DVE_ures_sday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_scount = 1 }
+	}
+}
+
+# Arm the Cells
+DVE_ures_order_s2_effect = {
+	if = {
+		limit = { DVE_ures_can_s2 = yes }
+		add_political_power = -20
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+		set_variable = { global.DVE_ures_sop^DVE_ures_sel = 2 }
+		set_variable = { global.DVE_ures_sday^DVE_ures_sel = 28 }
+		add_to_variable = { global.DVE_ures_scount = 1 }
+	}
+}
+
+# Sabotage
+DVE_ures_order_s3_effect = {
+	if = {
+		limit = { DVE_ures_can_s3 = yes }
+		add_political_power = -20
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -100 }
+		set_variable = { global.DVE_ures_sop^DVE_ures_sel = 3 }
+		set_variable = { global.DVE_ures_sday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_scount = 1 }
+	}
+}
+
+# Strike Collaborators
+DVE_ures_order_s4_effect = {
+	if = {
+		limit = { DVE_ures_can_s4 = yes }
+		add_political_power = -25
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -200 }
+		set_variable = { global.DVE_ures_sop^DVE_ures_sel = 4 }
+		set_variable = { global.DVE_ures_sday^DVE_ures_sel = 28 }
+		add_to_variable = { global.DVE_ures_scount = 1 }
+	}
+}
+
+# Security Sweep
+DVE_ures_order_r1_effect = {
+	if = {
+		limit = { DVE_ures_can_r1 = yes }
+		add_political_power = -25
+		add_manpower = -3000
+		add_command_power = -10
+		set_variable = { global.DVE_ures_rop^DVE_ures_sel = 1 }
+		set_variable = { global.DVE_ures_rday^DVE_ures_sel = 28 }
+		add_to_variable = { global.DVE_ures_rcount = 1 }
+	}
+}
+
+# FSB Network
+DVE_ures_order_r2_effect = {
+	if = {
+		limit = { DVE_ures_can_r2 = yes }
+		add_political_power = -20
+		set_variable = { global.DVE_ures_rop^DVE_ures_sel = 2 }
+		set_variable = { global.DVE_ures_rday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_rcount = 1 }
+	}
+}
+
+# Autonomy and Amnesty
+DVE_ures_order_r3_effect = {
+	if = {
+		limit = { DVE_ures_can_r3 = yes }
+		add_political_power = -20
+		add_war_support = -0.01
+		set_variable = { global.DVE_ures_rop^DVE_ures_sel = 3 }
+		set_variable = { global.DVE_ures_rday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_rcount = 1 }
+	}
+}
+
+# Auxiliary Police
+DVE_ures_order_u1_effect = {
+	if = {
+		limit = { DVE_ures_can_u1 = yes }
+		add_political_power = -20
+		set_variable = { global.DVE_ures_uop^DVE_ures_sel = 1 }
+		set_variable = { global.DVE_ures_uday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_ucount = 1 }
+	}
+}
+
+# Special Courts
+DVE_ures_order_u2_effect = {
+	if = {
+		limit = { DVE_ures_can_u2 = yes }
+		add_political_power = -25
+		add_stability = -0.01
+		set_variable = { global.DVE_ures_uop^DVE_ures_sel = 2 }
+		set_variable = { global.DVE_ures_uday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_ucount = 1 }
+	}
+}
+
+# Turn a Blind Eye
+DVE_ures_order_u3_effect = {
+	if = {
+		limit = { DVE_ures_can_u3 = yes }
+		add_political_power = -20
+		set_variable = { global.DVE_ures_uop^DVE_ures_sel = 3 }
+		set_variable = { global.DVE_ures_uday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_ucount = 1 }
+	}
+}
+
+# Pass Information
+DVE_ures_order_u4_effect = {
+	if = {
+		limit = { DVE_ures_can_u4 = yes }
+		add_political_power = -25
+		set_variable = { global.DVE_ures_uop^DVE_ures_sel = 4 }
+		set_variable = { global.DVE_ures_uday^DVE_ures_sel = 24 }
+		add_to_variable = { global.DVE_ures_ucount = 1 }
+	}
+}
+
+# ---- every day ----
+DVE_ures_daily_effect = {
+	if = {
+		limit = { has_country_flag = RUS_second_civil_war }
+		DVE_ures_close_effect = yes
+	}
+	else = {
+		if = {
+			limit = {
+				check_variable = { global.DVE_ures_sponsor > 0 }
+				NOT = { DVE_ures_sponsor_alive = yes }
+			}
+			DVE_ures_sponsor_lost_effect = yes
+		}
+		set_temp_variable = { dve_ures_done = 0 }
+		for_loop_effect = {
+			start = 1
+			end = 11
+			value = r
+			if = {
+				limit = { check_variable = { global.DVE_ures_rop^r > 0 } }
+				subtract_from_variable = { global.DVE_ures_rday^r = 1 }
+				if = {
+					limit = { check_variable = { global.DVE_ures_rday^r < 1 } }
+					DVE_ures_finish_russian_effect = yes
+					set_variable = { global.DVE_ures_rop^r = 0 }
+					set_variable = { global.DVE_ures_rday^r = 0 }
+					set_temp_variable = { dve_ures_done = 1 }
+				}
+			}
+			if = {
+				limit = { check_variable = { global.DVE_ures_sop^r > 0 } }
+				subtract_from_variable = { global.DVE_ures_sday^r = 1 }
+				if = {
+					limit = { check_variable = { global.DVE_ures_sday^r < 1 } }
+					DVE_ures_finish_sponsor_effect = yes
+					set_variable = { global.DVE_ures_sop^r = 0 }
+					set_variable = { global.DVE_ures_sday^r = 0 }
+					set_temp_variable = { dve_ures_done = 1 }
+				}
+			}
+			if = {
+				limit = { check_variable = { global.DVE_ures_uop^r > 0 } }
+				subtract_from_variable = { global.DVE_ures_uday^r = 1 }
+				if = {
+					limit = { check_variable = { global.DVE_ures_uday^r < 1 } }
+					DVE_ures_finish_ukrainian_effect = yes
+					set_variable = { global.DVE_ures_uop^r = 0 }
+					set_variable = { global.DVE_ures_uday^r = 0 }
+					set_temp_variable = { dve_ures_done = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { dve_ures_done = 1 } }
+			DVE_ures_recalc_effect = yes
+			DVE_ures_apply_effect = yes
+		}
+		DVE_ures_views_effect = yes
+	}
+}
+
+# Temp r = region whose operation ends
+DVE_ures_finish_sponsor_effect = {
+	# propaganda +2, weapons +4: half where the FSB has a network
+	set_temp_variable = { dve_ures_gain = 0 }
+	if = {
+		limit = { check_variable = { global.DVE_ures_sop^r = 1 } }
+		set_temp_variable = { dve_ures_gain = 2 }
+		if = {
+			limit = {
+				country_exists = UKR
+				check_variable = { global.DVE_ures_pup^r = 1 }
+			}
+			UKR = { add_stability = -0.01 }
+		}
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_sop^r = 2 } }
+		set_temp_variable = { dve_ures_gain = 4 }
+		add_to_variable = { global.DVE_ures_arm^r = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_fsb^r > 0 } }
+		multiply_temp_variable = { dve_ures_gain = 0.5 }
+	}
+	add_to_variable = { global.DVE_ures_val^r = dve_ures_gain }
+	# sabotage
+	if = {
+		limit = { check_variable = { global.DVE_ures_sop^r = 3 } }
+		subtract_from_variable = { global.DVE_ures_val^r = 3 }
+		DVE_ures_damage_effect = yes
+	}
+	# evidence for Moscow
+	set_temp_variable = { dve_ures_seen = 0 }
+	if = {
+		limit = { check_variable = { global.DVE_ures_fsb^r > 0 } }
+		random = {
+			chance = 20
+			set_temp_variable = { dve_ures_seen = 1 }
+		}
+	}
+	else = {
+		random = {
+			chance = 5
+			set_temp_variable = { dve_ures_seen = 1 }
+		}
+	}
+	# collaborators struck: every Russian action in the region ends
+	if = {
+		limit = { check_variable = { global.DVE_ures_sop^r = 4 } }
+		set_variable = { global.DVE_ures_rop^r = 0 }
+		set_variable = { global.DVE_ures_rday^r = 0 }
+		set_variable = { global.DVE_ures_fsb^r = 0 }
+		set_variable = { global.DVE_ures_amn^r = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { dve_ures_seen = 1 }
+			check_variable = { global.DVE_ures_lock = 0 }
+			NOT = { has_war_with = event_target:DVE_ures_sponsor_target }
+		}
+		add_to_variable = { global.DVE_ures_proofs = 1 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_proofs > 2 } }
+			set_variable = { global.DVE_ures_proofs = 0 }
+			set_variable = { global.DVE_ures_lock = 12 }
+			country_event = { id = dve_ures.9 days = 1 }
+		}
+	}
+}
+
+DVE_ures_finish_russian_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_rop^r = 1 } }
+		subtract_from_variable = { global.DVE_ures_val^r = 9 }
+		set_variable = { global.DVE_ures_rage^r = 3 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_rop^r = 2 } }
+		set_variable = { global.DVE_ures_fsb^r = 3 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_rop^r = 3 } }
+		set_variable = { global.DVE_ures_amn^r = 6 }
+	}
+}
+
+DVE_ures_finish_ukrainian_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_uop^r = 1 } }
+		subtract_from_variable = { global.DVE_ures_val^r = 4 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_uop^r = 2 } }
+		for_loop_effect = {
+			start = 1
+			end = 11
+			value = q
+			if = {
+				limit = { check_variable = { global.DVE_ures_pup^q = 1 } }
+				subtract_from_variable = { global.DVE_ures_val^q = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_uop^r = 3 } }
+		add_to_variable = { global.DVE_ures_val^r = 3 }
+	}
+	if = {
+		limit = { check_variable = { global.DVE_ures_uop^r = 4 } }
+		set_variable = { global.DVE_ures_fsb^r = 0 }
+	}
+	# help given in secret can be found out: the second time Moscow replaces the government
+	if = {
+		limit = { check_variable = { global.DVE_ures_uop^r > 2 } }
+		random = {
+			chance = 10
+			add_to_variable = { global.DVE_ures_suspicion = 1 }
+			if = {
+				limit = { check_variable = { global.DVE_ures_suspicion = 2 } }
+				UKR = { country_event = { id = dve_ures.11 days = 1 } }
+			}
+		}
+	}
+}
+
+# Temp r = region. Damages one of its states and destroys Russian equipment
+DVE_ures_damage_effect = {
+	random_scope_in_array = {
+		array = global.DVE_ures_states
+		limit = { check_variable = { DVE_ures_region = r } }
+		damage_building = { type = infrastructure damage = 1 }
+		damage_building = { type = industrial_complex damage = 1 }
+		damage_building = { type = arms_factory damage = 1 }
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -150 }
+	set_variable = { global.DVE_ures_attack = r }
+}
+
+# ---- every month ----
+DVE_ures_monthly_effect = {
+	add_to_variable = { global.DVE_ures_months = 1 }
+	if = {
+		limit = { check_variable = { global.DVE_ures_lock > 0 } }
+		subtract_from_variable = { global.DVE_ures_lock = 1 }
+	}
+	for_loop_effect = {
+		start = 1
+		end = 11
+		value = r
+		set_temp_variable = { dve_ures_g = global.DVE_ures_gr^r }
+		if = {
+			limit = { check_variable = { global.DVE_ures_amn^r > 0 } }
+			subtract_from_variable = { global.DVE_ures_amn^r = 1 }
+			subtract_from_temp_variable = { dve_ures_g = 1 }
+			if = {
+				limit = { check_variable = { global.DVE_ures_pup^r = 1 } }
+				subtract_from_temp_variable = { dve_ures_g = 0.5 }
+			}
+		}
+		# above 50 only operations can raise it
+		if = {
+			limit = {
+				check_variable = { global.DVE_ures_val^r > 49.99 }
+				check_variable = { dve_ures_g > 0 }
+			}
+			set_temp_variable = { dve_ures_g = 0 }
+		}
+		if = {
+			limit = { check_variable = { global.DVE_ures_rage^r > 0 } }
+			subtract_from_variable = { global.DVE_ures_rage^r = 1 }
+			add_to_temp_variable = { dve_ures_g = 1 }
+		}
+		if = {
+			limit = { check_variable = { global.DVE_ures_fsb^r > 0 } }
+			subtract_from_variable = { global.DVE_ures_fsb^r = 1 }
+		}
+		# without a sponsor the ceiling is 50, and higher values sink back to it
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor = 0 } }
+			if = {
+				limit = { check_variable = { global.DVE_ures_val^r > 50 } }
+				if = {
+					limit = { check_variable = { dve_ures_g > -2 } }
+					set_temp_variable = { dve_ures_g = -2 }
+				}
+				add_to_variable = { global.DVE_ures_val^r = dve_ures_g }
+				clamp_variable = { var = global.DVE_ures_val^r min = 50 max = 100 }
+			}
+			else = {
+				add_to_variable = { global.DVE_ures_val^r = dve_ures_g }
+				clamp_variable = { var = global.DVE_ures_val^r min = 0 max = 50 }
+			}
+		}
+		else = {
+			add_to_variable = { global.DVE_ures_val^r = dve_ures_g }
+		}
+	}
+	# random attacks: 15% in every region in revolt, two at most
+	set_temp_variable = { dve_ures_hits = 0 }
+	for_loop_effect = {
+		start = 1
+		end = 11
+		value = r
+		if = {
+			limit = {
+				check_variable = { global.DVE_ures_band^r = 3 }
+				check_variable = { dve_ures_hits < 2 }
+			}
+			random = {
+				chance = 15
+				DVE_ures_damage_effect = yes
+				add_to_temp_variable = { dve_ures_hits = 1 }
+			}
+		}
+	}
+	DVE_ures_recalc_effect = yes
+	DVE_ures_apply_effect = yes
+
+	# months in a row under 15
+	if = {
+		limit = { check_variable = { global.DVE_ures_total < 15 } }
+		add_to_variable = { global.DVE_ures_low = 1 }
+	}
+	else = {
+		set_variable = { global.DVE_ures_low = 0 }
+	}
+
+	# endings
+	if = {
+		limit = {
+			check_variable = { global.DVE_ures_months > 23 }
+			check_variable = { global.DVE_ures_low > 5 }
+		}
+		DVE_ures_pacified_effect = yes
+	}
+	# Ukraine is free of Moscow without an uprising
+	else_if = {
+		limit = {
+			country_exists = UKR
+			UKR = { NOT = { is_subject_of = RUS } }
+		}
+		DVE_ures_close_effect = yes
+	}
+	else = {
+		DVE_ures_milestones_effect = yes
+		DVE_ures_region_events_effect = yes
+		DVE_ures_ai_russia_effect = yes
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			event_target:DVE_ures_sponsor_target = { DVE_ures_ai_sponsor_effect = yes }
+		}
+		DVE_ures_recalc_effect = yes
+		DVE_ures_views_effect = yes
+	}
+}
+
+# Events at 25, 50 and 75
+DVE_ures_milestones_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_ures_milestone_1 }
+			check_variable = { global.DVE_ures_total > 24.99 }
+			check_variable = { global.DVE_ures_months > 2 }
+		}
+		set_global_flag = DVE_ures_milestone_1
+		country_event = { id = dve_ures.6 days = 2 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.6 days = 2 } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_ures_milestone_2 }
+			check_variable = { global.DVE_ures_total > 49.99 }
+			check_variable = { global.DVE_ures_months > 2 }
+		}
+		set_global_flag = DVE_ures_milestone_2
+		country_event = { id = dve_ures.7 days = 2 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.7 days = 2 } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVE_ures_milestone_3 }
+			check_variable = { global.DVE_ures_total > 74.99 }
+			check_variable = { global.DVE_ures_months > 2 }
+		}
+		set_global_flag = DVE_ures_milestone_3
+		country_event = { id = dve_ures.8 days = 2 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.8 days = 2 } }
+		}
+	}
+}
+
+# 40% a month: one region event, each seen once. r = Russia, s = sponsor
+DVE_ures_region_events_effect = {
+	random = {
+		chance = 40
+		random_list = {
+			# Kyiv
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { global.DVE_ures_fired^1 = 0 } } }
+				set_variable = { global.DVE_ures_fired^1 = 1 }
+				country_event = { id = dve_ures.21 days = 5 }
+			}
+			# Galicia
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { global.DVE_ures_fired^2 = 0 } } }
+				set_variable = { global.DVE_ures_fired^2 = 1 }
+				country_event = { id = dve_ures.22 days = 5 }
+			}
+			# Volhynia-Podolia
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { check_variable = { global.DVE_ures_fired^3 = 0 } } check_variable = { global.DVE_ures_sponsor = 0 } } }
+				set_variable = { global.DVE_ures_fired^3 = 1 }
+				event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.23 days = 5 } }
+			}
+			# Centre
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { global.DVE_ures_fired^4 = 0 } } }
+				set_variable = { global.DVE_ures_fired^4 = 1 }
+				country_event = { id = dve_ures.24 days = 5 }
+			}
+			# North
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { check_variable = { global.DVE_ures_fired^5 = 0 } } check_variable = { global.DVE_ures_sponsor = 0 } } }
+				set_variable = { global.DVE_ures_fired^5 = 1 }
+				event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.25 days = 5 } }
+			}
+			# Kharkiv-Poltava
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { check_variable = { global.DVE_ures_fired^6 = 0 } } check_variable = { global.DVE_ures_sponsor = 0 } } }
+				set_variable = { global.DVE_ures_fired^6 = 1 }
+				event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.26 days = 5 } }
+			}
+			# Dnipro
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { check_variable = { global.DVE_ures_fired^7 = 0 } } check_variable = { global.DVE_ures_sponsor = 0 } } }
+				set_variable = { global.DVE_ures_fired^7 = 1 }
+				event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.27 days = 5 } }
+			}
+			# South
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { global.DVE_ures_fired^8 = 0 } } }
+				set_variable = { global.DVE_ures_fired^8 = 1 }
+				country_event = { id = dve_ures.28 days = 5 }
+			}
+			# Donbas
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { check_variable = { global.DVE_ures_fired^9 = 0 } } check_variable = { global.DVE_ures_sponsor = 0 } } }
+				set_variable = { global.DVE_ures_fired^9 = 1 }
+				event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.29 days = 5 } }
+			}
+			# Crimea
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { global.DVE_ures_fired^10 = 0 } } }
+				set_variable = { global.DVE_ures_fired^10 = 1 }
+				country_event = { id = dve_ures.30 days = 5 }
+			}
+			# Kyiv trial
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { global.DVE_ures_fired^11 = 0 } } }
+				set_variable = { global.DVE_ures_fired^11 = 1 }
+				country_event = { id = dve_ures.31 days = 5 }
+			}
+			# Dnipro strike
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { check_variable = { global.DVE_ures_fired^12 = 0 } } check_variable = { global.DVE_ures_sponsor = 0 } } }
+				set_variable = { global.DVE_ures_fired^12 = 1 }
+				event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.33 days = 5 } }
+			}
+		}
+	}
+}
+
+# ---- AI ----
+# Russia: 1 or 3 operations a month where the pressure is highest
+DVE_ures_ai_russia_effect = {
+	if = {
+		limit = { is_ai = yes }
+		for_loop_effect = {
+			start = 0
+			end = 3
+			value = n
+			set_temp_variable = { dve_ures_top = 0 }
+			for_loop_effect = {
+				start = 1
+				end = 11
+				value = r
+				if = {
+					limit = { check_variable = { global.DVE_ures_rop^r = 0 } }
+					set_temp_variable_to_random = {
+						var = dve_ures_score
+						min = 0.6
+						max = 1.4
+					}
+					multiply_temp_variable = { dve_ures_score = global.DVE_ures_val^r }
+					multiply_temp_variable = { dve_ures_score = global.DVE_ures_sw^r }
+					if = {
+						limit = { check_variable = { dve_ures_score > dve_ures_top } }
+						set_temp_variable = { dve_ures_top = dve_ures_score }
+						set_variable = { DVE_ures_sel = r }
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { dve_ures_top > 0 }
+					check_variable = { n < global.DVE_ures_line }
+				}
+				set_temp_variable_to_random = {
+					var = dve_ures_c
+					min = 0
+					max = 100
+				}
+				if = {
+					limit = {
+						check_variable = { dve_ures_c < 45 }
+						check_variable = { global.DVE_ures_rage^DVE_ures_sel = 0 }
+						DVE_ures_can_r1 = yes
+					}
+					DVE_ures_order_r1_effect = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { dve_ures_c < 70 }
+						check_variable = { global.DVE_ures_sponsor > 0 }
+						DVE_ures_can_r2 = yes
+					}
+					DVE_ures_order_r2_effect = yes
+				}
+				else_if = {
+					limit = { DVE_ures_can_r3 = yes }
+					DVE_ures_order_r3_effect = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { global.DVE_ures_rage^DVE_ures_sel = 0 }
+						DVE_ures_can_r1 = yes
+					}
+					DVE_ures_order_r1_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# Scope: sponsor. 3 operations a month where they weigh the most, uprising as soon as it can
+DVE_ures_ai_sponsor_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { global.DVE_ures_total > 74.99 }
+		}
+		RUS = { DVE_ures_uprising_effect = yes }
+	}
+	else_if = {
+		limit = { is_ai = yes }
+		for_loop_effect = {
+			start = 0
+			end = 3
+			value = n
+			set_temp_variable = { dve_ures_top = 0 }
+			for_loop_effect = {
+				start = 1
+				end = 11
+				value = r
+				if = {
+					limit = { check_variable = { global.DVE_ures_sop^r = 0 } }
+					set_temp_variable_to_random = {
+						var = dve_ures_score
+						min = 0.6
+						max = 1.4
+					}
+					set_temp_variable = { dve_ures_room = 95 }
+					subtract_from_temp_variable = { dve_ures_room = global.DVE_ures_val^r }
+					multiply_temp_variable = { dve_ures_score = dve_ures_room }
+					multiply_temp_variable = { dve_ures_score = global.DVE_ures_wt^r }
+					if = {
+						limit = { check_variable = { dve_ures_score > dve_ures_top } }
+						set_temp_variable = { dve_ures_top = dve_ures_score }
+						set_variable = { DVE_ures_sel = r }
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { dve_ures_top > 0 }
+					check_variable = { n < 3 }
+				}
+				set_temp_variable_to_random = {
+					var = dve_ures_c
+					min = 0
+					max = 100
+				}
+				if = {
+					limit = {
+						check_variable = { dve_ures_c > 85 }
+						DVE_ures_can_s4 = yes
+					}
+					DVE_ures_order_s4_effect = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { dve_ures_c < 60 }
+						DVE_ures_can_s2 = yes
+					}
+					DVE_ures_order_s2_effect = yes
+				}
+				else_if = {
+					limit = { DVE_ures_can_s1 = yes }
+					DVE_ures_order_s1_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# ---- sponsor comes and goes ----
+# Scope: the new sponsor, after global.DVE_ures_sponsor is set
+DVE_ures_adopted_effect = {
+	save_global_event_target_as = DVE_ures_sponsor_target
+	set_variable = { global.DVE_ures_proofs = 0 }
+	country_event = { id = dve_ures.5 hours = 6 }
+	DVE_ures_recalc_effect = yes
+	DVE_ures_views_effect = yes
+}
+
+DVE_ures_sponsor_lost_effect = {
+	set_variable = { global.DVE_ures_sponsor = 0 }
+	set_variable = { global.DVE_ures_proofs = 0 }
+	for_loop_effect = {
+		start = 1
+		end = 11
+		value = r
+		set_variable = { global.DVE_ures_sop^r = 0 }
+		set_variable = { global.DVE_ures_sday^r = 0 }
+	}
+	clear_global_event_target = DVE_ures_sponsor_target
+	DVE_ures_recalc_effect = yes
+	country_event = { id = dve_ures.12 days = 1 }
+}
+
+# ---- endings ----
+DVE_ures_uprising_effect = {
+	if = {
+		limit = {
+			has_global_flag = DVE_ures_active
+			NOT = { has_global_flag = DVE_ures_uprising }
+		}
+		set_global_flag = DVE_ures_uprising
+		# Kyiv breaks with Moscow
+		if = {
+			limit = {
+				country_exists = UKR
+				UKR = { is_subject_of = RUS }
+			}
+			set_autonomy = {
+				target = UKR
+				autonomy_state = autonomy_free
+			}
+			if = {
+				limit = { UKR = { is_subject_of = RUS } }
+				end_puppet = UKR
+			}
+		}
+		UKR = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+		}
+		# regions in revolt leave Russia
+		for_each_scope_loop = {
+			array = global.DVE_ures_states
+			add_core_of = UKR
+			if = {
+				limit = {
+					check_variable = { global.DVE_ures_band^DVE_ures_region = 3 }
+					is_owned_by = RUS
+				}
+				UKR = { transfer_state = PREV }
+			}
+		}
+		UKR = {
+			if = {
+				limit = { owns_state = 202 }
+				set_capital = { state = 202 }
+			}
+			DVE_ures_sponsor_government_effect = yes
+			set_stability = 0.60
+			set_war_support = 0.85
+			add_manpower = 60000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = UKR }
+			if = {
+				limit = { NOT = { has_template = "Povstanska bryhada" } }
+				division_template = {
+					name = "Povstanska bryhada"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+				}
+			}
+		}
+		# two brigades in every region in revolt, three where the cells were armed twice
+		for_loop_effect = {
+			start = 1
+			end = 11
+			value = r
+			if = {
+				limit = { check_variable = { global.DVE_ures_band^r = 3 } }
+				random_scope_in_array = {
+					array = global.DVE_ures_states
+					limit = {
+						check_variable = { DVE_ures_region = r }
+						is_owned_by = UKR
+					}
+					create_unit = {
+						division = "name = \"Povstanska bryhada\" division_template = \"Povstanska bryhada\" start_experience_factor = 0.30 start_equipment_factor = 0.80"
+						owner = UKR
+						count = 2
+						allow_spawning_on_enemy_provs = yes
+					}
+					if = {
+						limit = { check_variable = { global.DVE_ures_arm^DVE_ures_region > 1 } }
+						create_unit = {
+							division = "name = \"Povstanska bryhada\" division_template = \"Povstanska bryhada\" start_experience_factor = 0.30 start_equipment_factor = 0.80"
+							owner = UKR
+							count = 1
+							allow_spawning_on_enemy_provs = yes
+						}
+					}
+				}
+			}
+		}
+		UKR = { declare_war_on = { target = RUS type = take_core_state } }
+		country_event = { id = dve_ures.13 hours = 6 }
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			event_target:DVE_ures_sponsor_target = { country_event = { id = dve_ures.14 hours = 12 } }
+		}
+		# super event for the players, world news if nobody sponsors the uprising
+		if = {
+			limit = { check_variable = { global.DVE_ures_sponsor > 0 } }
+			DVE_ures_sponsor_uprising_superevent_effect = yes
+		}
+		else = { news_event = { id = dve_ures.16 hours = 18 } }
+		DVE_ures_close_effect = yes
+	}
+}
+
+DVE_ures_pacified_effect = {
+	set_global_flag = DVE_ures_pacified
+	add_stability = 0.05
+	add_political_power = 150
+	country_event = { id = dve_ures.15 hours = 6 }
+	news_event = { id = dve_ures.16 hours = 18 }
+	DVE_ures_close_effect = yes
+}
+
+# Removes every modifier and closes the windows
+DVE_ures_close_effect = {
+	clr_global_flag = DVE_ures_active
+	set_global_flag = DVE_ures_closed
+	for_each_scope_loop = {
+		array = global.DVE_ures_states
+		DVE_ures_clear_state_effect = yes
+	}
+	DVE_ures_clear_spirit_effect = yes
+	every_country = {
+		limit = { has_country_flag = DVE_ures_open }
+		clr_country_flag = DVE_ures_open
+	}
+}
+
+# ---- what the window shows ----
+# Any scope: refreshes every human player that sees the menu
+DVE_ures_views_effect = {
+	every_country = {
+		limit = {
+			is_ai = no
+			DVE_ures_sees_menu = yes
+		}
+		DVE_ures_view_effect = yes
+	}
+}
+
+# Scope: the player. Copies the global numbers into its own variables (the window reads only these).
+# DVE_ures_side: 1 Russia, 2 sponsor or observer, 3 Ukraine. Labels: 1 exact number, 2 calm, 3 tension, 4 revolt
+DVE_ures_view_effect = {
+	set_variable = { DVE_ures_side = 2 }
+	if = {
+		limit = { tag = RUS }
+		set_variable = { DVE_ures_side = 1 }
+	}
+	if = {
+		limit = { tag = UKR }
+		set_variable = { DVE_ures_side = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { DVE_ures_sel > 0 } }
+		}
+		set_variable = { DVE_ures_sel = 1 }
+	}
+	for_loop_effect = {
+		start = 1
+		end = 11
+		value = r
+		set_variable = { DVE_ures_fr^r = global.DVE_ures_band^r }
+		set_variable = { DVE_ures_lab^r = global.DVE_ures_band^r }
+		add_to_variable = { DVE_ures_lab^r = 1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { DVE_ures_side = 2 }
+					AND = {
+						check_variable = { DVE_ures_side = 1 }
+						check_variable = { global.DVE_ures_fsb^r > 0 }
+					}
+				}
+			}
+			set_variable = { DVE_ures_lab^r = 1 }
+		}
+	}
+	set_variable = { DVE_ures_v_1 = global.DVE_ures_val^1 }
+	set_variable = { DVE_ures_l_1 = DVE_ures_lab^1 }
+	set_variable = { DVE_ures_v_2 = global.DVE_ures_val^2 }
+	set_variable = { DVE_ures_l_2 = DVE_ures_lab^2 }
+	set_variable = { DVE_ures_v_3 = global.DVE_ures_val^3 }
+	set_variable = { DVE_ures_l_3 = DVE_ures_lab^3 }
+	set_variable = { DVE_ures_v_4 = global.DVE_ures_val^4 }
+	set_variable = { DVE_ures_l_4 = DVE_ures_lab^4 }
+	set_variable = { DVE_ures_v_5 = global.DVE_ures_val^5 }
+	set_variable = { DVE_ures_l_5 = DVE_ures_lab^5 }
+	set_variable = { DVE_ures_v_6 = global.DVE_ures_val^6 }
+	set_variable = { DVE_ures_l_6 = DVE_ures_lab^6 }
+	set_variable = { DVE_ures_v_7 = global.DVE_ures_val^7 }
+	set_variable = { DVE_ures_l_7 = DVE_ures_lab^7 }
+	set_variable = { DVE_ures_v_8 = global.DVE_ures_val^8 }
+	set_variable = { DVE_ures_l_8 = DVE_ures_lab^8 }
+	set_variable = { DVE_ures_v_9 = global.DVE_ures_val^9 }
+	set_variable = { DVE_ures_l_9 = DVE_ures_lab^9 }
+	set_variable = { DVE_ures_v_10 = global.DVE_ures_val^10 }
+	set_variable = { DVE_ures_l_10 = DVE_ures_lab^10 }
+	set_variable = { DVE_ures_t = global.DVE_ures_total }
+	set_variable = { DVE_ures_tband = 1 }
+	if = {
+		limit = { check_variable = { DVE_ures_t > 59.99 } }
+		set_variable = { DVE_ures_tband = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { DVE_ures_t > 29.99 } }
+		set_variable = { DVE_ures_tband = 2 }
+	}
+	# bar: 50 cells of 2 points. Only the sponsor sees how full it is, the others see the lit band
+	for_loop_effect = {
+		start = 0
+		end = 50
+		value = c
+		set_temp_variable = { dve_ures_cb = 1 }
+		if = {
+			limit = { check_variable = { c > 14 } }
+			set_temp_variable = { dve_ures_cb = 2 }
+		}
+		if = {
+			limit = { check_variable = { c > 29 } }
+			set_temp_variable = { dve_ures_cb = 3 }
+		}
+		set_temp_variable = { dve_ures_cp = c }
+		multiply_temp_variable = { dve_ures_cp = 2 }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { DVE_ures_side = 2 }
+						check_variable = { dve_ures_cp < DVE_ures_t }
+					}
+					AND = {
+						NOT = { check_variable = { DVE_ures_side = 2 } }
+						check_variable = { dve_ures_cb = DVE_ures_tband }
+					}
+				}
+			}
+			set_variable = { DVE_ures_cell^c = dve_ures_cb }
+		}
+		else = {
+			set_variable = { DVE_ures_cell^c = 4 }
+		}
+	}
+	# selected region
+	set_variable = { DVE_ures_c_val = global.DVE_ures_val^DVE_ures_sel }
+	set_variable = { DVE_ures_c_fsb = global.DVE_ures_fsb^DVE_ures_sel }
+	set_variable = { DVE_ures_c_amn = global.DVE_ures_amn^DVE_ures_sel }
+	set_variable = { DVE_ures_c_rage = global.DVE_ures_rage^DVE_ures_sel }
+	set_variable = { DVE_ures_c_gr = global.DVE_ures_gr^DVE_ures_sel }
+	set_variable = { DVE_ures_c_pup = global.DVE_ures_pup^DVE_ures_sel }
+	set_variable = { DVE_ures_c_sop = global.DVE_ures_sop^DVE_ures_sel }
+	set_variable = { DVE_ures_c_sday = global.DVE_ures_sday^DVE_ures_sel }
+	set_variable = { DVE_ures_c_rop = global.DVE_ures_rop^DVE_ures_sel }
+	set_variable = { DVE_ures_c_rday = global.DVE_ures_rday^DVE_ures_sel }
+	set_variable = { DVE_ures_c_uop = global.DVE_ures_uop^DVE_ures_sel }
+	set_variable = { DVE_ures_c_uday = global.DVE_ures_uday^DVE_ures_sel }
+	set_variable = { DVE_ures_c_lab = DVE_ures_lab^DVE_ures_sel }
+	# running operations of this side, five rows
+	set_temp_variable = { dve_ures_k = 0 }
+	for_loop_effect = {
+		start = 1
+		end = 6
+		value = k
+		set_variable = { DVE_ures_rowr^k = 0 }
+		set_variable = { DVE_ures_rowo^k = 0 }
+		set_variable = { DVE_ures_rowd^k = 0 }
+	}
+	for_loop_effect = {
+		start = 1
+		end = 11
+		value = r
+		set_temp_variable = { dve_ures_o = global.DVE_ures_rop^r }
+		set_temp_variable = { dve_ures_d = global.DVE_ures_rday^r }
+		if = {
+			limit = { check_variable = { DVE_ures_side = 2 } }
+			set_temp_variable = { dve_ures_o = global.DVE_ures_sop^r }
+			set_temp_variable = { dve_ures_d = global.DVE_ures_sday^r }
+			# operation numbers: Russia 1-3, sponsor 11-14, Ukraine 21-24
+			if = {
+				limit = { check_variable = { dve_ures_o > 0 } }
+				add_to_temp_variable = { dve_ures_o = 10 }
+			}
+		}
+		if = {
+			limit = { check_variable = { DVE_ures_side = 3 } }
+			set_temp_variable = { dve_ures_o = global.DVE_ures_uop^r }
+			set_temp_variable = { dve_ures_d = global.DVE_ures_uday^r }
+			if = {
+				limit = { check_variable = { dve_ures_o > 0 } }
+				add_to_temp_variable = { dve_ures_o = 20 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { dve_ures_o > 0 }
+				check_variable = { dve_ures_k < 5 }
+			}
+			add_to_temp_variable = { dve_ures_k = 1 }
+			set_variable = { DVE_ures_rowr^dve_ures_k = r }
+			set_variable = { DVE_ures_rowo^dve_ures_k = dve_ures_o }
+			set_variable = { DVE_ures_rowd^dve_ures_k = dve_ures_d }
+		}
+	}
+	set_variable = { DVE_ures_rows = dve_ures_k }
+	set_variable = { DVE_ures_r1r = DVE_ures_rowr^1 }
+	set_variable = { DVE_ures_r1o = DVE_ures_rowo^1 }
+	set_variable = { DVE_ures_r1d = DVE_ures_rowd^1 }
+	set_variable = { DVE_ures_r2r = DVE_ures_rowr^2 }
+	set_variable = { DVE_ures_r2o = DVE_ures_rowo^2 }
+	set_variable = { DVE_ures_r2d = DVE_ures_rowd^2 }
+	set_variable = { DVE_ures_r3r = DVE_ures_rowr^3 }
+	set_variable = { DVE_ures_r3o = DVE_ures_rowo^3 }
+	set_variable = { DVE_ures_r3d = DVE_ures_rowd^3 }
+	set_variable = { DVE_ures_r4r = DVE_ures_rowr^4 }
+	set_variable = { DVE_ures_r4o = DVE_ures_rowo^4 }
+	set_variable = { DVE_ures_r4d = DVE_ures_rowd^4 }
+	set_variable = { DVE_ures_r5r = DVE_ures_rowr^5 }
+	set_variable = { DVE_ures_r5o = DVE_ures_rowo^5 }
+	set_variable = { DVE_ures_r5d = DVE_ures_rowd^5 }
+}

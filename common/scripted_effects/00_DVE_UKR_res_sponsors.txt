@@ -1,0 +1,112 @@
+# DvE - Ukrainian resistance: everything that depends on the sponsor.
+# Numbers and triggers: common/scripted_triggers/00_DVE_UKR_res_sponsors.txt
+
+# INT: focus "Create a Leninist Network in Ukraine"
+DVE_ures_INT_network_effect = {
+	if = {
+		limit = {
+			has_global_flag = DVE_ures_active
+			NOT = { has_global_flag = DVE_ures_INT_network }
+		}
+		set_global_flag = DVE_ures_INT_network
+		add_to_variable = { global.DVE_ures_val^1 = 3 }
+		add_to_variable = { global.DVE_ures_val^6 = 3 }
+		add_to_variable = { global.DVE_ures_val^7 = 3 }
+		DVE_ures_recalc_effect = yes
+		country_event = { id = dve_ures.3 hours = 6 }
+	}
+}
+
+# INT: focus "Support a Red Ukrainian Resistance"
+DVE_ures_INT_adopt_effect = {
+	if = {
+		limit = {
+			has_global_flag = DVE_ures_active
+			check_variable = { global.DVE_ures_sponsor = 0 }
+		}
+		set_variable = { global.DVE_ures_sponsor = 1 }
+		DVE_ures_adopted_effect = yes
+	}
+}
+
+# Mechanic start: sponsors whose focuses are already done step in at once
+DVE_ures_early_sponsor_effect = {
+	if = {
+		limit = { country_exists = INT }
+		INT = {
+			if = {
+				limit = { has_country_flag = INT_for_leninist_network_ukraine_done }
+				DVE_ures_INT_network_effect = yes
+			}
+			if = {
+				limit = { has_country_flag = INT_for_red_ukrainian_resistance_done }
+				DVE_ures_INT_adopt_effect = yes
+			}
+		}
+	}
+}
+
+# Scope UKR: government after the uprising
+DVE_ures_sponsor_government_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 1 } }
+		create_country_leader = { name = "All-Ukrainian Revolutionary Council" desc = "POLITICS_LEADER_DESC" picture = "gfx/leaders/INT/portrait_large_workers_council.dds" expire = "2100.1.1" ideology = leninist_internationalism }
+		set_politics = {
+			ruling_party = vanguard_socialism
+			elections_allowed = no
+		}
+		add_popularity = { ideology = vanguard_socialism popularity = 0.50 }
+		set_cosmetic_tag = UKR_RED # colour in common/countries/cosmetic.txt
+	}
+}
+
+# Super events of the uprising and of the sponsor joining the war (common/scripted_effects/DVE_superevent_effects.txt)
+DVE_ures_sponsor_uprising_superevent_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 1 } }
+		DVE_superevent_UKR_INT_uprising_effect = yes
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 2 } }
+		DVE_superevent_UKR_EUR_uprising_effect = yes
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 3 } }
+		DVE_superevent_UKR_GLO_uprising_effect = yes
+	}
+}
+
+DVE_ures_sponsor_war_superevent_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 1 } }
+		DVE_superevent_UKR_INT_intervention_effect = yes
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 2 } }
+		DVE_superevent_UKR_EUR_intervention_effect = yes
+	}
+	else_if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 3 } }
+		DVE_superevent_UKR_GLO_intervention_effect = yes
+	}
+}
+
+# Scope UKR: the sponsor joins the war
+DVE_ures_sponsor_war_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 1 } }
+		DVE_intl_back_faction_effect = yes
+	}
+	DVE_ures_sponsor_war_superevent_effect = yes
+}
+
+# Scope UKR: the sponsor only sends weapons and volunteers
+DVE_ures_sponsor_aid_effect = {
+	if = {
+		limit = { check_variable = { global.DVE_ures_sponsor = 1 } }
+		DVE_intl_subject_join_effect = yes
+		DVE_intl_support_divisions_effect = yes
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = event_target:DVE_ures_sponsor_target }
+	add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = event_target:DVE_ures_sponsor_target }
+}

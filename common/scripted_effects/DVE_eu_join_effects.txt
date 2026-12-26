@@ -1,0 +1,79 @@
+# DvE - European states outside the Union: candidacy, seats and weight.
+
+# Country scope: becomes a candidate. How far it starts depends on how close it already is.
+DVE_eu_request_candidacy_effect = {
+	set_country_flag = DVE_eu_candidate
+	add_ideas = DVE_eu_candidate_spirit
+
+	if = { limit = { tag = ENG } set_variable = { DVE_eu_integration = 80 } }
+	else_if = { limit = { tag = NOR } set_variable = { DVE_eu_integration = 85 } }
+	else_if = { limit = { tag = ICE } set_variable = { DVE_eu_integration = 80 } }
+	else_if = { limit = { tag = SWI } set_variable = { DVE_eu_integration = 75 } }
+	else_if = { limit = { OR = { tag = AND tag = MNC } } set_variable = { DVE_eu_integration = 65 } }
+	else_if = { limit = { tag = ARM } set_variable = { DVE_eu_integration = 35 } }
+	else = { set_variable = { DVE_eu_integration = 40 } }
+
+	DVE_eu_default_weight_effect = yes
+}
+
+# Country scope: seats in the Parliament and weight in the Council, if not set yet
+# (weight is about ten per million people).
+DVE_eu_default_weight_effect = {
+	if = {
+		limit = { check_variable = { DVE_eu_council_weight < 1 } }
+		if = { limit = { tag = ENG } set_variable = { DVE_eu_ep_seats = 73 } set_variable = { DVE_eu_council_weight = 680 } }
+		else_if = { limit = { tag = NOR } set_variable = { DVE_eu_ep_seats = 15 } set_variable = { DVE_eu_council_weight = 55 } }
+		else_if = { limit = { tag = ICE } set_variable = { DVE_eu_ep_seats = 6 } set_variable = { DVE_eu_council_weight = 4 } }
+		else_if = { limit = { tag = SWI } set_variable = { DVE_eu_ep_seats = 18 } set_variable = { DVE_eu_council_weight = 89 } }
+		else_if = { limit = { OR = { tag = AND tag = MNC } } set_variable = { DVE_eu_ep_seats = 6 } set_variable = { DVE_eu_council_weight = 1 } }
+		else_if = { limit = { tag = ARM } set_variable = { DVE_eu_ep_seats = 9 } set_variable = { DVE_eu_council_weight = 30 } }
+		else_if = { limit = { tag = TUR } set_variable = { DVE_eu_ep_seats = 96 } set_variable = { DVE_eu_council_weight = 850 } }
+		else_if = { limit = { tag = UKR } set_variable = { DVE_eu_ep_seats = 52 } set_variable = { DVE_eu_council_weight = 380 } }
+		else_if = { limit = { tag = SER } set_variable = { DVE_eu_ep_seats = 15 } set_variable = { DVE_eu_council_weight = 66 } }
+		else_if = { limit = { tag = GEO } set_variable = { DVE_eu_ep_seats = 9 } set_variable = { DVE_eu_council_weight = 37 } }
+		else_if = { limit = { tag = ALB } set_variable = { DVE_eu_ep_seats = 8 } set_variable = { DVE_eu_council_weight = 28 } }
+		else_if = { limit = { tag = BOS } set_variable = { DVE_eu_ep_seats = 9 } set_variable = { DVE_eu_council_weight = 32 } }
+		else_if = { limit = { tag = MOL } set_variable = { DVE_eu_ep_seats = 8 } set_variable = { DVE_eu_council_weight = 30 } }
+		else_if = { limit = { tag = MAC } set_variable = { DVE_eu_ep_seats = 7 } set_variable = { DVE_eu_council_weight = 20 } }
+		else_if = { limit = { tag = KOS } set_variable = { DVE_eu_ep_seats = 7 } set_variable = { DVE_eu_council_weight = 17 } }
+		else_if = { limit = { tag = MNT } set_variable = { DVE_eu_ep_seats = 6 } set_variable = { DVE_eu_council_weight = 6 } }
+		else_if = { limit = { OR = { tag = LIE tag = SMA tag = PAP } } set_variable = { DVE_eu_ep_seats = 6 } set_variable = { DVE_eu_council_weight = 1 } }
+		else = { set_variable = { DVE_eu_ep_seats = 15 } set_variable = { DVE_eu_council_weight = 60 } }
+	}
+}
+
+# Keeps the Parliament at 705: with more members every group shrinks in proportion.
+DVE_eu_scale_seats_effect = {
+	set_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_1 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_2 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_3 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_4 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_5 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_6 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_7 }
+	add_to_variable = { global.eu_raw_total = global.DVE_eu_ep_group_seats_8 }
+	if = {
+		limit = { check_variable = { global.eu_raw_total > 705 } }
+		multiply_variable = { global.DVE_eu_ep_group_seats_1 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_1 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_1
+		multiply_variable = { global.DVE_eu_ep_group_seats_2 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_2 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_2
+		multiply_variable = { global.DVE_eu_ep_group_seats_3 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_3 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_3
+		multiply_variable = { global.DVE_eu_ep_group_seats_4 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_4 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_4
+		multiply_variable = { global.DVE_eu_ep_group_seats_5 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_5 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_5
+		multiply_variable = { global.DVE_eu_ep_group_seats_6 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_6 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_6
+		multiply_variable = { global.DVE_eu_ep_group_seats_7 = 705 }
+		divide_variable = { global.DVE_eu_ep_group_seats_7 = global.eu_raw_total }
+		round_variable = global.DVE_eu_ep_group_seats_7
+	}
+}

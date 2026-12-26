@@ -1,0 +1,146 @@
+# British Army order of battle, 1.1.2025 (loaded by history/countries/ENG - Britain.txt).
+# Two divisions, air assault and commando brigades, and the specialist brigades.
+
+division_template = {
+	name = "Armoured Brigade Combat Team"
+	regiments = {
+		modern_armor = { x = 0 y = 0 }  modern_armor = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }  mechanized = { x = 1 y = 1 }  mechanized = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  signal_company = { x = 0 y = 2 }  logistics_company = { x = 0 y = 3 }  maintenance_company = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "Light Brigade Combat Team"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }  motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }  armored_car = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Air Assault Brigade"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }  paratrooper = { x = 0 y = 1 }  paratrooper = { x = 0 y = 2 }  paratrooper = { x = 0 y = 3 }
+		mot_artillery_brigade = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  field_hospital = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Commando Brigade"
+	regiments = {
+		marine = { x = 0 y = 0 }  marine = { x = 0 y = 1 }  marine = { x = 0 y = 2 }  marine = { x = 0 y = 3 }
+		mot_artillery_brigade = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  recon = { x = 0 y = 1 }  logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Security Force Assistance Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }  signal_company = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Army Aviation Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }
+		armored_car = { x = 1 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }  signal_company = { x = 0 y = 1 }  maintenance_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Military Police Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Signal Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }
+	}
+	support = {
+		signal_company = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Engineer Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Deep Recce Strike Brigade"
+	regiments = {
+		armored_car = { x = 0 y = 0 }  armored_car = { x = 0 y = 1 }
+		mot_artillery_brigade = { x = 1 y = 0 }  mot_artillery_brigade = { x = 1 y = 1 }
+		rocket_artillery_brigade = { x = 2 y = 0 }  rocket_artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }  signal_company = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Sustainment Brigade"
+	regiments = {
+		motorized = { x = 0 y = 0 }  motorized = { x = 0 y = 1 }
+	}
+	support = {
+		logistics_company = { x = 0 y = 0 }  maintenance_company = { x = 0 y = 1 }  field_hospital = { x = 0 y = 2 }
+	}
+}
+
+units = {
+
+	# 3rd (UK) Division: heavy armoured force
+	division = { name = "12th Armoured Brigade Combat Team" location = 3369 division_template = "Armoured Brigade Combat Team" start_experience_factor = 0.60 start_equipment_factor = 0.90 }   # Bulford
+	division = { name = "20th Armoured Brigade Combat Team" location = 6221 division_template = "Armoured Brigade Combat Team" start_experience_factor = 0.60 start_equipment_factor = 0.90 }   # Bulford
+	division = { name = "101 Operational Sustainment Brigade" location = 3501 division_template = "Sustainment Brigade" start_experience_factor = 0.45 start_equipment_factor = 0.85 }   # Aldershot
+
+	# 1st (UK) Division: light and expeditionary force
+	division = { name = "4th Light Brigade Combat Team" location = 9379 division_template = "Light Brigade Combat Team" start_experience_factor = 0.55 start_equipment_factor = 0.88 }   # Catterick
+	division = { name = "7th Light Mechanised Brigade Combat Team" location = 6237 division_template = "Light Brigade Combat Team" start_experience_factor = 0.55 start_equipment_factor = 0.88 }   # Cottesmore
+	division = { name = "102 Operational Sustainment Brigade" location = 9250 division_template = "Sustainment Brigade" start_experience_factor = 0.45 start_equipment_factor = 0.85 }   # Grantham
+
+	# High readiness and security assistance
+	division = { name = "16 Air Assault Brigade" location = 322 division_template = "Air Assault Brigade" start_experience_factor = 0.75 start_equipment_factor = 0.95 }   # Colchester
+	division = { name = "11th Security Force Assistance Brigade" location = 9458 division_template = "Security Force Assistance Brigade" start_experience_factor = 0.55 start_equipment_factor = 0.85 }   # Aldershot
+	division = { name = "3 Commando Brigade" location = 540 division_template = "Commando Brigade" start_experience_factor = 0.75 start_equipment_factor = 0.95 }   # Royal Marines, Plymouth
+
+	# Specialist brigades
+	division = { name = "1st Aviation Brigade" location = 507 division_template = "Army Aviation Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.88 }   # Middle Wallop
+	division = { name = "1st Military Police Brigade" location = 6489 division_template = "Military Police Brigade" start_experience_factor = 0.50 start_equipment_factor = 0.85 }   # Andover
+	division = { name = "1st Signal Brigade" location = 9297 division_template = "Signal Brigade" start_experience_factor = 0.50 start_equipment_factor = 0.85 }   # Stafford
+	division = { name = "8th Engineer Brigade" location = 11446 division_template = "Engineer Brigade" start_experience_factor = 0.55 start_equipment_factor = 0.85 }   # Minley
+	division = { name = "9th Deep Recce Strike Brigade" location = 6351 division_template = "Deep Recce Strike Brigade" start_experience_factor = 0.60 start_equipment_factor = 0.90 }   # Larkhill
+	division = { name = "104 Theatre Sustainment Brigade" location = 6378 division_template = "Sustainment Brigade" start_experience_factor = 0.45 start_equipment_factor = 0.85 }   # South Cerney
+}

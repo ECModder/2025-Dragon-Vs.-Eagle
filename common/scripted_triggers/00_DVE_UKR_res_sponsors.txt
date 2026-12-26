@@ -1,0 +1,45 @@
+# DvE - Ukrainian resistance: who can sponsor it. global.DVE_ures_sponsor: 0 = nobody, 1 = INT.
+# Reserved: 2 = Europeanists, 3 = Globalists (their super events are ready).
+# New sponsor: give it its number, add its tag to the triggers below and a block to
+# every effect of common/scripted_effects/00_DVE_UKR_res_sponsors.txt.
+
+# Countries that can ever see the window
+DVE_ures_side_tag = {
+	OR = {
+		original_tag = RUS
+		original_tag = UKR
+		original_tag = INT
+	}
+}
+
+# This country sponsors the resistance now
+DVE_ures_is_sponsor = {
+	OR = {
+		AND = {
+			tag = INT
+			check_variable = { global.DVE_ures_sponsor = 1 }
+		}
+	}
+}
+
+# This country may look at the map before it becomes the sponsor
+DVE_ures_is_observer = {
+	check_variable = { global.DVE_ures_sponsor = 0 }
+	OR = {
+		AND = {
+			tag = INT
+			has_country_flag = INT_for_leninist_network_ukraine_done
+		}
+	}
+}
+
+# The current sponsor still exists and fights on
+DVE_ures_sponsor_alive = {
+	OR = {
+		AND = {
+			check_variable = { global.DVE_ures_sponsor = 1 }
+			country_exists = INT
+			INT = { has_capitulated = no }
+		}
+	}
+}

@@ -8,8 +8,8 @@
 #            around it (Paris Banlieue, 1212) and Paris is left
 #            surrounded.
 #     Day 7: FRS collapses (BRY takes Brittany, FAC takes the
-#            other 9 states), FSR and ANF carve territory out of
-#            FRA, and GER occupies Alsace-Lorraine.
+#            other 9 states), ANF carves territory out of FRA,
+#            and GER occupies Alsace-Lorraine.
 #
 #   VAF and CTL are NOT part of this territorial mechanic (no
 #   state ever assigned to them) - their history/country files
@@ -19,8 +19,8 @@
 #   overlaps across both waves:
 #     Day 1  FRS 10  CMU 4  COR 1  FRA 21 (incl. 7 overseas)
 #     Day 7  MOF 1(from FRA)  BRY 1(from FRS)  FAC 9(from FRS)
-#            FSR 2(from FRA)  ANF 3(from FRA)  GER 1(from FRA)
-#            FRS 0 (dissolved)  FRA 14 (7 metropolitan + 7 overseas)
+#            ANF 3(from FRA)  GER 1(from FRA)
+#            FRS 0 (dissolved)  FRA 16 (9 metropolitan + 7 overseas)
 # ============================================================
 
 
@@ -111,26 +111,6 @@ FRA_cw_spawn_MOF_effect = {
 		MOF = {
 			DVE_cw_new_faction_setup_effect = yes
 			if = { limit = { owns_state = 30 } set_capital = { state = 30 } }
-		}
-	}
-}
-
-FRA_cw_spawn_FSR_effect = {
-	every_owned_state = {
-		limit = {
-			OR = {
-				state = 29   # Pas-de-Calais
-				state = 785  # Picardy
-			}
-		}
-		add_core_of = FSR
-		FSR = { transfer_state = PREV }
-	}
-	if = {
-		limit = { country_exists = FSR }
-		FSR = {
-			DVE_cw_new_faction_setup_effect = yes
-			if = { limit = { owns_state = 29 } set_capital = { state = 29 } }
 		}
 	}
 }
@@ -254,6 +234,10 @@ FRA_civil_war_effect = {
 	set_country_flag = FRA_civil_war
 	set_country_flag = DVE_civil_war_active
 
+	# Europe is out of NATO before the war starts
+	DVE_nato_force_all_effect = yes
+	DVE_edu_leave_effect = yes
+
 	if = {
 		limit = { is_in_faction = yes }
 		leave_faction = yes
@@ -262,13 +246,17 @@ FRA_civil_war_effect = {
 	add_stability = -0.35
 	add_war_support = 0.10
 
-	# Mélenchon is already the elected president in 2027.
+	# Parliament takes power, led by the centrists
 	set_politics = {
-		ruling_party = liberal
+		ruling_party = centrist
 		elections_allowed = no
 	}
-	create_country_leader = { name = "Jean-Luc Mélenchon" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_Jean_Luc_Mélenchon.dds" expire = "2035.1.1" ideology = left_populism }
-	add_popularity = { ideology = liberal popularity = 0.20 }
+	create_country_leader = { name = "French Parliament" desc = "POLITICS_LEADER_DESC" picture = "portrait_large_french_parliament.dds" expire = "2100.1.1" ideology = centrist_populism }
+	# retire whoever stands ahead of the Parliament in the centrist party
+	if = { limit = { NOT = { has_country_leader = { name = "French Parliament" ruling_only = yes } } } retire_country_leader = yes }
+	if = { limit = { NOT = { has_country_leader = { name = "French Parliament" ruling_only = yes } } } retire_country_leader = yes }
+	if = { limit = { NOT = { has_country_leader = { name = "French Parliament" ruling_only = yes } } } retire_country_leader = yes }
+	add_popularity = { ideology = centrist popularity = 0.20 }
 
 	FRA_cw_spawn_FRS_effect = yes
 	FRA_cw_spawn_CMU_effect = yes
@@ -285,7 +273,7 @@ FRA_civil_war_effect = {
 	}
 	FRA_cw_total_war_effect = yes
 
-	# Second wave in 7 days: FRS collapses, FSR/ANF/GER carve up the rest.
+	# Second wave in 7 days: FRS collapses, ANF and GER carve up the rest.
 	country_event = { id = dve_fracw.1 days = 7 }
 
 	# A human player picks the faction to play (dve_fracw.2).
@@ -302,7 +290,6 @@ FRA_civil_war_effect = {
 FRA_civil_war_second_wave_effect = {
 
 	FRA_cw_spawn_MOF_effect = yes
-	FRA_cw_spawn_FSR_effect = yes
 	FRA_cw_spawn_ANF_effect = yes
 	FRA_cw_spawn_GER_occupation_effect = yes
 	FRA_cw_spawn_BRY_effect = yes
@@ -311,7 +298,6 @@ FRA_civil_war_second_wave_effect = {
 	FRA_civil_war_second_wave_army_effect = yes
 
 	if = { limit = { country_exists = MOF } declare_war_on = { target = MOF type = annex_everything } }
-	if = { limit = { country_exists = FSR } declare_war_on = { target = FSR type = annex_everything } }
 	if = { limit = { country_exists = ANF } declare_war_on = { target = ANF type = annex_everything } }
 	if = { limit = { country_exists = BRY } declare_war_on = { target = BRY type = annex_everything } }
 	if = { limit = { country_exists = FAC } declare_war_on = { target = FAC type = annex_everything } }
@@ -437,32 +423,6 @@ FRA_civil_war_second_wave_army_effect = {
 	}
 
 	if = {
-		limit = { country_exists = FSR }
-		FSR = {
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_template = "Milice Socialiste" } }
-					division_template = {
-						name = "Milice Socialiste"
-						regiments = {
-							infantry = { x = 0 y = 0 }  infantry = { x = 0 y = 1 }  infantry = { x = 0 y = 2 }
-						}
-						support = { engineer = { x = 0 y = 0 } }
-					}
-				}
-			}
-			capital_scope = {
-				create_unit = {
-					division = "name = \"Milice Socialiste\" division_template = \"Milice Socialiste\" start_experience_factor = 0.25 start_equipment_factor = 0.70"
-					owner = FSR
-					count = 12
-					allow_spawning_on_enemy_provs = yes
-				}
-			}
-		}
-	}
-
-	if = {
 		limit = { country_exists = ANF }
 		ANF = {
 			hidden_effect = {
@@ -556,14 +516,14 @@ FRA_civil_war_reset_effect = {
 	if = { limit = { country_exists = BRY } BRY = { every_owned_state = { ROOT = { transfer_state = PREV } } } }
 	if = { limit = { country_exists = FAC } FAC = { every_owned_state = { ROOT = { transfer_state = PREV } } } }
 
-	# FSR and ANF get their new (day-7) territory back; GER's
+	# ANF's day-7 territory comes back; GER's
 	# occupation of Alsace-Lorraine is undone the same way.
 	every_country = {
-		limit = { OR = { tag = FSR tag = ANF tag = GER } }
+		limit = { OR = { tag = ANF tag = GER } }
 		every_owned_state = {
 			limit = {
 				OR = {
-					state = 29 state = 785 state = 806 state = 31 state = 1071 state = 28
+					state = 806 state = 31 state = 1071 state = 28
 				}
 			}
 			ROOT = { transfer_state = PREV }
@@ -577,7 +537,6 @@ FRA_civil_war_reset_effect = {
 		remove_core_of = MOF
 		remove_core_of = BRY
 		remove_core_of = FAC
-		remove_core_of = FSR
 		remove_core_of = ANF
 	}
 

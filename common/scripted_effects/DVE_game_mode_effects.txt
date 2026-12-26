@@ -1,0 +1,24 @@
+# Game mode choice. Both effects work only while no mode has been chosen.
+
+DVE_choose_performance_mode_effect = {
+	if = {
+		limit = { has_global_flag = DVE_mode_pending }
+		clr_global_flag = DVE_mode_pending
+		set_global_flag = DVE_mode_performance
+		log = "DVE game mode: performance"
+	}
+}
+
+DVE_choose_immersion_mode_effect = {
+	if = {
+		limit = { has_global_flag = DVE_mode_pending }
+		clr_global_flag = DVE_mode_pending
+		set_global_flag = DVE_mode_immersion
+		log = "DVE game mode: immersion"
+		# Load the North Korea content right away
+		if = {
+			limit = { country_exists = NKO }
+			NKO = { DVE_NKO_init_effect = yes }
+		}
+	}
+}

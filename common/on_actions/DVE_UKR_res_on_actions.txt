@@ -1,0 +1,35 @@
+# DvE - Ukrainian resistance: clock. Runs in the RUS scope, only while the mechanic is active.
+on_actions = {
+
+	# Red Ukraine loses its colour and name with its government
+	on_ruling_party_change = {
+		effect = {
+			if = {
+				limit = {
+					tag = UKR
+					has_cosmetic_tag = UKR_RED
+					NOT = { has_government = vanguard_socialism }
+				}
+				drop_cosmetic_tag = yes
+			}
+		}
+	}
+
+	on_daily_RUS = {
+		effect = {
+			if = {
+				limit = { has_global_flag = DVE_ures_active }
+				DVE_ures_daily_effect = yes
+			}
+		}
+	}
+
+	on_monthly_RUS = {
+		effect = {
+			if = {
+				limit = { has_global_flag = DVE_ures_active }
+				DVE_ures_monthly_effect = yes
+			}
+		}
+	}
+}

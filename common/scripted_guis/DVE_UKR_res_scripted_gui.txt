@@ -1,0 +1,218 @@
+# DvE - Ukrainian resistance: scripted GUIs (decision banner and map window).
+# The windows read variables of the player, filled by DVE_ures_view_effect.
+scripted_gui = {
+
+	DVE_ures_banner_ui = {
+		context_type = decision_category
+		window_name = "DVE_ures_banner_window"
+		visible = { DVE_ures_sees_menu = yes }
+		effects = {
+			ures_open_button_click = {
+				if = {
+					limit = { has_country_flag = DVE_ures_open }
+					clr_country_flag = DVE_ures_open
+				}
+				else = {
+					set_country_flag = DVE_ures_open
+				}
+				DVE_ures_view_effect = yes
+			}
+		}
+		properties = {
+			ures_banner_bg = { frame = DVE_ures_side }
+		}
+		ai_enabled = { always = no }
+	}
+
+	DVE_ures_ui = {
+		context_type = player_context
+		window_name = "DVE_ures_window"
+		visible = {
+			has_country_flag = DVE_ures_open
+			DVE_ures_sees_menu = yes
+		}
+		effects = {
+			close_button_click = { clr_country_flag = DVE_ures_open }
+			ures_hit_1_1_click = { set_variable = { DVE_ures_sel = 1 } DVE_ures_view_effect = yes }
+			ures_hit_1_2_click = { set_variable = { DVE_ures_sel = 1 } DVE_ures_view_effect = yes }
+			ures_hit_1_3_click = { set_variable = { DVE_ures_sel = 1 } DVE_ures_view_effect = yes }
+			ures_hit_2_1_click = { set_variable = { DVE_ures_sel = 2 } DVE_ures_view_effect = yes }
+			ures_hit_2_2_click = { set_variable = { DVE_ures_sel = 2 } DVE_ures_view_effect = yes }
+			ures_hit_2_3_click = { set_variable = { DVE_ures_sel = 2 } DVE_ures_view_effect = yes }
+			ures_hit_2_4_click = { set_variable = { DVE_ures_sel = 2 } DVE_ures_view_effect = yes }
+			ures_hit_2_5_click = { set_variable = { DVE_ures_sel = 2 } DVE_ures_view_effect = yes }
+			ures_hit_3_1_click = { set_variable = { DVE_ures_sel = 3 } DVE_ures_view_effect = yes }
+			ures_hit_3_2_click = { set_variable = { DVE_ures_sel = 3 } DVE_ures_view_effect = yes }
+			ures_hit_3_3_click = { set_variable = { DVE_ures_sel = 3 } DVE_ures_view_effect = yes }
+			ures_hit_3_4_click = { set_variable = { DVE_ures_sel = 3 } DVE_ures_view_effect = yes }
+			ures_hit_3_5_click = { set_variable = { DVE_ures_sel = 3 } DVE_ures_view_effect = yes }
+			ures_hit_4_1_click = { set_variable = { DVE_ures_sel = 4 } DVE_ures_view_effect = yes }
+			ures_hit_4_2_click = { set_variable = { DVE_ures_sel = 4 } DVE_ures_view_effect = yes }
+			ures_hit_4_3_click = { set_variable = { DVE_ures_sel = 4 } DVE_ures_view_effect = yes }
+			ures_hit_4_4_click = { set_variable = { DVE_ures_sel = 4 } DVE_ures_view_effect = yes }
+			ures_hit_4_5_click = { set_variable = { DVE_ures_sel = 4 } DVE_ures_view_effect = yes }
+			ures_hit_5_1_click = { set_variable = { DVE_ures_sel = 5 } DVE_ures_view_effect = yes }
+			ures_hit_5_2_click = { set_variable = { DVE_ures_sel = 5 } DVE_ures_view_effect = yes }
+			ures_hit_5_3_click = { set_variable = { DVE_ures_sel = 5 } DVE_ures_view_effect = yes }
+			ures_hit_5_4_click = { set_variable = { DVE_ures_sel = 5 } DVE_ures_view_effect = yes }
+			ures_hit_5_5_click = { set_variable = { DVE_ures_sel = 5 } DVE_ures_view_effect = yes }
+			ures_hit_6_1_click = { set_variable = { DVE_ures_sel = 6 } DVE_ures_view_effect = yes }
+			ures_hit_6_2_click = { set_variable = { DVE_ures_sel = 6 } DVE_ures_view_effect = yes }
+			ures_hit_6_3_click = { set_variable = { DVE_ures_sel = 6 } DVE_ures_view_effect = yes }
+			ures_hit_6_4_click = { set_variable = { DVE_ures_sel = 6 } DVE_ures_view_effect = yes }
+			ures_hit_6_5_click = { set_variable = { DVE_ures_sel = 6 } DVE_ures_view_effect = yes }
+			ures_hit_7_1_click = { set_variable = { DVE_ures_sel = 7 } DVE_ures_view_effect = yes }
+			ures_hit_7_2_click = { set_variable = { DVE_ures_sel = 7 } DVE_ures_view_effect = yes }
+			ures_hit_7_3_click = { set_variable = { DVE_ures_sel = 7 } DVE_ures_view_effect = yes }
+			ures_hit_7_4_click = { set_variable = { DVE_ures_sel = 7 } DVE_ures_view_effect = yes }
+			ures_hit_8_1_click = { set_variable = { DVE_ures_sel = 8 } DVE_ures_view_effect = yes }
+			ures_hit_8_2_click = { set_variable = { DVE_ures_sel = 8 } DVE_ures_view_effect = yes }
+			ures_hit_8_3_click = { set_variable = { DVE_ures_sel = 8 } DVE_ures_view_effect = yes }
+			ures_hit_8_4_click = { set_variable = { DVE_ures_sel = 8 } DVE_ures_view_effect = yes }
+			ures_hit_8_5_click = { set_variable = { DVE_ures_sel = 8 } DVE_ures_view_effect = yes }
+			ures_hit_9_1_click = { set_variable = { DVE_ures_sel = 9 } DVE_ures_view_effect = yes }
+			ures_hit_9_2_click = { set_variable = { DVE_ures_sel = 9 } DVE_ures_view_effect = yes }
+			ures_hit_9_3_click = { set_variable = { DVE_ures_sel = 9 } DVE_ures_view_effect = yes }
+			ures_hit_9_4_click = { set_variable = { DVE_ures_sel = 9 } DVE_ures_view_effect = yes }
+			ures_hit_9_5_click = { set_variable = { DVE_ures_sel = 9 } DVE_ures_view_effect = yes }
+			ures_hit_10_1_click = { set_variable = { DVE_ures_sel = 10 } DVE_ures_view_effect = yes }
+			ures_hit_10_2_click = { set_variable = { DVE_ures_sel = 10 } DVE_ures_view_effect = yes }
+			ures_hit_10_3_click = { set_variable = { DVE_ures_sel = 10 } DVE_ures_view_effect = yes }
+			ures_hit_10_4_click = { set_variable = { DVE_ures_sel = 10 } DVE_ures_view_effect = yes }
+			ures_hit_10_5_click = { set_variable = { DVE_ures_sel = 10 } DVE_ures_view_effect = yes }
+			ures_s1_click = { DVE_ures_order_s1_effect = yes DVE_ures_view_effect = yes }
+			ures_s2_click = { DVE_ures_order_s2_effect = yes DVE_ures_view_effect = yes }
+			ures_s3_click = { DVE_ures_order_s3_effect = yes DVE_ures_view_effect = yes }
+			ures_s4_click = { DVE_ures_order_s4_effect = yes DVE_ures_view_effect = yes }
+			ures_r1_click = { DVE_ures_order_r1_effect = yes DVE_ures_view_effect = yes }
+			ures_r2_click = { DVE_ures_order_r2_effect = yes DVE_ures_view_effect = yes }
+			ures_r3_click = { DVE_ures_order_r3_effect = yes DVE_ures_view_effect = yes }
+			ures_u1_click = { DVE_ures_order_u1_effect = yes DVE_ures_view_effect = yes }
+			ures_u2_click = { DVE_ures_order_u2_effect = yes DVE_ures_view_effect = yes }
+			ures_u3_click = { DVE_ures_order_u3_effect = yes DVE_ures_view_effect = yes }
+			ures_u4_click = { DVE_ures_order_u4_effect = yes DVE_ures_view_effect = yes }
+			ures_rise_click = {
+				if = {
+					limit = { DVE_ures_can_rise = yes }
+					add_political_power = -150
+					RUS = { DVE_ures_uprising_effect = yes }
+				}
+			}
+		}
+		triggers = {
+			ures_goal_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_mark_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_hint_visible = { NOT = { check_variable = { DVE_ures_side = 2 } } }
+			ures_sel_1_visible = { check_variable = { DVE_ures_sel = 1 } }
+			ures_sel_2_visible = { check_variable = { DVE_ures_sel = 2 } }
+			ures_sel_3_visible = { check_variable = { DVE_ures_sel = 3 } }
+			ures_sel_4_visible = { check_variable = { DVE_ures_sel = 4 } }
+			ures_sel_5_visible = { check_variable = { DVE_ures_sel = 5 } }
+			ures_sel_6_visible = { check_variable = { DVE_ures_sel = 6 } }
+			ures_sel_7_visible = { check_variable = { DVE_ures_sel = 7 } }
+			ures_sel_8_visible = { check_variable = { DVE_ures_sel = 8 } }
+			ures_sel_9_visible = { check_variable = { DVE_ures_sel = 9 } }
+			ures_sel_10_visible = { check_variable = { DVE_ures_sel = 10 } }
+			ures_s1_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s1_cost_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s1_click_enabled = { DVE_ures_can_s1 = yes }
+			ures_s2_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s2_cost_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s2_click_enabled = { DVE_ures_can_s2 = yes }
+			ures_s3_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s3_cost_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s3_click_enabled = { DVE_ures_can_s3 = yes }
+			ures_s4_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s4_cost_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_s4_click_enabled = { DVE_ures_can_s4 = yes }
+			ures_r1_visible = { check_variable = { DVE_ures_side = 1 } }
+			ures_r1_cost_visible = { check_variable = { DVE_ures_side = 1 } }
+			ures_r1_click_enabled = { DVE_ures_can_r1 = yes }
+			ures_r2_visible = { check_variable = { DVE_ures_side = 1 } }
+			ures_r2_cost_visible = { check_variable = { DVE_ures_side = 1 } }
+			ures_r2_click_enabled = { DVE_ures_can_r2 = yes }
+			ures_r3_visible = { check_variable = { DVE_ures_side = 1 } }
+			ures_r3_cost_visible = { check_variable = { DVE_ures_side = 1 } }
+			ures_r3_click_enabled = { DVE_ures_can_r3 = yes }
+			ures_u1_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_collab }
+			ures_u1_cost_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_collab }
+			ures_u1_click_enabled = { DVE_ures_can_u1 = yes }
+			ures_u2_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_collab }
+			ures_u2_cost_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_collab }
+			ures_u2_click_enabled = { DVE_ures_can_u2 = yes }
+			ures_u3_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_resist }
+			ures_u3_cost_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_resist }
+			ures_u3_click_enabled = { DVE_ures_can_u3 = yes }
+			ures_u4_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_resist }
+			ures_u4_cost_visible = { check_variable = { DVE_ures_side = 3 } has_country_flag = DVE_ures_ukr_resist }
+			ures_u4_click_enabled = { DVE_ures_can_u4 = yes }
+			ures_rise_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_rise_cost_visible = { check_variable = { DVE_ures_side = 2 } }
+			ures_rise_click_enabled = { DVE_ures_can_rise = yes }
+		}
+		properties = {
+			ures_side_icon = { frame = DVE_ures_side }
+			ures_reg_1 = { frame = DVE_ures_fr^1 }
+			ures_reg_2 = { frame = DVE_ures_fr^2 }
+			ures_reg_3 = { frame = DVE_ures_fr^3 }
+			ures_reg_4 = { frame = DVE_ures_fr^4 }
+			ures_reg_5 = { frame = DVE_ures_fr^5 }
+			ures_reg_6 = { frame = DVE_ures_fr^6 }
+			ures_reg_7 = { frame = DVE_ures_fr^7 }
+			ures_reg_8 = { frame = DVE_ures_fr^8 }
+			ures_reg_9 = { frame = DVE_ures_fr^9 }
+			ures_reg_10 = { frame = DVE_ures_fr^10 }
+			ures_cell_0 = { frame = DVE_ures_cell^0 }
+			ures_cell_1 = { frame = DVE_ures_cell^1 }
+			ures_cell_2 = { frame = DVE_ures_cell^2 }
+			ures_cell_3 = { frame = DVE_ures_cell^3 }
+			ures_cell_4 = { frame = DVE_ures_cell^4 }
+			ures_cell_5 = { frame = DVE_ures_cell^5 }
+			ures_cell_6 = { frame = DVE_ures_cell^6 }
+			ures_cell_7 = { frame = DVE_ures_cell^7 }
+			ures_cell_8 = { frame = DVE_ures_cell^8 }
+			ures_cell_9 = { frame = DVE_ures_cell^9 }
+			ures_cell_10 = { frame = DVE_ures_cell^10 }
+			ures_cell_11 = { frame = DVE_ures_cell^11 }
+			ures_cell_12 = { frame = DVE_ures_cell^12 }
+			ures_cell_13 = { frame = DVE_ures_cell^13 }
+			ures_cell_14 = { frame = DVE_ures_cell^14 }
+			ures_cell_15 = { frame = DVE_ures_cell^15 }
+			ures_cell_16 = { frame = DVE_ures_cell^16 }
+			ures_cell_17 = { frame = DVE_ures_cell^17 }
+			ures_cell_18 = { frame = DVE_ures_cell^18 }
+			ures_cell_19 = { frame = DVE_ures_cell^19 }
+			ures_cell_20 = { frame = DVE_ures_cell^20 }
+			ures_cell_21 = { frame = DVE_ures_cell^21 }
+			ures_cell_22 = { frame = DVE_ures_cell^22 }
+			ures_cell_23 = { frame = DVE_ures_cell^23 }
+			ures_cell_24 = { frame = DVE_ures_cell^24 }
+			ures_cell_25 = { frame = DVE_ures_cell^25 }
+			ures_cell_26 = { frame = DVE_ures_cell^26 }
+			ures_cell_27 = { frame = DVE_ures_cell^27 }
+			ures_cell_28 = { frame = DVE_ures_cell^28 }
+			ures_cell_29 = { frame = DVE_ures_cell^29 }
+			ures_cell_30 = { frame = DVE_ures_cell^30 }
+			ures_cell_31 = { frame = DVE_ures_cell^31 }
+			ures_cell_32 = { frame = DVE_ures_cell^32 }
+			ures_cell_33 = { frame = DVE_ures_cell^33 }
+			ures_cell_34 = { frame = DVE_ures_cell^34 }
+			ures_cell_35 = { frame = DVE_ures_cell^35 }
+			ures_cell_36 = { frame = DVE_ures_cell^36 }
+			ures_cell_37 = { frame = DVE_ures_cell^37 }
+			ures_cell_38 = { frame = DVE_ures_cell^38 }
+			ures_cell_39 = { frame = DVE_ures_cell^39 }
+			ures_cell_40 = { frame = DVE_ures_cell^40 }
+			ures_cell_41 = { frame = DVE_ures_cell^41 }
+			ures_cell_42 = { frame = DVE_ures_cell^42 }
+			ures_cell_43 = { frame = DVE_ures_cell^43 }
+			ures_cell_44 = { frame = DVE_ures_cell^44 }
+			ures_cell_45 = { frame = DVE_ures_cell^45 }
+			ures_cell_46 = { frame = DVE_ures_cell^46 }
+			ures_cell_47 = { frame = DVE_ures_cell^47 }
+			ures_cell_48 = { frame = DVE_ures_cell^48 }
+			ures_cell_49 = { frame = DVE_ures_cell^49 }
+		}
+		ai_enabled = { always = no }
+	}
+}

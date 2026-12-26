@@ -462,6 +462,10 @@ SPR_civil_war_effect = {
 	set_global_flag = SPR_civil_war_started
 	set_country_flag = SPR_civil_war
 
+	# Europe is out of NATO before the war starts
+	DVE_nato_force_all_effect = yes
+	DVE_edu_leave_effect = yes
+
 	add_stability = -0.20
 	add_war_support = 0.10
 	add_ideas = SPR_cw_regime_under_siege
@@ -546,6 +550,8 @@ SPR_cw_victory_check_effect = {
 			OR = { NOT = { country_exists = USR } NOT = { has_war_with = USR } }
 			OR = { NOT = { country_exists = FAT } NOT = { has_war_with = FAT } }
 			OR = { NOT = { country_exists = SPF } NOT = { has_war_with = SPF } }
+			# INT may have annexed a faction and still be fighting for its land
+			NOT = { has_war_with = INT }
 		}
 		set_global_flag = SPR_cw_victory_done
 		country_event = { id = dve_sprcw.30 days = 1 }
